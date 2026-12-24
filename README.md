@@ -24,6 +24,7 @@ npm run lint
 
 - **Home page** with a plain headline and two large starting buttons: **Learn Hangul** (`/learn`) and **Start typing** (`/practice`).
 - **Try-it composer**: type Latin keys into the input and see the Hangul they assemble into. `gks` becomes 한, `dkssud` becomes 안녕. The full Dubeolsik layout is mapped, including Shift for tense consonants and compound vowels. Direct Korean input from a system IME is supported too: switch your OS keyboard to Korean and type 한글 as usual — the characters are kept as typed, including mid-composition jamo, and only broken into jamo for the breakdown row. Because it is a plain text input, Backspace, selection, paste and mobile keyboards work as usual, and a Clear button resets it.
+- **Visual keyboard**: the full Dubeolsik layout is drawn under the composer — every Latin key, punctuation key, Shift symbol, and Hangul jamo (base and shifted). Keys light up on physical key presses (tracked by `event.code`, so highlights follow the physical key even on a Korean IME layout), while Shift turns the upper symbols orange. Click or tap keys to enter text, Shift to latch the shifted layer for one character, Backspace to delete and Space to add a space. On narrow screens the keyboard scrolls sideways instead of shrinking into unreadable keys.
 - **Planned curriculum pages** at `/learn` and `/practice`, clearly marked as in development.
 - **Simple responsive layout**, keyboard focus styles and reduced-motion support. All interface copy is in English.
 
@@ -38,8 +39,10 @@ src/
     SiteHeader.jsx
     SiteFooter.jsx
     TryIt.jsx                live keystroke → Hangul demo
+    VisualKeyboard.jsx       interactive Dubeolsik keyboard visualization
   lib/
     keyMap.js                QWERTY → Dubeolsik mapping + direct Hangul input analysis
+    keyboardLayout.js        keyboard rows, keycaps and Shift symbols
   pages/
     HomePage.jsx
     PathPage.jsx             /learn and /practice outlines

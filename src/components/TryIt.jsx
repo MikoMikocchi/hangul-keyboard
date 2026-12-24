@@ -1,11 +1,29 @@
-import { useMemo, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import { analyzeTyping } from '../lib/keyMap.js'
+import VisualKeyboard from './VisualKeyboard.jsx'
 
 const MAX_LENGTH = 48
 
 export default function TryIt() {
   const [text, setText] = useState('')
+  const inputRef = useRef(null)
   const { result, breakdown } = useMemo(() => analyzeTyping(text), [text])
+
+  const handleCharacter = (char) => {
+    setText((prev) => (prev + char).slice(0, MAX_LENGTH))
+  }
+
+  const handleBackspace = () => {
+    setText((prev) => Array.from(prev).slice(0, -1).join(''))
+  }
+
+  const handleRequestFocus = () => {
+    const input = inputRef.current
+    if (!input) return
+    input.focus({ preventScroll: true })
+    const end = input.value.length
+    input.setSelectionRange(end, end)
+  }
 
   return (
     <div className="try-card">
@@ -25,6 +43,7 @@ export default function TryIt() {
             Keystrokes
           </label>
           <input
+            ref={inputRef}
             id="try-input"
             className="try-input"
             type="text"
@@ -91,6 +110,32 @@ export default function TryIt() {
         >
           Clear
         </button>
+      </div>
+
+      <div className="kbd-block">
+        <div className="kbd-head">
+          <span className="field-label kbd-title" id="kbd-title">
+            Keyboard
+          </span>
+          <span className="kbd-hint" id="kbd-hint">
+            Keys light up as you type. Click or tap them to enter text; Shift shows the
+            upper symbol. <span className="kbd-swipe">Swipe the keyboard sideways to see the remaining keys.</span>
+          </span>
+        </div>
+
+        <div
+          className="kbd-scroll"
+          tabIndex={0}
+          role="group"
+          aria-labelledby="kbd-title"
+          aria-describedby="kbd-hint"
+        >
+          <VisualKeyboard
+            onCharacter={handleCharacter}
+            onBackspace={handleBackspace}
+            onRequestFocus={handleRequestFocus}
+          />
+        </div>
       </div>
 
       <p className="try-tip">

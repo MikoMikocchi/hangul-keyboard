@@ -222,6 +222,202 @@
   flex: none;
 }
 
+/* Visual keyboard */
+
+.kbd-block {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.kbd-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 14px;
+  margin-bottom: 10px;
+}
+
+.kbd-title {
+  margin-bottom: 0;
+  color: var(--ink);
+}
+
+.kbd-hint {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--ink-faint);
+}
+
+.kbd-swipe {
+  display: none;
+}
+
+@media (max-width: 720px) {
+  .kbd-swipe {
+    display: inline;
+  }
+}
+
+.kbd-scroll {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  margin: -2px -2px 0;
+  padding: 2px 2px 8px;
+  border-radius: 8px;
+  scrollbar-width: thin;
+}
+
+.kbd-scroll:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+
+.kbd {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 640px;
+}
+
+.kbd-row {
+  display: flex;
+  gap: 4px;
+}
+
+.kbd-key,
+.kbd-spacer {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.kbd-key {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: clamp(46px, 4.6vw, 56px);
+  padding: 4px 2px 0;
+  border: 1px solid #cfccc4;
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: 0 2px 0 #d9d6ce;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 0.08s ease,
+    border-color 0.08s ease,
+    color 0.08s ease,
+    box-shadow 0.08s ease,
+    transform 0.08s ease;
+}
+
+@media (hover: hover) {
+  .kbd-key:hover {
+    border-color: #a7a49b;
+    background: #fbfaf7;
+  }
+}
+
+.kbd-latin {
+  position: absolute;
+  top: 6px;
+  left: 7px;
+  font-size: 10px;
+  font-weight: 650;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: var(--ink-faint);
+}
+
+.kbd-shift {
+  position: absolute;
+  top: 6px;
+  right: 7px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--ink-faint);
+}
+
+.kbd-shift--jamo {
+  font-family: var(--font-kr);
+  font-size: 12px;
+}
+
+.kbd-main {
+  font-family: var(--font-kr);
+  font-size: clamp(15px, 1.55vw, 19px);
+  font-weight: 650;
+  line-height: 1;
+}
+
+.kbd-main--symbol {
+  font-family: var(--font-sans);
+  font-size: clamp(14px, 1.4vw, 17px);
+  font-weight: 600;
+}
+
+.kbd-util {
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.kbd-key--backspace .kbd-util {
+  font-size: 10.5px;
+}
+
+.kbd-key.is-latched {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  box-shadow: 0 2px 0 rgba(232, 80, 42, 0.45);
+}
+
+.kbd-key.is-latched .kbd-util {
+  color: #8a2b12;
+}
+
+/* Shift layer: upper symbols turn orange */
+.kbd.is-shift .kbd-shift {
+  color: #b23a17;
+  font-weight: 750;
+}
+
+/* Pressed keys (physical or click/tap) */
+.kbd-key.is-pressed,
+.kbd-key:active {
+  border-color: var(--ink);
+  background: var(--ink);
+  box-shadow: 0 0 0 var(--ink);
+  color: #fff;
+  transform: translateY(2px);
+}
+
+.kbd-key.is-pressed .kbd-latin,
+.kbd-key:active .kbd-latin,
+.kbd-key.is-pressed .kbd-shift,
+.kbd-key:active .kbd-shift {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.kbd.is-shift .kbd-key.is-pressed .kbd-shift,
+.kbd.is-shift .kbd-key:active .kbd-shift {
+  color: #ffc4b1;
+}
+
+.kbd-key.is-pressed .kbd-util,
+.kbd-key:active .kbd-util {
+  color: #fff;
+}
+
 .try-tip {
   margin-top: 14px;
   padding-top: 14px;
