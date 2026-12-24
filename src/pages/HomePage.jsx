@@ -9,10 +9,11 @@ export default function HomePage() {
       <section className="hero">
         <div className="container">
           <div className="hero-copy">
-            <h1>Learn Hangul, or jump straight into typing.</h1>
+            <h1>Learn Hangul, then type it without looking.</h1>
             <p className="hero-lede">
-              Jamo is a Korean typing trainer for your regular QWERTY keyboard. Start with
-              the alphabet, or skip the lessons and go straight to the typing trainer.
+              Jamo is a Korean touch-typing trainer for your regular QWERTY keyboard.
+              Forty short lessons teach every consonant and vowel, drill each key, and
+              lock it in with real words — or try the keys right here first.
             </p>
 
             <div className="hero-actions">
@@ -20,15 +21,15 @@ export default function HomePage() {
                 <BookOpen size={19} strokeWidth={2.1} aria-hidden="true" />
                 Learn Hangul
               </Link>
-              <Link to="/practice" className="btn btn--secondary btn--hero">
+              <a href="#try" className="btn btn--secondary btn--hero">
                 <Keyboard size={20} strokeWidth={2.1} aria-hidden="true" />
-                Start typing
-              </Link>
+                Try the keyboard
+              </a>
             </div>
 
             <p className="hero-note">
-              No account needed. Both paths use the standard Korean keyboard layout, and
-              you can switch at any time.
+              No account needed. Lesson progress stays in this browser, and the guided
+              course is built for blind typing from the very first key.
             </p>
           </div>
         </div>

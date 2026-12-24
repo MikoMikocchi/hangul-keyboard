@@ -2,18 +2,33 @@
 @import '@fontsource-variable/noto-sans-kr';
 
 :root {
-  /* Palette */
-  --bg: #f7f6f2;
-  --surface: #ffffff;
-  --surface-muted: #f1f0eb;
-  --ink: #18191b;
-  --ink-soft: #5b5f66;
-  --ink-faint: #656970;
-  --line: #e2e0d9;
-  --line-strong: #c9c6bd;
-  --accent: #e8502a;
-  --accent-soft: #fdeee8;
-  --focus: #1d4ed8;
+  /* Palette — warm paper, dark roast ink, soft coral accent */
+  --bg: #f8f5ef;
+  --surface: #fffdfa;
+  --surface-muted: #f2ede5;
+  --ink: #27231f;
+  --ink-soft: #625b52;
+  --ink-faint: #756d63;
+  --line: #e7e0d5;
+  --line-strong: #d0c6b8;
+  --accent: #e66743;
+  --accent-soft: #fbeae2;
+  --accent-ink: #97401f;
+  --success: #3d7c63;
+  --success-soft: #e6f2ec;
+  --focus: #2f5e8c;
+
+  /* Finger-zone colours used by the touch-typing keyboard */
+  --finger-pinky: #e59baa;
+  --finger-ring: #e9bd85;
+  --finger-middle: #96c5ae;
+  --finger-index: #91b3db;
+  --finger-thumb: #c9b59d;
+  --finger-pinky-ink: #9a3f53;
+  --finger-ring-ink: #885a20;
+  --finger-middle-ink: #2f6a56;
+  --finger-index-ink: #345b86;
+  --finger-thumb-ink: #6b5742;
 
   /* Type */
   --font-sans: 'Inter Variable', 'Noto Sans KR Variable', system-ui, -apple-system,
@@ -24,8 +39,8 @@
   /* Layout */
   --container: 1040px;
   --gutter: clamp(18px, 4vw, 32px);
-  --radius: 12px;
-  --radius-lg: 16px;
+  --radius: 14px;
+  --radius-lg: 24px;
 }
 
 *,
@@ -101,8 +116,21 @@ svg {
 }
 
 ::selection {
-  background: #ffd8cb;
+  background: #f9d6c9;
   color: var(--ink);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .container {
@@ -140,7 +168,7 @@ svg {
   min-height: 44px;
   padding: 0 18px;
   border: 1.5px solid transparent;
-  border-radius: 10px;
+  border-radius: 13px;
   background: transparent;
   font-family: var(--font-sans);
   font-size: 15px;
@@ -152,7 +180,8 @@ svg {
   transition:
     background-color 0.15s ease,
     border-color 0.15s ease,
-    color 0.15s ease;
+    color 0.15s ease,
+    box-shadow 0.15s ease;
 }
 
 .btn:active:not(:disabled) {
@@ -160,17 +189,18 @@ svg {
 }
 
 .btn:disabled {
-  opacity: 0.45;
+  opacity: 0.42;
   cursor: default;
 }
 
 .btn--primary {
   background: var(--ink);
-  color: #fff;
+  color: #fffdf8;
+  box-shadow: 0 10px 22px -16px rgba(39, 35, 31, 0.65);
 }
 
 .btn--primary:hover {
-  background: #2f3135;
+  background: #3a342e;
 }
 
 .btn--secondary {
@@ -180,7 +210,8 @@ svg {
 }
 
 .btn--secondary:hover {
-  border-color: var(--ink);
+  border-color: var(--ink-soft);
+  box-shadow: 0 10px 22px -18px rgba(39, 35, 31, 0.45);
 }
 
 .btn--ghost {
@@ -197,7 +228,7 @@ svg {
 .btn--sm {
   min-height: 36px;
   padding: 0 14px;
-  border-radius: 8px;
+  border-radius: 999px;
   font-size: 13.5px;
 }
 
@@ -209,10 +240,10 @@ svg {
   position: sticky;
   top: 0;
   z-index: 20;
-  border-bottom: 1px solid var(--line);
-  background: rgba(247, 246, 242, 0.94);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(231, 224, 213, 0.8);
+  background: rgba(248, 245, 239, 0.9);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
 }
 
 .header-inner {
@@ -220,35 +251,35 @@ svg {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  height: 64px;
+  height: 66px;
 }
 
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
+  gap: 10px;
   flex: none;
-  border-radius: 8px;
+  border-radius: 12px;
 }
 
 .brand-mark {
   display: grid;
   place-items: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 8px;
+  width: 36px;
+  height: 36px;
+  border-radius: 13px;
   background: var(--accent);
-  color: var(--ink);
+  color: #2a1c14;
+  box-shadow: 0 8px 16px -10px rgba(180, 74, 42, 0.7);
 }
 
-.brand-mark svg {
-  width: 19px;
-  height: 19px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2.6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+.brand-mark span {
+  font-family: var(--font-kr);
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  transform: translateY(-1px);
 }
 
 .brand-name {
@@ -266,26 +297,30 @@ svg {
 }
 
 .nav-link {
-  padding: 8px 12px;
-  border-radius: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
   font-size: 14.5px;
   font-weight: 500;
   line-height: 1.2;
   color: var(--ink-soft);
   transition:
     background-color 0.15s ease,
-    color 0.15s ease;
+    color 0.15s ease,
+    box-shadow 0.15s ease;
 }
 
 .nav-link:hover {
-  background: var(--surface-muted);
+  background: rgba(255, 253, 250, 0.72);
   color: var(--ink);
 }
 
 .nav-link.is-active {
-  background: #eae8e2;
+  background: var(--surface);
   color: var(--ink);
   font-weight: 600;
+  box-shadow:
+    inset 0 0 0 1px var(--line),
+    0 6px 14px -12px rgba(60, 40, 22, 0.4);
 }
 
 /* ------------------------------------------------------------------ */

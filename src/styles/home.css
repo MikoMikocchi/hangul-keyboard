@@ -37,7 +37,7 @@
 .btn--hero {
   min-height: 58px;
   padding: 0 18px;
-  border-radius: 12px;
+  border-radius: 16px;
   font-size: 16.5px;
 }
 
@@ -298,10 +298,10 @@
   justify-content: center;
   height: clamp(46px, 4.6vw, 56px);
   padding: 4px 2px 0;
-  border: 1px solid #cfccc4;
-  border-radius: 8px;
+  border: 1px solid #d8d0c4;
+  border-radius: 10px;
   background: var(--surface);
-  box-shadow: 0 2px 0 #d9d6ce;
+  box-shadow: 0 2px 0 #ddd5c8;
   color: var(--ink);
   font-family: var(--font-sans);
   cursor: pointer;

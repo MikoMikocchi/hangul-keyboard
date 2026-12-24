@@ -4,12 +4,15 @@ import { ArrowLeft } from 'lucide-react'
 import SiteHeader from './components/SiteHeader.jsx'
 import SiteFooter from './components/SiteFooter.jsx'
 import HomePage from './pages/HomePage.jsx'
+import LearnHomePage from './pages/LearnHomePage.jsx'
+import LearnLessonPage from './pages/LearnLessonPage.jsx'
 import PathPage from './pages/PathPage.jsx'
+import { LESSON_BY_ID } from './data/lessons.js'
 import './styles/page.css'
 
 const PAGE_TITLES = {
   '/': 'Jamo — Learn Hangul and practice Korean typing',
-  '/learn': 'Learn Hangul — Jamo',
+  '/learn': 'Learn Hangul — 40 touch-typing lessons — Jamo',
   '/practice': 'Typing trainer — Jamo',
 }
 
@@ -17,7 +20,12 @@ function AppEffects() {
   const { pathname, hash, key } = useLocation()
 
   useEffect(() => {
-    document.title = PAGE_TITLES[pathname] ?? 'Page not found — Jamo'
+    const lessonMatch = /^\/learn\/([^/]+)\/?$/.exec(pathname)
+    const lesson = lessonMatch ? LESSON_BY_ID[lessonMatch[1]] : null
+    let title = PAGE_TITLES[pathname] ?? 'Page not found — Jamo'
+    if (lesson) title = `Type ${lesson.jamo} (${lesson.romanName}) — Learn Hangul — Jamo`
+    else if (lessonMatch) title = 'Lesson not found — Learn Hangul — Jamo'
+    document.title = title
 
     if (hash) {
       const id = hash.slice(1)
@@ -69,8 +77,9 @@ export default function App() {
       <main id="main" tabIndex={-1}>
         <Routes>
           <Route path="/" element={<HomePage />} />
-          <Route path="/learn" element={<PathPage variant="learn" />} />
-          <Route path="/practice" element={<PathPage variant="practice" />} />
+          <Route path="/learn" element={<LearnHomePage />} />
+          <Route path="/learn/:lessonId" element={<LearnLessonPage />} />
+          <Route path="/practice" element={<PathPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </main>
