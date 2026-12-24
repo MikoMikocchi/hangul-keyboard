@@ -1,22 +1,21 @@
 import { useMemo, useState } from 'react'
-import Hangul from 'hangul-js'
-import { toJamoList } from '../lib/keyMap.js'
+import { analyzeTyping } from '../lib/keyMap.js'
 
 const MAX_LENGTH = 48
 
 export default function TryIt() {
   const [text, setText] = useState('')
-  const jamo = useMemo(() => toJamoList(text), [text])
-  const result = useMemo(() => (jamo.length ? Hangul.assemble(jamo) : ''), [jamo])
+  const { result, breakdown } = useMemo(() => analyzeTyping(text), [text])
 
   return (
     <div className="try-card">
       <div className="try-head">
         <h2 id="try-title">Try it right here</h2>
         <p>
-          Type on your keyboard and watch each letter become Hangul. Try <code>gks</code>{' '}
-          for <span lang="ko">한</span>, or <code>dkssud</code> for{' '}
-          <span lang="ko">안녕</span>.
+          Type with whichever layout you have active. In English, <code>gks</code> becomes{' '}
+          <span lang="ko">한</span> and <code>dkssud</code> becomes{' '}
+          <span lang="ko">안녕</span>. With Korean switched on, type{' '}
+          <span lang="ko">한글</span> directly — it stays as you type it.
         </p>
       </div>
 
@@ -31,7 +30,7 @@ export default function TryIt() {
             type="text"
             value={text}
             onChange={(event) => setText(event.target.value.slice(0, MAX_LENGTH))}
-            placeholder="gks"
+            placeholder="gks or 한글"
             autoComplete="off"
             autoCapitalize="off"
             autoCorrect="off"
@@ -64,8 +63,8 @@ export default function TryIt() {
 
       <div className="try-foot">
         <div className="try-jamo">
-          {jamo.length > 0 ? (
-            jamo.map((token, index) => (
+          {breakdown.length > 0 ? (
+            breakdown.map((token, index) => (
               <span className="jamo-item" key={`${index}-${token}`}>
                 {index > 0 && (
                   <span className="jamo-plus" aria-hidden="true">
@@ -79,7 +78,8 @@ export default function TryIt() {
             ))
           ) : (
             <span className="try-jamo-empty">
-              Each keystroke maps to one jamo — the breakdown appears here.
+              Each letter is broken into jamo here — Latin keys use the Dubeolsik
+              layout.
             </span>
           )}
         </div>

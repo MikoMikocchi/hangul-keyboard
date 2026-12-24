@@ -23,7 +23,7 @@ npm run lint
 ## What is in this iteration
 
 - **Home page** with a plain headline and two large starting buttons: **Learn Hangul** (`/learn`) and **Start typing** (`/practice`).
-- **Try-it composer**: type Latin keys into the input and see the Hangul they assemble into. `gks` becomes 한, `dkssud` becomes 안녕. The full Dubeolsik layout is mapped, including Shift for tense consonants and compound vowels. It is a plain text input, so Backspace, selection, paste and mobile keyboards work as usual, and a Clear button resets it.
+- **Try-it composer**: type Latin keys into the input and see the Hangul they assemble into. `gks` becomes 한, `dkssud` becomes 안녕. The full Dubeolsik layout is mapped, including Shift for tense consonants and compound vowels. Direct Korean input from a system IME is supported too: switch your OS keyboard to Korean and type 한글 as usual — the characters are kept as typed, including mid-composition jamo, and only broken into jamo for the breakdown row. Because it is a plain text input, Backspace, selection, paste and mobile keyboards work as usual, and a Clear button resets it.
 - **Planned curriculum pages** at `/learn` and `/practice`, clearly marked as in development.
 - **Simple responsive layout**, keyboard focus styles and reduced-motion support. All interface copy is in English.
 
@@ -39,7 +39,7 @@ src/
     SiteFooter.jsx
     TryIt.jsx                live keystroke → Hangul demo
   lib/
-    keyMap.js                QWERTY → Dubeolsik jamo mapping
+    keyMap.js                QWERTY → Dubeolsik mapping + direct Hangul input analysis
   pages/
     HomePage.jsx
     PathPage.jsx             /learn and /practice outlines
