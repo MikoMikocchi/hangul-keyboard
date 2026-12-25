@@ -312,18 +312,18 @@ function MagnifierVisual() {
           </linearGradient>
 
           <radialGradient id={edgeShadeId} cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#0d47a1" stopOpacity="0" />
-            <stop offset="62%" stopColor="#1565c0" stopOpacity="0" />
-            <stop offset="88%" stopColor="#1565c0" stopOpacity="0.08" />
-            <stop offset="100%" stopColor="#0d47a1" stopOpacity="0.34" />
+            <stop offset="0%" stopColor="#1b3fa3" stopOpacity="0" />
+            <stop offset="62%" stopColor="#1f52c9" stopOpacity="0" />
+            <stop offset="88%" stopColor="#1f52c9" stopOpacity="0.08" />
+            <stop offset="100%" stopColor="#1b3fa3" stopOpacity="0.34" />
           </radialGradient>
 
           <linearGradient id={rimId} x1="0" y1="0" x2="1" y2="1">
             <stop offset="0%" stopColor="#e1f5fe" />
             <stop offset="18%" stopColor="#64b5f6" />
-            <stop offset="48%" stopColor="#1e88e5" />
-            <stop offset="78%" stopColor="#0d47a1" />
-            <stop offset="100%" stopColor="#1565c0" />
+            <stop offset="48%" stopColor="#2f6fed" />
+            <stop offset="78%" stopColor="#1b3fa3" />
+            <stop offset="100%" stopColor="#1f52c9" />
           </linearGradient>
 
           <linearGradient
@@ -334,16 +334,16 @@ function MagnifierVisual() {
             y2="181"
             gradientUnits="userSpaceOnUse"
           >
-            <stop offset="0%" stopColor="#0d47a1" />
-            <stop offset="45%" stopColor="#1e88e5" />
+            <stop offset="0%" stopColor="#1b3fa3" />
+            <stop offset="45%" stopColor="#2f6fed" />
             <stop offset="78%" stopColor="#64b5f6" />
-            <stop offset="100%" stopColor="#1565c0" />
+            <stop offset="100%" stopColor="#1f52c9" />
           </linearGradient>
 
           <radialGradient id={collarId} cx="35%" cy="30%" r="80%">
             <stop offset="0%" stopColor="#64b5f6" />
-            <stop offset="55%" stopColor="#1565c0" />
-            <stop offset="100%" stopColor="#0d47a1" />
+            <stop offset="55%" stopColor="#1f52c9" />
+            <stop offset="100%" stopColor="#1b3fa3" />
           </radialGradient>
 
           <linearGradient id={sheenId} x1="0" y1="0" x2="1" y2="0">

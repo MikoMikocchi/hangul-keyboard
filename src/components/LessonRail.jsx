@@ -84,8 +84,7 @@ export default function LessonRail({ activeId, lessons, variant = 'rail', mode =
       <div className="rail-card">
         <div className="rail-head">
           <div>
-            <p className="rail-eyebrow">Course outline</p>
-            <p className="rail-title">40 letters, one path</p>
+            <p className="rail-eyebrow">Lessons</p>
           </div>
           <span className="rail-count">
             {completed}/{LESSONS.length}

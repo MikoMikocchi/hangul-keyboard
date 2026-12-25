@@ -2,26 +2,34 @@
 @import '@fontsource-variable/noto-sans-kr';
 
 :root {
-  /* Palette — cool blue canvas with a 2014 Material blue/cyan accent */
+  /* Grey canvas — nothing is pure white, so the coloured Hangul carries the page */
 
-  --bg: #d8e7f4;
-  --surface: #ffffff;
-  --surface-muted: #e1edf6;
-  --ink: #22313f;
-  --ink-soft: #4a6072;
-  --ink-faint: #71879a;
-  --line: #c9dbe9;
-  --line-strong: #a6c0d4;
-  --accent: #1e88e5;
-  --accent-dark: #1565c0;
-  --accent-soft: #e3f2fd;
-  --accent-ink: #1565c0;
-  --cyan: #00acc1;
-  --cyan-soft: #e0f7fa;
-  --success: #43a047;
-  --success-soft: #e8f5e9;
-  --danger: #d32f2f;
-  --focus: #1565c0;
+  --bg: #c8ccd3;
+  --surface: #dfe1e6;
+  --surface-muted: #d2d5db;
+  --ink: #1a1d23;
+  --ink-soft: #4a515c;
+  --ink-faint: #6d7480;
+  --line: #bcc1c9;
+  --line-strong: #a2a9b4;
+  --accent: #2f6fed;
+  --accent-dark: #1f52c9;
+  --accent-soft: #d3ddf7;
+  --accent-ink: #1f52c9;
+  --cyan: #0aa2b8;
+  --cyan-soft: #cfeaf0;
+  --success: #2f9e63;
+  --success-soft: #d5ebde;
+  --danger: #d64545;
+  --focus: #2f6fed;
+
+  /* Dark rail — a warm charcoal instead of a cold near-black */
+  --panel: #2e2b28;
+  --panel-line: rgba(255, 255, 255, 0.1);
+  --panel-line-strong: rgba(255, 255, 255, 0.16);
+  --panel-ink: #e9e6e2;
+  --panel-ink-soft: #a8a39c;
+  --panel-ink-faint: #827d76;
 
   /* Finger-zone colours used by the touch-typing keyboard */
   --finger-pinky: #f48fb1;
@@ -32,15 +40,15 @@
   --finger-pinky-ink: #ad1457;
   --finger-ring-ink: #e65100;
   --finger-middle-ink: #2e7d32;
-  --finger-index-ink: #1565c0;
+  --finger-index-ink: #1f52c9;
   --finger-thumb-ink: #455a64;
 
-  /* Unit colours — each lesson group in the course has its own tone */
-  --tone-blue: #1e88e5;
-  --tone-cyan: #00acc1;
-  --tone-teal: #00897b;
-  --tone-purple: #7e57c2;
-  --tone-pink: #d81b60;
+  /* Unit colours — each lesson group in the course keeps its own tone */
+  --tone-blue: #2f6fed;
+  --tone-cyan: #0aa2b8;
+  --tone-teal: #0e9384;
+  --tone-purple: #7c5cd6;
+  --tone-pink: #d6397a;
 
   /* Type */
   --font-sans: 'Inter Variable', 'Noto Sans KR Variable', 'Segoe UI', Roboto, Arial,
@@ -52,10 +60,11 @@
   --container: 1040px;
   --gutter: clamp(16px, 4vw, 28px);
   --drawer-w: 272px;
-  --radius: 3px;
-  --radius-lg: 4px;
-  --shadow-1: 0 1px 3px rgba(16, 42, 67, 0.12), 0 1px 2px rgba(16, 42, 67, 0.08);
-  --shadow-2: 0 3px 8px rgba(16, 42, 67, 0.16), 0 1px 3px rgba(16, 42, 67, 0.1);
+  --radius: 8px;
+  --radius-sm: 6px;
+  --radius-lg: 12px;
+  --shadow-1: 0 1px 2px rgba(18, 22, 29, 0.06);
+  --shadow-2: 0 6px 20px rgba(18, 22, 29, 0.08);
 }
 
 *,
@@ -73,8 +82,7 @@ html {
 body {
   margin: 0;
   min-width: 320px;
-  background: linear-gradient(180deg, #cfe4f4 0%, #e2f0fa 42%, #d4e5f3 100%);
-  background-attachment: fixed;
+  background: var(--bg);
   color: var(--ink);
   font-family: var(--font-sans);
   font-size: 16px;
@@ -128,11 +136,11 @@ svg {
 :focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 2px;
-  border-radius: 2px;
+  border-radius: var(--radius-sm);
 }
 
 ::selection {
-  background: #bbdefb;
+  background: rgba(47, 111, 237, 0.18);
   color: var(--ink);
 }
 
@@ -160,8 +168,8 @@ svg {
   left: 10px;
   z-index: 100;
   padding: 9px 14px;
-  border-radius: 2px;
-  background: var(--accent-dark);
+  border-radius: var(--radius-sm);
+  background: var(--accent);
   color: #fff;
   font-size: 13px;
   font-weight: 600;
@@ -173,7 +181,7 @@ svg {
 }
 
 /* ------------------------------------------------------------------ */
-/* Buttons — flat raised Material buttons                              */
+/* Buttons — flat, quiet controls                                      */
 /* ------------------------------------------------------------------ */
 
 .btn {
@@ -184,54 +192,48 @@ svg {
   min-height: 38px;
   padding: 0 16px;
   border: 1px solid transparent;
-  border-radius: 2px;
+  border-radius: var(--radius-sm);
   background: transparent;
   font-family: var(--font-sans);
-  font-size: 12.5px;
+  font-size: 13.5px;
   font-weight: 600;
   line-height: 1;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   white-space: nowrap;
   cursor: pointer;
   transition:
     background-color 0.15s ease,
     border-color 0.15s ease,
-    color 0.15s ease,
-    box-shadow 0.15s ease;
+    color 0.15s ease;
 }
 
 .btn:active:not(:disabled) {
-  box-shadow: none;
   transform: translateY(1px);
 }
 
 .btn:disabled {
-  opacity: 0.45;
+  opacity: 0.5;
   cursor: default;
-  box-shadow: none;
 }
 
 .btn--primary {
-  background: linear-gradient(180deg, #2196f3 0%, #1976d2 100%);
+  background: var(--accent);
   color: #fff;
-  box-shadow: 0 2px 5px rgba(21, 101, 192, 0.32);
 }
 
 .btn--primary:hover:not(:disabled) {
-  background: linear-gradient(180deg, #1976d2 0%, #0d47a1 100%);
-  box-shadow: 0 4px 9px rgba(21, 101, 192, 0.4);
+  background: var(--accent-dark);
 }
 
 .btn--secondary {
   border-color: var(--line-strong);
   background: var(--surface);
-  color: var(--accent-dark);
+  color: var(--ink);
 }
 
 .btn--secondary:hover:not(:disabled) {
-  border-color: #90caf9;
-  background: #f3f9fe;
+  border-color: var(--accent);
+  color: var(--accent-dark);
 }
 
 .btn--ghost {
@@ -241,29 +243,28 @@ svg {
 }
 
 .btn--ghost:hover:not(:disabled) {
-  border-color: #90caf9;
-  background: rgba(30, 136, 229, 0.07);
-  color: var(--accent-dark);
+  border-color: var(--line-strong);
+  background: var(--surface-muted);
+  color: var(--ink);
 }
 
 .btn--sm {
-  min-height: 30px;
-  padding: 0 11px;
-  border-radius: 2px;
-  font-size: 11.5px;
+  min-height: 32px;
+  padding: 0 12px;
+  border-radius: var(--radius-sm);
+  font-size: 12.5px;
 }
 
 /* ------------------------------------------------------------------ */
-/* Header — solid blue bar                                             */
+/* Header — quiet top bar that sits on the canvas                      */
 /* ------------------------------------------------------------------ */
 
 .site-header {
   position: sticky;
   top: 0;
   z-index: 20;
-  border-bottom: 1px solid #0d5f9e;
-  background: linear-gradient(90deg, #1565c0 0%, #1e88e5 46%, #008ba3 100%);
-  box-shadow: 0 2px 6px rgba(10, 40, 74, 0.28);
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
 }
 
 .header-inner {
@@ -271,7 +272,7 @@ svg {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  height: 58px;
+  height: 60px;
 }
 
 .brand {
@@ -279,68 +280,64 @@ svg {
   align-items: center;
   gap: 10px;
   flex: none;
-  border-radius: 2px;
+  border-radius: var(--radius-sm);
 }
 
 .brand-mark {
   display: grid;
   place-items: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 2px;
-  background: #fff;
-  color: #1565c0;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  color: #fff;
 }
 
 .brand-mark span {
   font-family: var(--font-kr);
-  font-size: 20px;
+  font-size: 18px;
   font-weight: 600;
   line-height: 1;
   transform: translateY(-1px);
 }
 
 .brand-name {
-  font-size: 19px;
+  font-size: 15.5px;
   font-weight: 600;
   line-height: 1;
-  letter-spacing: 0;
-  color: #fff;
+  letter-spacing: -0.01em;
+  color: var(--ink);
 }
 
 .site-nav {
   display: flex;
   align-items: stretch;
   align-self: stretch;
-  gap: 2px;
+  gap: 4px;
 }
 
 .nav-link {
   display: inline-flex;
   align-items: center;
-  padding: 0 15px;
-  color: rgba(255, 255, 255, 0.82);
-  font-size: 12.5px;
-  font-weight: 600;
+  padding: 0 14px;
+  color: var(--ink-soft);
+  font-size: 14px;
+  font-weight: 500;
   line-height: 1.2;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  box-shadow: inset 0 -3px 0 transparent;
+  letter-spacing: 0;
+  box-shadow: inset 0 -2px 0 transparent;
   transition:
-    background-color 0.15s ease,
     color 0.15s ease,
     box-shadow 0.15s ease;
 }
 
 .nav-link:hover {
-  background: rgba(255, 255, 255, 0.12);
-  color: #fff;
+  color: var(--ink);
 }
 
 .nav-link.is-active {
-  background: rgba(255, 255, 255, 0.16);
-  color: #fff;
-  box-shadow: inset 0 -3px 0 #fff;
+  color: var(--accent-dark);
+  box-shadow: inset 0 -2px 0 var(--accent);
 }
 
 /* ------------------------------------------------------------------ */
@@ -348,10 +345,9 @@ svg {
 /* ------------------------------------------------------------------ */
 
 .site-footer {
-  margin-top: clamp(36px, 6vw, 64px);
-  padding: 20px 0;
-  border-top: 3px solid #1e88e5;
-  background: #263238;
+  margin-top: clamp(40px, 7vw, 80px);
+  border-top: 1px solid var(--line);
+  background: var(--panel);
 }
 
 .footer-inner {
@@ -360,11 +356,12 @@ svg {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 10px 24px;
+  padding: 22px 0;
 }
 
 .footer-copy {
   font-size: 13px;
-  color: #b0bec5;
+  color: var(--panel-ink-faint);
 }
 
 .footer-nav {
@@ -372,14 +369,11 @@ svg {
   flex-wrap: wrap;
   gap: 6px 20px;
   font-size: 13px;
-  color: #cfd8dc;
+  color: var(--panel-ink-soft);
 }
 
 .footer-nav a:hover {
   color: #fff;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  text-decoration-color: #4fc3f7;
 }
 
 /* ------------------------------------------------------------------ */
@@ -399,18 +393,18 @@ svg {
 @media (max-width: 420px) {
   .nav-link {
     padding: 0 10px;
-    font-size: 12px;
+    font-size: 13px;
   }
 
   .header-inner {
     gap: 8px;
-    height: 54px;
+    height: 56px;
   }
 }
 
 @media (max-width: 360px) {
   .brand-name {
-    font-size: 18px;
+    font-size: 15px;
   }
 
   .brand-mark {
