@@ -1,5 +1,7 @@
 @import '@fontsource-variable/inter';
-@import '@fontsource-variable/noto-sans-kr';
+@import '@fontsource/nanum-gothic/400.css';
+@import '@fontsource/nanum-gothic/700.css';
+@import '@fontsource/nanum-gothic/800.css';
 
 /* IPA subset of Noto Sans (wght 100–900, 7.7 kB): the only bundled family whose
    coverage includes the tense-consonant diacritic U+0348 (͈) and IPA letters.
@@ -77,12 +79,13 @@
   --tone-compound-rail: #e0a94f;
 
   /* Type */
-  --font-sans: 'Inter Variable', 'Noto Sans KR Variable', 'Segoe UI', Roboto, Arial,
-    sans-serif;
-  --font-kr: 'Noto Sans KR Variable', 'Inter Variable', 'Malgun Gothic', sans-serif;
+  --font-sans: 'Inter Variable', 'Nanum Gothic', 'Segoe UI', Roboto, Arial, sans-serif;
+  /* Hangul jamo live in Nanum Gothic — its glyphs keep the tense consonants
+     (ㅆ, ㄲ, ㅃ …) clean and correctly shaped. */
+  --font-kr: 'Nanum Gothic', 'Inter Variable', 'Malgun Gothic', sans-serif;
   --font-mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace;
   /* IPA labels: the local Noto Sans subset carries the U+0348 diacritic (͈) */
-  --font-ipa: 'Noto Sans IPA', 'Inter Variable', 'Noto Sans KR Variable', sans-serif;
+  --font-ipa: 'Noto Sans IPA', 'Inter Variable', 'Nanum Gothic', sans-serif;
 
   /* Layout */
   --container: 1040px;

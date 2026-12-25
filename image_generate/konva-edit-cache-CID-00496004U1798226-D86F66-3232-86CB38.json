@@ -1,8 +1,0 @@
-{
-  "version": 3,
-  "document": {
-    "name": "Минималистичный редизайн сайта",
-    "protocolJson": "{\"assets\":[],\"page\":{\"id\":\"page_eoz3FfsLR2a\",\"type\":\"page\",\"v\":\"3.0.14\",\"layers\":[{\"visible\":true,\"opacity\":1,\"angle\":0,\"scaleX\":1,\"scaleY\":1,\"flipX\":false,\"flipY\":false,\"type\":\"image\",\"lockAspectRatio\":true,\"strokeColor\":{\"type\":\"solid\",\"colors\":[\"#000000\"]},\"strokeWidth\":1,\"paintFirst\":\"fill\",\"strokeEnabled\":false,\"shadow\":{\"offsetX\":0,\"offsetY\":4,\"blur\":4,\"color\":\"#00000040\",\"enabled\":false},\"id\":\"Fk4cdjmgK91\",\"src\":\"https://sc04.alicdn.com/kf/A4303adbf2bb24dba9e6478194c0feff5d.png\",\"imageWidth\":770,\"imageHeight\":108,\"width\":770,\"height\":108,\"left\":472.49999999999994,\"top\":669.9999999999999,\"name\":\"Image 1\"},{\"visible\":true,\"opacity\":1,\"angle\":0,\"scaleX\":1,\"scaleY\":1,\"flipX\":false,\"flipY\":false,\"type\":\"image\",\"lockAspectRatio\":true,\"strokeColor\":{\"type\":\"solid\",\"colors\":[\"#000000\"]},\"strokeWidth\":1,\"paintFirst\":\"fill\",\"strokeEnabled\":false,\"shadow\":{\"offsetX\":0,\"offsetY\":4,\"blur\":4,\"color\":\"#00000040\",\"enabled\":false},\"id\":\"fOXEy2MBCv9\",\"src\":\"https://sc04.alicdn.com/kf/Ac37451aacda94daf8c79bc4409678e183.png\",\"imageWidth\":1280,\"imageHeight\":900,\"width\":1280,\"height\":900,\"name\":\"Image 2\",\"externalOperationId\":\"history-11izbu2:history-11izbu2\",\"externalOperationStatus\":\"SUCCEEDED\",\"left\":727.5,\"top\":1190}],\"backgroundColor\":{\"colors\":[\"#F1F4F8\"],\"type\":\"solid\"},\"rulerInfo\":{\"visible\":false,\"horizontal\":[],\"vertical\":[],\"locked\":false}},\"loadingLayers\":[]}"
-  },
-  "updatedAt": 1798227735491
-}

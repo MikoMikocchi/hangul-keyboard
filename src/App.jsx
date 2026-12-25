@@ -32,14 +32,18 @@ function AppEffects() {
   const { pathname, hash, key } = useLocation()
 
   useEffect(() => {
-    const letterMatch = /^\/letters\/([^/]+)(?:\/(words))?\/?$/.exec(pathname)
+    const letterMatch = /^\/letters\/([^/]+)(?:\/(letter|words))?\/?$/.exec(pathname)
     const letter = letterMatch ? LETTER_BY_ID[letterMatch[1]] : null
-    const isWords = letterMatch?.[2] === 'words'
+    const mode = letterMatch?.[2]
     let title = PAGE_TITLES[pathname] ?? 'Page not found — Hangul Keyboard'
     if (letter) {
-      title = isWords
-        ? `Words with ${letter.jamo} (${letter.romanName}) — Hangul Keyboard`
-        : `${letter.jamo} ${letter.romanName} — Hangul Keyboard`
+      if (mode === 'words') {
+        title = `Words with ${letter.jamo} (${letter.romanName}) — Hangul Keyboard`
+      } else if (mode === 'letter') {
+        title = `Letter practice: ${letter.jamo} (${letter.romanName}) — Hangul Keyboard`
+      } else {
+        title = `${letter.jamo} ${letter.romanName} — Hangul Keyboard`
+      }
     } else if (letterMatch) {
       title = 'Letter not found — Hangul Keyboard'
     }
@@ -98,7 +102,8 @@ export default function App() {
         <Routes>
           <Route path="/" element={<InputPage />} />
           <Route path="/letters" element={<LettersPage />} />
-          <Route path="/letters/:letterId" element={<LetterPage mode="letter" />} />
+          <Route path="/letters/:letterId" element={<LetterPage mode="overview" />} />
+          <Route path="/letters/:letterId/letter" element={<LetterPage mode="letter" />} />
           <Route path="/letters/:letterId/words" element={<LetterPage mode="words" />} />
           <Route path="/learn" element={<Navigate to="/letters" replace />} />
           <Route path="/learn/:letterId" element={<LearnRedirect />} />

@@ -2,8 +2,14 @@ import { Link } from 'react-router-dom'
 import { ChevronDown } from 'lucide-react'
 import { GROUPS, GROUP_LETTERS, LETTER_BY_ID } from '../data/letters.js'
 
+/** Route for a letter page in one of the three modes: overview, letter, words. */
+export function letterPath(id, mode = 'overview') {
+  if (mode === 'words') return `/letters/${id}/words`
+  if (mode === 'letter') return `/letters/${id}/letter`
+  return `/letters/${id}`
+}
+
 function RailGroups({ activeId, mode }) {
-  const suffix = mode === 'words' ? '/words' : ''
   return (
     <>
       {GROUPS.map((group) => (
@@ -14,7 +20,7 @@ function RailGroups({ activeId, mode }) {
               const isActive = letter.id === activeId
               return (
                 <Link
-                  to={`/letters/${letter.id}${suffix}`}
+                  to={letterPath(letter.id, mode)}
                   className={`rail-tile${isActive ? ' is-active' : ''}`}
                   key={letter.id}
                   aria-current={isActive ? 'page' : undefined}
@@ -31,7 +37,7 @@ function RailGroups({ activeId, mode }) {
   )
 }
 
-export default function LetterRail({ activeId, variant = 'rail', mode = 'letter' }) {
+export default function LetterRail({ activeId, variant = 'rail', mode = 'overview' }) {
   const activeLetter = activeId ? LETTER_BY_ID[activeId] : null
 
   if (variant === 'mobile') {

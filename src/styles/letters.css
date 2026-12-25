@@ -323,6 +323,300 @@
   font-family: var(--font-kr);
 }
 
+/* ------------------------------------------------------------------ */
+/* Letter overview — big letter, facts and examples                    */
+/* ------------------------------------------------------------------ */
+
+.letter-overview {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 22px;
+  align-items: center;
+  padding: 20px 22px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  animation: hero-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-tile {
+  display: grid;
+  place-items: center;
+  width: clamp(122px, 19vw, 164px);
+  height: clamp(122px, 19vw, 164px);
+  background: var(--tone);
+  border-radius: var(--radius-lg);
+  box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.13);
+}
+
+.hero-tile span {
+  font-family: var(--font-kr);
+  font-weight: 700;
+  font-size: clamp(66px, 13vw, 96px);
+  line-height: 1;
+  color: #fff;
+  animation: jamo-settle 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-info {
+  min-width: 0;
+}
+
+.hero-kind {
+  font-size: 10.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--tone-deep);
+}
+
+.hero-title {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  margin-top: 5px;
+  font-size: clamp(22px, 3.4vw, 30px);
+  font-weight: 650;
+  letter-spacing: -0.015em;
+}
+
+.hero-name {
+  font-family: var(--font-kr);
+  color: var(--tone-deep);
+}
+
+.hero-ipa {
+  font-family: var(--font-ipa);
+  font-size: 0.52em;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: var(--ink-faint);
+}
+
+.hero-sound {
+  margin-top: 8px;
+  max-width: 54ch;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+/* Facts — a hairline grid of key details */
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(148px, 1fr));
+  gap: 1px;
+  margin: 0;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.fact {
+  min-width: 0;
+  padding: 12px 14px;
+  background: var(--surface);
+}
+
+.fact dt {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-faint);
+}
+
+.fact dd {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.fact dd [lang='ko'] {
+  font-family: var(--font-kr);
+}
+
+.fact-ipa {
+  font-family: var(--font-ipa);
+  color: var(--ink-faint);
+}
+
+.overview-note {
+  padding: 12px 14px;
+  background: var(--surface-muted);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  font-size: 13.5px;
+  color: var(--ink-soft);
+}
+
+/* Examples — words and sentences */
+
+.examples {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+}
+
+.example-col {
+  padding: 14px 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+}
+
+.example-heading {
+  margin-bottom: 8px;
+  font-size: 10.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--tone-deep);
+}
+
+.word-list,
+.sentence-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.word-item {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+}
+
+.sentence-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 9px 0;
+}
+
+.word-item + .word-item,
+.sentence-item + .sentence-item {
+  border-top: 1px solid var(--line);
+}
+
+.word-ko {
+  font-family: var(--font-kr);
+  font-size: 17px;
+  color: var(--ink);
+}
+
+.sentence-ko {
+  font-family: var(--font-kr);
+  font-size: 15px;
+  color: var(--ink);
+}
+
+.word-en,
+.sentence-en {
+  font-size: 12.5px;
+  color: var(--ink-faint);
+}
+
+.word-en {
+  text-align: right;
+}
+
+/* Practice entry cards */
+
+.practice-entry {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+}
+
+.practice-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  color: var(--ink);
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.practice-card:hover {
+  border-color: var(--tone);
+  background: var(--surface-muted);
+}
+
+.practice-card svg {
+  color: var(--ink-faint);
+  transition:
+    transform 0.15s ease,
+    color 0.15s ease;
+}
+
+.practice-card:hover svg {
+  transform: translateX(2px);
+  color: var(--tone-deep);
+}
+
+.practice-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.practice-card-title {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.practice-card-text {
+  font-size: 12.5px;
+  color: var(--ink-faint);
+}
+
+.practice-card-text [lang='ko'] {
+  font-family: var(--font-kr);
+  font-size: 1.15em;
+  color: var(--tone-deep);
+}
+
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes jamo-settle {
+  0% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
 /* Hint toggle */
 
 .hint-toggle {
@@ -828,6 +1122,20 @@
   .brief {
     grid-template-columns: auto minmax(0, 1fr);
     gap: 12px;
+  }
+
+  .hero {
+    gap: 16px;
+    padding: 16px;
+  }
+
+  .hero-tile {
+    width: 104px;
+    height: 104px;
+  }
+
+  .hero-tile span {
+    font-size: 60px;
   }
 
   .hint-toggle {

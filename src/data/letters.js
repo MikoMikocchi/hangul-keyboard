@@ -1,4 +1,5 @@
-// The 40 Hangul letters in keyboard order: name, sound, and four practice words each.
+// The 40 Hangul letters in keyboard order: name, sound, where the letter can
+// sit in a syllable, a short note, four practice words and two example sentences.
 
 export const GROUPS = [
   { id: "home-row", label: "Home row" },
@@ -18,12 +19,18 @@ export const LETTERS = [
     romanName: "mieum",
     roman: "m",
     ipa: "/m/",
+    positions: ["initial", "final"],
     sound: "Like the m in moon: close your lips and let the sound hum gently through your nose.",
+    note: "One of the seven letters allowed at the end of a syllable, where it closes the lips for a soft m.",
     words: [
       { ko: "마음", en: "heart, mind" },
       { ko: "엄마", en: "mom" },
       { ko: "모자", en: "hat" },
       { ko: "마을", en: "village" },
+    ],
+    sentences: [
+      { ko: "아침에 밥을 먹어요.", en: "I eat a meal in the morning." },
+      { ko: "엄마가 문을 열어요.", en: "Mom opens the door." },
     ],
   },
   {
@@ -35,12 +42,18 @@ export const LETTERS = [
     romanName: "nieun",
     roman: "n",
     ipa: "/n/",
+    positions: ["initial", "final"],
     sound: "Like the n in nose. Touch the tip of your tongue to the ridge just behind your top teeth.",
+    note: "Ends many syllables as a gentle n; it is one of the seven basic final consonants.",
     words: [
       { ko: "나무", en: "tree" },
       { ko: "눈", en: "eye, snow" },
       { ko: "안녕", en: "hello" },
       { ko: "하나", en: "one" },
+    ],
+    sentences: [
+      { ko: "나는 매일 누나를 만나요.", en: "I meet my older sister every day." },
+      { ko: "손에 반지를 끼었어요.", en: "I put a ring on my finger." },
     ],
   },
   {
@@ -52,12 +65,18 @@ export const LETTERS = [
     romanName: "ieung",
     roman: "silent / ng",
     ipa: "silent, /ŋ/",
+    positions: ["initial", "final"],
     sound: "At the start of a syllable it is silent — a quiet placeholder for the vowel. At the bottom of a syllable it sounds like the ng in song.",
+    note: "The only consonant that is either silent or a nasal ng, depending on where it sits in the syllable.",
     words: [
       { ko: "아이", en: "child" },
       { ko: "우유", en: "milk" },
       { ko: "오이", en: "cucumber" },
       { ko: "영어", en: "English" },
+    ],
+    sentences: [
+      { ko: "아이가 우유를 마셔요.", en: "The child drinks milk." },
+      { ko: "오늘은 영어를 공부해요.", en: "Today I study English." },
     ],
   },
   {
@@ -69,12 +88,18 @@ export const LETTERS = [
     romanName: "rieul",
     roman: "r / l",
     ipa: "/ɾ, l/",
+    positions: ["initial", "final"],
     sound: "A light tap between r and l — one quick flick of the tongue, like the tt in American “butter.” At the end of a syllable it settles into a clear l.",
+    note: "Between vowels it taps; as a final it becomes a clear l. It is never doubled at the start of a word.",
     words: [
       { ko: "라면", en: "ramen" },
       { ko: "사랑", en: "love" },
       { ko: "우리", en: "we, our" },
       { ko: "다리", en: "leg, bridge" },
+    ],
+    sentences: [
+      { ko: "우리는 라면을 자주 먹어요.", en: "We often eat ramen." },
+      { ko: "사랑은 서로를 위한 마음이에요.", en: "Love is a heart meant for each other." },
     ],
   },
   {
@@ -86,12 +111,18 @@ export const LETTERS = [
     romanName: "hieut",
     roman: "h",
     ipa: "/h/",
+    positions: ["initial", "final"],
     sound: "Like the h in hello, but softer — a light puff of air from the back of the throat.",
+    note: "Quietly weakens or disappears between voiced sounds; as a final consonant it is barely heard.",
     words: [
       { ko: "하늘", en: "sky" },
       { ko: "하나", en: "one" },
       { ko: "고향", en: "hometown" },
       { ko: "행복", en: "happiness" },
+    ],
+    sentences: [
+      { ko: "하늘이 참 맑아요.", en: "The sky is very clear." },
+      { ko: "우리는 행복한 하루를 보냈어요.", en: "We had a happy day." },
     ],
   },
   {
@@ -103,12 +134,18 @@ export const LETTERS = [
     romanName: "o",
     roman: "o",
     ipa: "/o/",
+    positions: ["medial"],
     sound: "Like the o in go, with rounded lips — but keep it short and clean, without the glide at the end.",
+    note: "A vowel written below the consonant. It joins other vowels to build diphthongs such as ㅘ.",
     words: [
       { ko: "오이", en: "cucumber" },
       { ko: "고기", en: "meat" },
       { ko: "소", en: "cow" },
       { ko: "토요일", en: "Saturday" },
+    ],
+    sentences: [
+      { ko: "고기가 참 맛있어요.", en: "The meat is really delicious." },
+      { ko: "우리는 토요일에 소풍을 가요.", en: "We go on a picnic on Saturday." },
     ],
   },
   {
@@ -120,12 +157,18 @@ export const LETTERS = [
     romanName: "eo",
     roman: "eo",
     ipa: "/ʌ/",
+    positions: ["medial"],
     sound: "Like the u in cup or the aw in saw, with a relaxed, open mouth. It is not the “yo” in yoga.",
+    note: "Written to the right of the consonant as a single vertical stroke facing left.",
     words: [
       { ko: "어머니", en: "mother" },
       { ko: "언어", en: "language" },
       { ko: "서울", en: "Seoul" },
       { ko: "커피", en: "coffee" },
+    ],
+    sentences: [
+      { ko: "어머니는 커피를 좋아하세요.", en: "Mother likes coffee." },
+      { ko: "서울에는 사람이 많아요.", en: "There are many people in Seoul." },
     ],
   },
   {
@@ -137,12 +180,18 @@ export const LETTERS = [
     romanName: "a",
     roman: "a",
     ipa: "/a/",
+    positions: ["medial"],
     sound: "Like the a in father, bright and open — a little shorter than the English “ah.”",
+    note: "Its vertical line and rightward tick are the base of the y-vowel ㅑ and the diphthongs ㅐ and ㅘ.",
     words: [
       { ko: "사과", en: "apple" },
       { ko: "바다", en: "sea" },
       { ko: "가방", en: "bag" },
       { ko: "나라", en: "country" },
+    ],
+    sentences: [
+      { ko: "바다에 가고 싶어요.", en: "I want to go to the sea." },
+      { ko: "사과를 하나 주세요.", en: "Please give me one apple." },
     ],
   },
   {
@@ -154,12 +203,18 @@ export const LETTERS = [
     romanName: "i",
     roman: "i",
     ipa: "/i/",
+    positions: ["medial"],
     sound: "Like the ee in see, but short and crisp — no long glide.",
+    note: "A single vertical stroke; added to other vowels it creates the i- and y-glides (ㅏ → ㅐ, ㅗ → ㅚ).",
     words: [
       { ko: "이름", en: "name" },
       { ko: "시간", en: "time" },
       { ko: "이모", en: "aunt" },
       { ko: "비", en: "rain" },
+    ],
+    sentences: [
+      { ko: "시간이 참 빨리 가네요.", en: "Time really flies." },
+      { ko: "이름이 어떻게 되세요?", en: "What is your name?" },
     ],
   },
   {
@@ -171,12 +226,18 @@ export const LETTERS = [
     romanName: "bieup",
     roman: "b / p",
     ipa: "/p~b/",
+    positions: ["initial", "final"],
     sound: "Like b in book at the start of a word, and a soft p at the end. Keep it gentle and unaspirated — very little puff of air.",
+    note: "As a final it closes the lips; before ㄴ or ㅁ it often sounds like an m.",
     words: [
       { ko: "바다", en: "sea" },
       { ko: "가방", en: "bag" },
       { ko: "비", en: "rain" },
       { ko: "아버지", en: "father" },
+    ],
+    sentences: [
+      { ko: "가방에 책을 넣었어요.", en: "I put the book in the bag." },
+      { ko: "비가 와서 우산을 챙겼어요.", en: "I took an umbrella because it rained." },
     ],
   },
   {
@@ -188,12 +249,18 @@ export const LETTERS = [
     romanName: "jieut",
     roman: "j",
     ipa: "/tɕ~dʑ/",
+    positions: ["initial", "final"],
     sound: "Like the j in jump, but lighter and softer — the tongue stays flat behind the ridge, with none of the heavy English buzz.",
+    note: "Lightly aspirated. As a final it is unreleased, like a held t.",
     words: [
       { ko: "자동차", en: "car" },
       { ko: "가족", en: "family" },
       { ko: "저녁", en: "evening" },
       { ko: "지갑", en: "wallet" },
+    ],
+    sentences: [
+      { ko: "저녁에 가족이 다 모여요.", en: "In the evening the whole family gathers." },
+      { ko: "자동차가 빠르게 지나갔어요.", en: "A car passed by quickly." },
     ],
   },
   {
@@ -205,12 +272,18 @@ export const LETTERS = [
     romanName: "digeut",
     roman: "d / t",
     ipa: "/t~d/",
+    positions: ["initial", "final"],
     sound: "Like d in day at the start of a word, and a crisp t at the end. Soft and unaspirated.",
+    note: "As a final it flattens to a t and often blends into the consonant that follows.",
     words: [
       { ko: "다리", en: "leg, bridge" },
       { ko: "어디", en: "where" },
       { ko: "도시", en: "city" },
       { ko: "드라마", en: "drama" },
+    ],
+    sentences: [
+      { ko: "우리는 도시에 살아요.", en: "We live in the city." },
+      { ko: "어디에서 오셨어요?", en: "Where are you from?" },
     ],
   },
   {
@@ -222,12 +295,18 @@ export const LETTERS = [
     romanName: "giyeok",
     roman: "g / k",
     ipa: "/k~g/",
+    positions: ["initial", "final"],
     sound: "Like g in go at the start of a word and a clipped k at the end. Keep it light, without a strong burst of air.",
+    note: "Between vowels it voices to g; as a final it is an unreleased k.",
     words: [
       { ko: "가구", en: "furniture" },
       { ko: "고기", en: "meat" },
       { ko: "가방", en: "bag" },
       { ko: "한국", en: "Korea" },
+    ],
+    sentences: [
+      { ko: "고기가 참 좋아요.", en: "I really like meat." },
+      { ko: "한국은 가을이 아름다워요.", en: "Korea's autumn is beautiful." },
     ],
   },
   {
@@ -239,12 +318,18 @@ export const LETTERS = [
     romanName: "siot",
     roman: "s",
     ipa: "/s~ɕ/",
+    positions: ["initial", "final"],
     sound: "Like s in see. Before the vowel ㅣ or a y-vowel it softens toward the sh in sheep.",
+    note: "Its final form is a quiet t-sound, not a hiss.",
     words: [
       { ko: "사과", en: "apple" },
       { ko: "사람", en: "person" },
       { ko: "도시", en: "city" },
       { ko: "버스", en: "bus" },
+    ],
+    sentences: [
+      { ko: "사람이 너무 많아요.", en: "There are too many people." },
+      { ko: "바다에서 수영을 해요.", en: "I swim in the sea." },
     ],
   },
   {
@@ -256,12 +341,18 @@ export const LETTERS = [
     romanName: "yo",
     roman: "yo",
     ipa: "/jo/",
+    positions: ["medial"],
     sound: "Like yo in yoga, with rounded lips on the o.",
+    note: "The y-partner of ㅗ — a quick y glide into it.",
     words: [
       { ko: "요리", en: "cooking, cuisine" },
       { ko: "요일", en: "day of the week" },
       { ko: "교실", en: "classroom" },
       { ko: "좋아요", en: "good, I like it" },
+    ],
+    sentences: [
+      { ko: "오늘은 무슨 요일이에요?", en: "What day of the week is it today?" },
+      { ko: "저는 요리를 잘해요.", en: "I cook well." },
     ],
   },
   {
@@ -273,12 +364,18 @@ export const LETTERS = [
     romanName: "yeo",
     roman: "yeo",
     ipa: "/jʌ/",
+    positions: ["medial"],
     sound: "Like the “yu” in young or the “yaw” in yawning, but without a w glide: yeo.",
+    note: "The y-partner of ㅓ, written as two short strokes beside the consonant.",
     words: [
       { ko: "여자", en: "woman" },
       { ko: "여행", en: "travel" },
       { ko: "겨울", en: "winter" },
       { ko: "여기", en: "here" },
+    ],
+    sentences: [
+      { ko: "여기에서 여행을 시작해요.", en: "The trip starts here." },
+      { ko: "저 여자는 겨울을 좋아해요.", en: "That woman likes winter." },
     ],
   },
   {
@@ -290,12 +387,18 @@ export const LETTERS = [
     romanName: "ya",
     roman: "ya",
     ipa: "/ja/",
+    positions: ["medial"],
     sound: "Like ya in yard, bright and open.",
+    note: "The y-partner of ㅏ — a y glide before the open a.",
     words: [
       { ko: "야구", en: "baseball" },
       { ko: "야채", en: "vegetable" },
       { ko: "양", en: "sheep" },
       { ko: "약속", en: "promise, plan" },
+    ],
+    sentences: [
+      { ko: "우리는 야구를 좋아해요.", en: "We like baseball." },
+      { ko: "약속은 꼭 지켜야 해요.", en: "You must keep a promise." },
     ],
   },
   {
@@ -307,12 +410,18 @@ export const LETTERS = [
     romanName: "ae",
     roman: "ae",
     ipa: "/ɛ/",
+    positions: ["medial"],
     sound: "Like the e in bed or the a in cat — an open e. In modern Korean most speakers say ㅐ and ㅔ the same way.",
+    note: "Historically ㅏ + ㅣ, but today it is a single open e that usually sounds the same as ㅔ.",
     words: [
       { ko: "개", en: "dog" },
       { ko: "새", en: "bird" },
       { ko: "생일", en: "birthday" },
       { ko: "냉면", en: "cold noodles" },
+    ],
+    sentences: [
+      { ko: "새가 나무에 앉아 있어요.", en: "A bird is sitting on the tree." },
+      { ko: "내일은 언니 생일이에요.", en: "Tomorrow is my sister's birthday." },
     ],
   },
   {
@@ -324,12 +433,18 @@ export const LETTERS = [
     romanName: "e",
     roman: "e",
     ipa: "/e/",
+    positions: ["medial"],
     sound: "Like the e in bed, a little tighter and closer than ㅐ. Younger speakers pronounce ㅐ and ㅔ identically, so let the spelling guide your fingers.",
+    note: "Historically ㅓ + ㅣ; most modern speakers pronounce it identically to ㅐ.",
     words: [
       { ko: "네", en: "yes" },
       { ko: "세수", en: "washing your face" },
       { ko: "게임", en: "game" },
       { ko: "메뉴", en: "menu" },
+    ],
+    sentences: [
+      { ko: "메뉴를 보여 주세요.", en: "Please show me the menu." },
+      { ko: "네, 게임을 좋아해요.", en: "Yes, I like games." },
     ],
   },
   {
@@ -341,12 +456,18 @@ export const LETTERS = [
     romanName: "kieuk",
     roman: "k",
     ipa: "/kʰ/",
+    positions: ["initial", "final"],
     sound: "An aspirated k: say “k” with a clear puff of air, as in kite. Stronger and breathier than ㄱ.",
+    note: "The aspirated partner of ㄱ — the same tongue position, with an extra puff of air.",
     words: [
       { ko: "커피", en: "coffee" },
       { ko: "케이크", en: "cake" },
       { ko: "키", en: "key, height" },
       { ko: "코", en: "nose" },
+    ],
+    sentences: [
+      { ko: "커피를 한 잔 마셔요.", en: "I drink a cup of coffee." },
+      { ko: "케이크가 맛있어 보여요.", en: "The cake looks delicious." },
     ],
   },
   {
@@ -358,12 +479,18 @@ export const LETTERS = [
     romanName: "tieut",
     roman: "t",
     ipa: "/tʰ/",
+    positions: ["initial", "final"],
     sound: "An aspirated t: like t in top, with a noticeable puff of air. Stronger than ㄷ.",
+    note: "The aspirated partner of ㄷ; as a final it becomes just a held t.",
     words: [
       { ko: "토요일", en: "Saturday" },
       { ko: "파티", en: "party" },
       { ko: "티켓", en: "ticket" },
       { ko: "기타", en: "guitar" },
+    ],
+    sentences: [
+      { ko: "토요일에 파티가 있어요.", en: "There is a party on Saturday." },
+      { ko: "기타를 배우고 싶어요.", en: "I want to learn the guitar." },
     ],
   },
   {
@@ -375,12 +502,18 @@ export const LETTERS = [
     romanName: "chieut",
     roman: "ch",
     ipa: "/tɕʰ/",
+    positions: ["initial", "final"],
     sound: "An aspirated ch, like ch in cheese with a puff of air. Lighter than English j and breathier than ㅈ.",
+    note: "The aspirated partner of ㅈ — a light, airy ch.",
     words: [
       { ko: "차", en: "tea, car" },
       { ko: "친구", en: "friend" },
       { ko: "고추", en: "chili pepper" },
       { ko: "지하철", en: "subway" },
+    ],
+    sentences: [
+      { ko: "친구와 차를 마셔요.", en: "I drink tea with a friend." },
+      { ko: "지하철로 회사에 가요.", en: "I go to work by subway." },
     ],
   },
   {
@@ -392,12 +525,18 @@ export const LETTERS = [
     romanName: "pieup",
     roman: "p",
     ipa: "/pʰ/",
+    positions: ["initial", "final"],
     sound: "An aspirated p: like p in pot, with a clear puff of air. Stronger than ㅂ.",
+    note: "The aspirated partner of ㅂ — a firm p with a clear puff.",
     words: [
       { ko: "피자", en: "pizza" },
       { ko: "커피", en: "coffee" },
       { ko: "편지", en: "letter" },
       { ko: "포도", en: "grapes" },
+    ],
+    sentences: [
+      { ko: "피자를 좋아하세요?", en: "Do you like pizza?" },
+      { ko: "포도가 아주 달아요.", en: "The grapes are very sweet." },
     ],
   },
   {
@@ -409,12 +548,18 @@ export const LETTERS = [
     romanName: "yu",
     roman: "yu",
     ipa: "/ju/",
+    positions: ["medial"],
     sound: "Like “you,” said quickly and lightly, with rounded lips.",
+    note: "The y-partner of ㅜ — a y glide into a rounded u.",
     words: [
       { ko: "우유", en: "milk" },
       { ko: "유리", en: "glass" },
       { ko: "교육", en: "education" },
       { ko: "휴일", en: "holiday, day off" },
+    ],
+    sentences: [
+      { ko: "우유를 매일 마셔요.", en: "I drink milk every day." },
+      { ko: "휴일에 교육을 받아요.", en: "On my day off I take a class." },
     ],
   },
   {
@@ -426,12 +571,18 @@ export const LETTERS = [
     romanName: "u",
     roman: "u",
     ipa: "/u/",
+    positions: ["medial"],
     sound: "Like oo in moon, but short and pure — no w glide.",
+    note: "A vowel written below the consonant, said with rounded lips.",
     words: [
       { ko: "우유", en: "milk" },
       { ko: "나무", en: "tree" },
       { ko: "구두", en: "dress shoes" },
       { ko: "수요일", en: "Wednesday" },
+    ],
+    sentences: [
+      { ko: "나무 아래에서 쉬어요.", en: "I rest under the tree." },
+      { ko: "수요일에 구두를 사요.", en: "On Wednesday I buy shoes." },
     ],
   },
   {
@@ -443,12 +594,18 @@ export const LETTERS = [
     romanName: "eu",
     roman: "eu",
     ipa: "/ɯ/",
+    positions: ["medial"],
     sound: "Like the oo in good, but with your lips spread flat instead of rounded — a relaxed “uh” said with a slight smile.",
+    note: "A single horizontal stroke; keep the lips flat and spread, never rounded.",
     words: [
       { ko: "음악", en: "music" },
       { ko: "이름", en: "name" },
       { ko: "그림", en: "picture, drawing" },
       { ko: "크다", en: "to be big" },
+    ],
+    sentences: [
+      { ko: "음악을 들으면서 그림을 그려요.", en: "I draw while listening to music." },
+      { ko: "이름을 크게 써 주세요.", en: "Please write your name in large letters." },
     ],
   },
   {
@@ -460,12 +617,18 @@ export const LETTERS = [
     romanName: "ssangbieup",
     roman: "pp",
     ipa: "/p͈/",
+    positions: ["initial"],
     sound: "A tense, tight p: press your lips together firmly and release with almost no air, like p in “spin” but stronger.",
+    note: "The tense double of ㅂ — pressed tight with almost no air. It never ends a syllable.",
     words: [
       { ko: "빵", en: "bread" },
       { ko: "아빠", en: "dad" },
       { ko: "빠르다", en: "to be fast" },
       { ko: "바쁘다", en: "to be busy" },
+    ],
+    sentences: [
+      { ko: "아빠가 빵을 사 오셨어요.", en: "Dad bought bread." },
+      { ko: "바쁘지만 빨리 갈게요.", en: "I'm busy, but I'll go quickly." },
     ],
   },
   {
@@ -477,12 +640,18 @@ export const LETTERS = [
     romanName: "ssangjieut",
     roman: "jj",
     ipa: "/tɕ͈/",
+    positions: ["initial"],
     sound: "A tense, tight j: like j in jeep but harder and tenser, with no puff of air.",
+    note: "The tense double of ㅈ, with none of the airy release of ㅊ.",
     words: [
       { ko: "짜다", en: "to be salty" },
       { ko: "찌개", en: "stew" },
       { ko: "짜장면", en: "jajangmyeon noodles" },
       { ko: "쭉", en: "straight, continuously" },
+    ],
+    sentences: [
+      { ko: "찌개가 정말 짜요.", en: "The stew is really salty." },
+      { ko: "짜장면을 주문했어요.", en: "I ordered jajangmyeon." },
     ],
   },
   {
@@ -494,12 +663,18 @@ export const LETTERS = [
     romanName: "ssangdigeut",
     roman: "tt",
     ipa: "/t͈/",
+    positions: ["initial"],
     sound: "A tense, tight t: like t in “stop” with no puff of air, the tongue pressed firmly behind the teeth.",
+    note: "The tense double of ㄷ — a tight t that cannot be a final consonant.",
     words: [
       { ko: "딸", en: "daughter" },
       { ko: "딸기", en: "strawberry" },
       { ko: "또", en: "again, also" },
       { ko: "떡", en: "rice cake" },
+    ],
+    sentences: [
+      { ko: "딸기가 아주 달아요.", en: "The strawberry is very sweet." },
+      { ko: "또 떡을 먹을래요?", en: "Do you want to eat rice cake again?" },
     ],
   },
   {
@@ -511,12 +686,18 @@ export const LETTERS = [
     romanName: "ssanggiyeok",
     roman: "kk",
     ipa: "/k͈/",
+    positions: ["initial", "final"],
     sound: "A tense, tight k: like k in “sky” with almost no air, the back of the tongue pressed firm.",
+    note: "The tense double of ㄱ; as a final it is an unreleased k.",
     words: [
       { ko: "꽃", en: "flower" },
       { ko: "꿈", en: "dream" },
       { ko: "까치", en: "magpie" },
       { ko: "끝", en: "end" },
+    ],
+    sentences: [
+      { ko: "꽃이 활짝 피었어요.", en: "The flower has bloomed fully." },
+      { ko: "나는 꿈을 꾸어요.", en: "I have a dream." },
     ],
   },
   {
@@ -528,12 +709,18 @@ export const LETTERS = [
     romanName: "ssangsiot",
     roman: "ss",
     ipa: "/s͈/",
+    positions: ["initial", "final"],
     sound: "A tense, hissing s: hold the sound a little tighter and longer than ㅅ, without its airy softness.",
+    note: "The tense double of ㅅ — a firmer hiss. A very common final consonant.",
     words: [
       { ko: "쌀", en: "rice" },
       { ko: "쓰다", en: "to write, to use, bitter" },
       { ko: "있어요", en: "there is, I have" },
       { ko: "했어요", en: "did" },
+    ],
+    sentences: [
+      { ko: "쌀로 밥을 지어요.", en: "I cook rice from rice grains." },
+      { ko: "지금 친구가 집에 있어요.", en: "A friend is at home right now." },
     ],
   },
   {
@@ -545,12 +732,18 @@ export const LETTERS = [
     romanName: "yae",
     roman: "yae",
     ipa: "/jɛ/",
+    positions: ["medial"],
     sound: "Like “ye” in yes, with the open vowel of ㅐ: yae. Like ㅐ and ㅔ, it usually sounds the same as ㅖ today.",
+    note: "The y-partner of ㅐ; rare, and it usually sounds the same as ㅖ.",
     words: [
       { ko: "얘기", en: "story, talk" },
       { ko: "걔", en: "that person (informal)" },
       { ko: "쟤", en: "that person over there" },
       { ko: "얘기해요", en: "talks, tells" },
+    ],
+    sentences: [
+      { ko: "얘기가 참 재미있어요.", en: "The story is really fun." },
+      { ko: "걔는 좋은 사람이에요.", en: "That person is a good person." },
     ],
   },
   {
@@ -562,12 +755,18 @@ export const LETTERS = [
     romanName: "ye",
     roman: "ye",
     ipa: "/je/",
+    positions: ["medial"],
     sound: "Like “ye” in yes, with the tighter e of ㅔ: ye. In everyday speech it often sounds the same as ㅒ.",
+    note: "The y-partner of ㅔ; in everyday speech it merges with ㅒ.",
     words: [
       { ko: "예약", en: "reservation" },
       { ko: "시계", en: "watch, clock" },
       { ko: "계획", en: "plan" },
       { ko: "예쁘다", en: "to be pretty" },
+    ],
+    sentences: [
+      { ko: "내일 예약이 있어요.", en: "I have a reservation tomorrow." },
+      { ko: "시계가 정말 예뻐요.", en: "The watch is really pretty." },
     ],
   },
   {
@@ -579,12 +778,18 @@ export const LETTERS = [
     romanName: "wa",
     roman: "wa",
     ipa: "/wa/",
+    positions: ["medial"],
     sound: "Like wa in water: a quick w glide into the open a of ㅏ.",
+    note: "A compound vowel: ㅗ glides quickly into ㅏ.",
     words: [
       { ko: "과일", en: "fruit" },
       { ko: "사과", en: "apple" },
       { ko: "화요일", en: "Tuesday" },
       { ko: "와요", en: "comes" },
+    ],
+    sentences: [
+      { ko: "과일을 사러 시장에 가요.", en: "I go to the market to buy fruit." },
+      { ko: "화요일에 사과를 먹었어요.", en: "I ate an apple on Tuesday." },
     ],
   },
   {
@@ -596,12 +801,18 @@ export const LETTERS = [
     romanName: "wae",
     roman: "wae",
     ipa: "/wɛ/",
+    positions: ["medial"],
     sound: "Like “we” in wet, with the open ㅐ vowel: wae.",
+    note: "A compound of ㅗ + ㅐ; today it usually sounds like ㅚ and ㅞ.",
     words: [
       { ko: "왜", en: "why" },
       { ko: "왜요", en: "why? (polite)" },
       { ko: "돼지", en: "pig" },
       { ko: "괜찮아요", en: "it’s okay, I’m fine" },
+    ],
+    sentences: [
+      { ko: "왜 이렇게 바빠요?", en: "Why are you so busy?" },
+      { ko: "돼지고기를 좋아해요?", en: "Do you like pork?" },
     ],
   },
   {
@@ -613,12 +824,18 @@ export const LETTERS = [
     romanName: "woe",
     roman: "woe",
     ipa: "/we, ø/",
+    positions: ["medial"],
     sound: "Like “we” in wedding, or a rounded “oh” with the tongue saying e. Most speakers say “we” today.",
+    note: "Historically a rounded ö; most speakers now say a simple we.",
     words: [
       { ko: "외국", en: "foreign country" },
       { ko: "회사", en: "company" },
       { ko: "교회", en: "church" },
       { ko: "회의", en: "meeting" },
+    ],
+    sentences: [
+      { ko: "외국에서 회사를 다녀요.", en: "I work at a company abroad." },
+      { ko: "교회에 사람이 많아요.", en: "There are many people at church." },
     ],
   },
   {
@@ -630,12 +847,18 @@ export const LETTERS = [
     romanName: "wo",
     roman: "wo",
     ipa: "/wʌ/",
+    positions: ["medial"],
     sound: "Like “wo” in wonder, with the open ㅓ vowel: wo.",
+    note: "A compound vowel: ㅜ glides into ㅓ.",
     words: [
       { ko: "뭐", en: "what" },
       { ko: "더워요", en: "it’s hot" },
       { ko: "추워요", en: "it’s cold" },
       { ko: "배워요", en: "learns, I learn" },
+    ],
+    sentences: [
+      { ko: "뭐라고 말했어요?", en: "What did you say?" },
+      { ko: "오늘은 너무 더워요.", en: "It's too hot today." },
     ],
   },
   {
@@ -647,12 +870,18 @@ export const LETTERS = [
     romanName: "we",
     roman: "we",
     ipa: "/we/",
+    positions: ["medial"],
     sound: "Like “we” in wet, with the tighter ㅔ vowel. In everyday speech ㅙ, ㅚ and ㅞ often sound alike; the spelling tells them apart.",
+    note: "A compound of ㅜ + ㅔ; it merged in sound with ㅙ and ㅚ.",
     words: [
       { ko: "웨이터", en: "waiter" },
       { ko: "스웨터", en: "sweater" },
       { ko: "웨딩", en: "wedding" },
       { ko: "웨일스", en: "Wales" },
+    ],
+    sentences: [
+      { ko: "스웨터를 입었어요.", en: "I put on a sweater." },
+      { ko: "웨딩 사진을 찍어요.", en: "We take wedding photos." },
     ],
   },
   {
@@ -664,12 +893,18 @@ export const LETTERS = [
     romanName: "wi",
     roman: "wi",
     ipa: "/wi/",
+    positions: ["medial"],
     sound: "Like “we” in queen: a quick w glide into the crisp ee of ㅣ.",
+    note: "A compound of ㅜ + ㅣ, pronounced wi.",
     words: [
       { ko: "위", en: "above, stomach" },
       { ko: "귀", en: "ear" },
       { ko: "뒤", en: "behind, back" },
       { ko: "쥐", en: "mouse, rat" },
+    ],
+    sentences: [
+      { ko: "귀가 아파요.", en: "My ear hurts." },
+      { ko: "책이 책상 위에 있어요.", en: "The book is on the desk." },
     ],
   },
   {
@@ -681,12 +916,18 @@ export const LETTERS = [
     romanName: "ui",
     roman: "ui",
     ipa: "/ɰi/",
+    positions: ["medial"],
     sound: "Start with the flat ㅡ and glide quickly into ㅣ: “u-ee” in one breath. As a possessive particle it is often shortened to “e” in speech.",
+    note: "A compound of ㅡ + ㅣ; as a possessive particle it is usually said simply as e.",
     words: [
       { ko: "의사", en: "doctor" },
       { ko: "의자", en: "chair" },
       { ko: "의미", en: "meaning" },
       { ko: "주의", en: "caution, attention" },
+    ],
+    sentences: [
+      { ko: "의사가 의자에 앉아 있어요.", en: "The doctor is sitting on the chair." },
+      { ko: "이 말의 의미를 몰라요.", en: "I don't know the meaning of this word." },
     ],
   },
 ]
