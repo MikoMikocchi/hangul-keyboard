@@ -125,7 +125,7 @@ export default function LearnHomePage() {
           <div className="unit-stack">
             {UNITS.map((unit) => (
               <section
-                className="unit-block"
+                className={`unit-block tone-${unit.tone}`}
                 key={unit.id}
                 aria-labelledby={`unit-${unit.id}`}
               >

@@ -125,7 +125,7 @@ export default function LearnLessonPage() {
 
         <div className="lesson-layout">
           <LessonRail activeId={lesson.id} lessons={lessons} />
-          <div className="lesson-main">
+          <div className={`lesson-main tone-${unit.tone}`}>
             <LessonRail activeId={lesson.id} lessons={lessons} variant="mobile" />
 
             <article>

@@ -2,45 +2,59 @@
 @import '@fontsource-variable/noto-sans-kr';
 
 :root {
-  /* Palette — neutral paper and ink */
-  --bg: #f7f6f3;
-  --surface: #fffefb;
-  --surface-muted: #efede8;
-  --ink: #232220;
-  --ink-soft: #5d5a54;
-  --ink-faint: #7a766e;
-  --line: #e4e1da;
-  --line-strong: #cfcbc2;
-  --accent: #3a3733;
-  --accent-soft: #eae7e1;
-  --accent-ink: #3a3733;
-  --success: #3d7c63;
-  --success-soft: #e6f2ec;
-  --focus: #2f5e8c;
+  /* Palette — cool blue-grey paper with a 2014 Material blue/cyan accent */
+  --bg: #edf3f8;
+  --surface: #ffffff;
+  --surface-muted: #e7eff5;
+  --ink: #22313f;
+  --ink-soft: #546a7b;
+  --ink-faint: #7b8fa1;
+  --line: #d6e2ec;
+  --line-strong: #b4c7d6;
+  --accent: #1e88e5;
+  --accent-dark: #1565c0;
+  --accent-soft: #e3f2fd;
+  --accent-ink: #1565c0;
+  --cyan: #00acc1;
+  --cyan-soft: #e0f7fa;
+  --success: #43a047;
+  --success-soft: #e8f5e9;
+  --danger: #d32f2f;
+  --focus: #1565c0;
 
   /* Finger-zone colours used by the touch-typing keyboard */
-  --finger-pinky: #e59baa;
-  --finger-ring: #e9bd85;
-  --finger-middle: #96c5ae;
-  --finger-index: #91b3db;
-  --finger-thumb: #c9b59d;
-  --finger-pinky-ink: #9a3f53;
-  --finger-ring-ink: #885a20;
-  --finger-middle-ink: #2f6a56;
-  --finger-index-ink: #345b86;
-  --finger-thumb-ink: #6b5742;
+  --finger-pinky: #f48fb1;
+  --finger-ring: #ffb74d;
+  --finger-middle: #81c784;
+  --finger-index: #64b5f6;
+  --finger-thumb: #90a4ae;
+  --finger-pinky-ink: #ad1457;
+  --finger-ring-ink: #e65100;
+  --finger-middle-ink: #2e7d32;
+  --finger-index-ink: #1565c0;
+  --finger-thumb-ink: #455a64;
+
+  /* Unit colours — each lesson group in the course has its own tone */
+  --tone-blue: #1e88e5;
+  --tone-cyan: #00acc1;
+  --tone-teal: #00897b;
+  --tone-purple: #7e57c2;
+  --tone-pink: #d81b60;
 
   /* Type */
-  --font-sans: 'Inter Variable', 'Noto Sans KR Variable', system-ui, -apple-system,
-    'Segoe UI', sans-serif;
-  --font-kr: 'Noto Sans KR Variable', 'Inter Variable', sans-serif;
+  --font-sans: 'Inter Variable', 'Noto Sans KR Variable', 'Segoe UI', Roboto, Arial,
+    sans-serif;
+  --font-kr: 'Noto Sans KR Variable', 'Inter Variable', 'Malgun Gothic', sans-serif;
   --font-mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace;
 
   /* Layout */
   --container: 1040px;
-  --gutter: clamp(18px, 4vw, 32px);
-  --radius: 14px;
-  --radius-lg: 24px;
+  --gutter: clamp(16px, 4vw, 28px);
+  --drawer-w: 272px;
+  --radius: 3px;
+  --radius-lg: 4px;
+  --shadow-1: 0 1px 3px rgba(16, 42, 67, 0.12), 0 1px 2px rgba(16, 42, 67, 0.08);
+  --shadow-2: 0 3px 8px rgba(16, 42, 67, 0.16), 0 1px 3px rgba(16, 42, 67, 0.1);
 }
 
 *,
@@ -62,7 +76,7 @@ body {
   color: var(--ink);
   font-family: var(--font-sans);
   font-size: 16px;
-  font-weight: 450;
+  font-weight: 400;
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -112,11 +126,11 @@ svg {
 :focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 2px;
-  border-radius: 6px;
+  border-radius: 2px;
 }
 
 ::selection {
-  background: #dcd8d0;
+  background: #bbdefb;
   color: var(--ink);
 }
 
@@ -143,11 +157,11 @@ svg {
   top: 10px;
   left: 10px;
   z-index: 100;
-  padding: 10px 16px;
-  border-radius: 8px;
-  background: var(--ink);
+  padding: 9px 14px;
+  border-radius: 2px;
+  background: var(--accent-dark);
   color: #fff;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 600;
   transform: translateY(-200%);
 }
@@ -157,24 +171,25 @@ svg {
 }
 
 /* ------------------------------------------------------------------ */
-/* Buttons                                                             */
+/* Buttons — flat raised Material buttons                              */
 /* ------------------------------------------------------------------ */
 
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 9px;
-  min-height: 44px;
-  padding: 0 18px;
-  border: 1.5px solid transparent;
-  border-radius: 13px;
+  gap: 8px;
+  min-height: 38px;
+  padding: 0 16px;
+  border: 1px solid transparent;
+  border-radius: 2px;
   background: transparent;
   font-family: var(--font-sans);
-  font-size: 15px;
+  font-size: 12.5px;
   font-weight: 600;
   line-height: 1;
-  letter-spacing: -0.01em;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
   white-space: nowrap;
   cursor: pointer;
   transition:
@@ -185,63 +200,68 @@ svg {
 }
 
 .btn:active:not(:disabled) {
+  box-shadow: none;
   transform: translateY(1px);
 }
 
 .btn:disabled {
-  opacity: 0.42;
+  opacity: 0.45;
   cursor: default;
+  box-shadow: none;
 }
 
 .btn--primary {
-  background: var(--ink);
-  color: #fffdf8;
+  background: var(--accent);
+  color: #fff;
+  box-shadow: var(--shadow-1);
 }
 
-.btn--primary:hover {
-  background: #3a3733;
+.btn--primary:hover:not(:disabled) {
+  background: var(--accent-dark);
+  box-shadow: var(--shadow-2);
 }
 
 .btn--secondary {
   border-color: var(--line-strong);
   background: var(--surface);
-  color: var(--ink);
+  color: var(--accent-dark);
 }
 
-.btn--secondary:hover {
-  border-color: var(--ink-soft);
+.btn--secondary:hover:not(:disabled) {
+  border-color: #90caf9;
+  background: #f3f9fe;
 }
 
 .btn--ghost {
-  border-color: var(--line);
-  background: var(--surface);
+  border-color: var(--line-strong);
+  background: transparent;
   color: var(--ink-soft);
 }
 
 .btn--ghost:hover:not(:disabled) {
-  border-color: var(--line-strong);
-  color: var(--ink);
+  border-color: #90caf9;
+  background: rgba(30, 136, 229, 0.07);
+  color: var(--accent-dark);
 }
 
 .btn--sm {
-  min-height: 36px;
-  padding: 0 14px;
-  border-radius: 999px;
-  font-size: 13.5px;
+  min-height: 30px;
+  padding: 0 11px;
+  border-radius: 2px;
+  font-size: 11.5px;
 }
 
 /* ------------------------------------------------------------------ */
-/* Header                                                              */
+/* Header — solid blue bar                                             */
 /* ------------------------------------------------------------------ */
 
 .site-header {
   position: sticky;
   top: 0;
   z-index: 20;
-  border-bottom: 1px solid rgba(231, 224, 213, 0.8);
-  background: rgba(248, 245, 239, 0.9);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
+  border-bottom: 1px solid #1565c0;
+  background: #1e88e5;
+  box-shadow: 0 2px 4px rgba(16, 42, 67, 0.22);
 }
 
 .header-inner {
@@ -249,7 +269,7 @@ svg {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  height: 66px;
+  height: 58px;
 }
 
 .brand {
@@ -257,49 +277,53 @@ svg {
   align-items: center;
   gap: 10px;
   flex: none;
-  border-radius: 12px;
+  border-radius: 2px;
 }
 
 .brand-mark {
   display: grid;
   place-items: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
-  background: var(--ink);
-  color: #fffdf8;
+  width: 32px;
+  height: 32px;
+  border-radius: 2px;
+  background: #fff;
+  color: #1565c0;
 }
 
 .brand-mark span {
   font-family: var(--font-kr);
-  font-size: 21px;
+  font-size: 20px;
   font-weight: 600;
   line-height: 1;
-  letter-spacing: -0.02em;
   transform: translateY(-1px);
 }
 
 .brand-name {
-  font-size: 20px;
-  font-weight: 750;
+  font-size: 19px;
+  font-weight: 600;
   line-height: 1;
-  letter-spacing: -0.035em;
-  color: var(--ink);
+  letter-spacing: 0;
+  color: #fff;
 }
 
 .site-nav {
   display: flex;
-  align-items: center;
-  gap: 4px;
+  align-items: stretch;
+  align-self: stretch;
+  gap: 2px;
 }
 
 .nav-link {
-  padding: 8px 14px;
-  border-radius: 999px;
-  font-size: 14.5px;
-  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 15px;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 12.5px;
+  font-weight: 600;
   line-height: 1.2;
-  color: var(--ink-soft);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  box-shadow: inset 0 -3px 0 transparent;
   transition:
     background-color 0.15s ease,
     color 0.15s ease,
@@ -307,15 +331,14 @@ svg {
 }
 
 .nav-link:hover {
-  background: rgba(255, 253, 250, 0.72);
-  color: var(--ink);
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
 }
 
 .nav-link.is-active {
-  background: var(--surface);
-  color: var(--ink);
-  font-weight: 600;
-  box-shadow: inset 0 0 0 1px var(--line);
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  box-shadow: inset 0 -3px 0 #fff;
 }
 
 /* ------------------------------------------------------------------ */
@@ -323,9 +346,10 @@ svg {
 /* ------------------------------------------------------------------ */
 
 .site-footer {
-  margin-top: clamp(48px, 8vw, 88px);
-  padding: 26px 0;
+  margin-top: clamp(36px, 6vw, 64px);
+  padding: 20px 0;
   border-top: 1px solid var(--line);
+  background: #e4edf4;
 }
 
 .footer-inner {
@@ -333,26 +357,36 @@ svg {
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 12px 24px;
+  gap: 10px 24px;
 }
 
 .footer-copy {
-  font-size: 14px;
+  font-size: 13px;
   color: var(--ink-soft);
 }
 
 .footer-nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 20px;
-  font-size: 14px;
+  gap: 6px 20px;
+  font-size: 13px;
   color: var(--ink-soft);
 }
 
 .footer-nav a:hover {
-  color: var(--ink);
+  color: var(--accent-dark);
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+/* ------------------------------------------------------------------ */
+/* Lesson pages: keep the fixed left drawer clear of the app bar       */
+/* ------------------------------------------------------------------ */
+
+@media (min-width: 1021px) {
+  #root:has(.lesson-page) .site-header {
+    padding-left: var(--drawer-w);
+  }
 }
 
 /* ------------------------------------------------------------------ */
@@ -361,23 +395,24 @@ svg {
 
 @media (max-width: 420px) {
   .nav-link {
-    padding: 7px 9px;
-    font-size: 14px;
+    padding: 0 10px;
+    font-size: 12px;
   }
 
-  .site-nav {
-    gap: 2px;
+  .header-inner {
+    gap: 8px;
+    height: 54px;
   }
 }
 
 @media (max-width: 360px) {
   .brand-name {
-    font-size: 19px;
+    font-size: 18px;
   }
 
   .brand-mark {
-    width: 30px;
-    height: 30px;
+    width: 28px;
+    height: 28px;
   }
 }
 
