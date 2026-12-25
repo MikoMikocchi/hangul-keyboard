@@ -194,7 +194,8 @@ export default function LearnLessonPage() {
                       Type <span lang="ko">{lesson.jamo}</span>
                     </h2>
                     <p className="practice-lede">
-                      Click a pad to focus it. Wrong keys count as mistakes and never advance.
+                      Just start typing — the pad in view is focused for you. Wrong keys count as
+                      mistakes and never advance.
                     </p>
                   </div>
 
@@ -202,6 +203,7 @@ export default function LearnLessonPage() {
                     type="button"
                     className={`hint-toggle${showHints ? '' : ' is-blind'}`}
                     onClick={toggleHints}
+                    onMouseDown={(event) => event.preventDefault()}
                     aria-pressed={!showHints}
                   >
                     <span className="hint-toggle-icon" aria-hidden="true">
@@ -241,6 +243,7 @@ export default function LearnLessonPage() {
                   items={letterItems}
                   showHints={showHints}
                   onComplete={handleLessonComplete('letter')}
+                  autoFocus
                 />
 
                 <TypingTrainer

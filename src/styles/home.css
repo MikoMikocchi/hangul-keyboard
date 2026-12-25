@@ -20,10 +20,10 @@
   gap: 16px;
   min-height: clamp(300px, 46vh, 420px);
   padding: clamp(20px, 2.8vw, 30px) clamp(18px, 2.4vw, 26px) 20px;
-  border: 1px solid var(--line);
-  border-top: 3px solid var(--accent);
+  border: 1px solid #c4d9ea;
+  border-top: 4px solid var(--accent);
   border-radius: 2px;
-  background: var(--surface);
+  background: linear-gradient(170deg, #cfe6fa 0%, #e9f4fd 42%, #ffffff 100%);
   color: var(--ink);
   text-align: center;
   box-shadow: var(--shadow-1);
@@ -35,11 +35,11 @@
 
 .home-tile + .home-tile {
   border-top-color: var(--cyan);
+  background: linear-gradient(170deg, #c9eff6 0%, #e6f9fc 42%, #ffffff 100%);
 }
 
 .home-tile:hover {
-  background: #fbfdff;
-  box-shadow: var(--shadow-2);
+  box-shadow: 0 6px 16px rgba(16, 42, 67, 0.22), 0 2px 4px rgba(16, 42, 67, 0.12);
 }
 
 .home-tile:focus-visible {
@@ -55,8 +55,9 @@
   gap: 6px;
   padding: 7px 14px;
   border-radius: 2px;
-  background: var(--accent-soft);
-  color: var(--accent-dark);
+  background: linear-gradient(180deg, #2196f3 0%, #1976d2 100%);
+  color: #fff;
+  box-shadow: 0 2px 5px rgba(21, 101, 192, 0.32);
   font-size: 13px;
   font-weight: 600;
   line-height: 1.2;
@@ -65,8 +66,9 @@
 }
 
 .home-tile + .home-tile .home-tile-label {
-  background: var(--cyan-soft);
-  color: #00838f;
+  background: linear-gradient(180deg, #00acc1 0%, #00838f 100%);
+  color: #fff;
+  box-shadow: 0 2px 5px rgba(0, 131, 143, 0.32);
 }
 
 .home-visual {
@@ -87,7 +89,7 @@
 }
 
 .magnifier-glass {
-  fill: #e3f2fd;
+  fill: #d3e9fc;
 }
 
 .magnifier-rim {
@@ -219,10 +221,10 @@
 
 .practice-page .try-card {
   padding: clamp(18px, 2.8vw, 28px);
-  border: 1px solid var(--line);
-  border-top: 3px solid var(--accent);
+  border: 1px solid #c4d9ea;
+  border-top: 4px solid var(--accent);
   border-radius: 2px;
-  background: var(--surface);
+  background: linear-gradient(180deg, #d9ecfc 0%, #edf6fd 150px, #ffffff 320px);
   box-shadow: var(--shadow-1);
 }
 
@@ -281,9 +283,9 @@
   width: 100%;
   min-height: 52px;
   padding: 8px 14px;
-  border: 1px solid var(--line);
+  border: 1px solid #b9d4ea;
   border-radius: 2px;
-  background: #f2f7fb;
+  background: #e3f2fd;
 }
 
 .try-result {
@@ -390,9 +392,11 @@
 .kbd-scroll {
   overflow-x: auto;
   overscroll-behavior-x: contain;
-  margin: -2px -2px 0;
-  padding: 2px 2px 8px;
+  margin: 0;
+  padding: 10px;
+  border: 1px solid #bdd5e7;
   border-radius: 2px;
+  background: linear-gradient(180deg, #d2e4f1 0%, #dfeaf3 100%);
   scrollbar-width: thin;
 }
 

@@ -9,6 +9,38 @@ import {
 } from '../lib/typing.js'
 import TrainerKeyboard from './TrainerKeyboard.jsx'
 
+// Auto-focus the typing pad for keyboard users so lessons and drills need no click.
+const AUTO_FOCUS_VISIBLE_MIN = 0.55
+const AUTO_FOCUS_ACTIVE_MIN = 0.25
+
+function canAutoFocusStage() {
+  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return false
+  return window.matchMedia('(any-pointer: fine)').matches
+}
+
+function visibleRatio(element) {
+  if (!element) return 0
+  const rect = element.getBoundingClientRect()
+  const viewportWidth = window.innerWidth || document.documentElement.clientWidth
+  const viewportHeight = window.innerHeight || document.documentElement.clientHeight
+  if (rect.width <= 0 || rect.height <= 0) return 0
+  const overlapWidth = Math.max(0, Math.min(rect.right, viewportWidth) - Math.max(rect.left, 0))
+  const overlapHeight = Math.max(0, Math.min(rect.bottom, viewportHeight) - Math.max(rect.top, 0))
+  return (overlapWidth * overlapHeight) / (rect.width * rect.height)
+}
+
+function shouldAutoFocusStage(stage) {
+  const active = document.activeElement
+  if (!active || active === document.body || active === document.documentElement) return true
+  if (active === stage) return false
+  if (active.classList.contains('trainer-stage')) {
+    const activeTrainer = active.closest('.trainer')
+    if (activeTrainer?.classList.contains('is-complete')) return true
+    return visibleRatio(active) < AUTO_FOCUS_ACTIVE_MIN
+  }
+  return false
+}
+
 function createInitialState() {
   return {
     index: 0,
@@ -128,6 +160,7 @@ export default function TypingTrainer({
   items,
   showHints = true,
   onComplete,
+  autoFocus = false,
 }) {
   const [state, dispatch] = useReducer(trainerReducer, undefined, createInitialState)
   const [now, setNow] = useState(() => performance.now())
@@ -209,6 +242,48 @@ export default function TypingTrainer({
     }
     window.addEventListener('blur', handleWindowBlur)
     return () => window.removeEventListener('blur', handleWindowBlur)
+  }, [])
+
+  // The first drill takes focus as soon as a lesson opens so typing can start
+  // right away, including when moving between lessons.
+  useEffect(() => {
+    if (!autoFocus || !canAutoFocusStage()) return undefined
+    stageRef.current?.focus({ preventScroll: true })
+    return undefined
+  }, [autoFocus])
+
+  // Each drill also grabs focus once it is the one mostly on screen, so the
+  // word drill is ready when you scroll to it without an extra click.
+  useEffect(() => {
+    const stage = stageRef.current
+    if (!stage || !canAutoFocusStage()) return undefined
+
+    const evaluate = () => {
+      if (visibleRatio(stage) < AUTO_FOCUS_VISIBLE_MIN) return
+      if (!shouldAutoFocusStage(stage)) return
+      stage.focus({ preventScroll: true })
+    }
+
+    let frame = 0
+    const schedule = () => {
+      if (frame) return
+      frame = window.requestAnimationFrame(() => {
+        frame = 0
+        evaluate()
+      })
+    }
+
+    schedule()
+    window.addEventListener('scroll', schedule, { passive: true })
+    window.addEventListener('resize', schedule)
+    window.addEventListener('focus', schedule)
+
+    return () => {
+      if (frame) window.cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', schedule)
+      window.removeEventListener('resize', schedule)
+      window.removeEventListener('focus', schedule)
+    }
   }, [])
 
   const handleKeyDown = (event) => {
