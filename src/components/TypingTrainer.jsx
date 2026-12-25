@@ -1,4 +1,4 @@
-import { useEffect, useId, useReducer, useRef, useState } from 'react'
+import { useEffect, useReducer, useRef, useState } from 'react'
 import { Check, EyeOff, Keyboard, MousePointer2, RotateCcw } from 'lucide-react'
 import {
   composeTyped,
@@ -9,7 +9,7 @@ import {
 } from '../lib/typing.js'
 import TrainerKeyboard from './TrainerKeyboard.jsx'
 
-// Auto-focus the typing pad for keyboard users so lessons and drills need no click.
+// Auto-focus the typing pad for keyboard users so drills need no click.
 const AUTO_FOCUS_VISIBLE_MIN = 0.55
 const AUTO_FOCUS_ACTIVE_MIN = 0.25
 
@@ -156,13 +156,9 @@ function trainerReducer(state, action) {
 export default function TypingTrainer({
   kind = 'letter',
   title,
-  description,
   items,
   showHints = true,
-  onComplete,
   autoFocus = false,
-  minimal = false,
-  showStats = true,
   doneActions = null,
 }) {
   const [state, dispatch] = useReducer(trainerReducer, undefined, createInitialState)
@@ -170,11 +166,6 @@ export default function TypingTrainer({
   const [focused, setFocused] = useState(false)
 
   const stageRef = useRef(null)
-  const onCompleteRef = useRef(onComplete)
-  const reportedRef = useRef(false)
-
-  const titleId = useId()
-  const descId = useId()
 
   const finished = state.finished
   const blind = !showHints
@@ -224,22 +215,6 @@ export default function TypingTrainer({
   }, [segmentRunning])
 
   useEffect(() => {
-    onCompleteRef.current = onComplete
-  }, [onComplete])
-
-  // Report a completed drill exactly once per finish.
-  useEffect(() => {
-    if (state.finished) {
-      if (!reportedRef.current) {
-        reportedRef.current = true
-        onCompleteRef.current?.(formatStats(state))
-      }
-    } else if (reportedRef.current) {
-      reportedRef.current = false
-    }
-  }, [state])
-
-  useEffect(() => {
     const handleWindowBlur = () => {
       if (document.activeElement === stageRef.current) stageRef.current.blur()
     }
@@ -247,8 +222,8 @@ export default function TypingTrainer({
     return () => window.removeEventListener('blur', handleWindowBlur)
   }, [])
 
-  // The first drill takes focus as soon as a lesson opens so typing can start
-  // right away, including when moving between lessons.
+  // The first drill takes focus as soon as a letter page opens so typing can
+  // start right away, including when moving between letters.
   useEffect(() => {
     if (!autoFocus || !canAutoFocusStage()) return undefined
     stageRef.current?.focus({ preventScroll: true })
@@ -331,7 +306,7 @@ export default function TypingTrainer({
   let prompt = 'Click the pad, then type. The timer starts with your first key.'
   if (focused) {
     if (blind && !revealingNow) {
-      prompt = 'Blind mode is on — trust your fingers. A mistake reveals the key for a moment.'
+      prompt = 'Blind mode — mistakes reveal the key for a moment.'
     } else if (state.feedback.type === 'wrong') {
       prompt = state.feedback.text
     } else if (expectedKey) {
@@ -344,11 +319,8 @@ export default function TypingTrainer({
   const finalAccuracy = finalStats ? Math.round(finalStats.accuracy) : 0
   const finalKpm = finalStats ? Math.round(finalStats.kpm) : 0
 
-  const stats = showStats ? (
-    <dl
-      className={`trainer-stats${minimal ? ' trainer-stats--inline' : ''}`}
-      aria-label="Practice statistics"
-    >
+  const stats = (
+    <dl className="trainer-stats trainer-stats--inline" aria-label="Practice statistics">
       <div className="trainer-stat">
         <dt>Speed</dt>
         <dd>
@@ -368,30 +340,13 @@ export default function TypingTrainer({
         <dd>{state.errors}</dd>
       </div>
     </dl>
-  ) : null
+  )
 
   return (
     <section
-      className={`trainer trainer--${kind}${minimal ? ' trainer--minimal' : ''}${finished ? ' is-complete' : ''}`}
-      aria-labelledby={minimal ? undefined : titleId}
-      aria-label={minimal ? title : undefined}
+      className={`trainer trainer--${kind}${finished ? ' is-complete' : ''}`}
+      aria-label={title}
     >
-      {!minimal && (
-        <header className="trainer-head">
-          <div className="trainer-heading">
-            <p className="trainer-step">
-              {kind === 'letter' ? 'Step 1 · Muscle memory' : 'Step 2 · Real words'}
-            </p>
-            <h2 id={titleId}>{title}</h2>
-            <p className="trainer-desc" id={descId}>
-              {description}
-            </p>
-          </div>
-
-          {stats}
-        </header>
-      )}
-
       <div
         ref={stageRef}
         className={[
@@ -406,7 +361,6 @@ export default function TypingTrainer({
         tabIndex={0}
         role="group"
         aria-label={`${title} typing pad`}
-        aria-describedby={minimal ? undefined : descId}
         onKeyDown={handleKeyDown}
         onFocus={handleFocus}
         onBlur={handleBlur}
@@ -415,11 +369,9 @@ export default function TypingTrainer({
         {finished ? (
           <div className="trainer-done">
             <span className="trainer-done-icon" aria-hidden="true">
-              <Check size={26} strokeWidth={2.4} />
+              <Check size={24} strokeWidth={2.4} />
             </span>
-            <p className="trainer-done-title">
-              {kind === 'words' ? 'Words complete.' : 'Finger rhythm locked in.'}
-            </p>
+            <p className="trainer-done-title">Drill complete.</p>
             <p className="trainer-done-text">
               {finalAccuracy}% accuracy · {finalKpm} keys per minute ·{' '}
               {state.errors === 0
@@ -440,7 +392,7 @@ export default function TypingTrainer({
               <span className="trainer-pill">
                 {kind === 'letter' ? 'Letter' : 'Word'} {state.index + 1} / {items.length}
               </span>
-              {minimal ? stats : null}
+              {stats}
               <span className={`trainer-ready${focused ? ' is-ready' : ''}`}>
                 {focused ? (
                   blind && !revealingNow ? (
@@ -526,7 +478,7 @@ export default function TypingTrainer({
           {blind
             ? revealingNow
               ? 'Hint revealed — look, then look back at the screen.'
-              : 'Key hints are off. Feel for the key; a mistake reveals it briefly.'
+              : 'Key hints are off. A mistake reveals the key briefly.'
             : 'The next key is highlighted. F and J are your home bumps.'}
         </p>
       </div>
@@ -546,8 +498,8 @@ export default function TypingTrainer({
 
       <div className="trainer-foot">
         <p className="trainer-legend">
-          Keys use the standard Dubeolsik layout. Type on your normal QWERTY keyboard — the
-          drill reads physical key positions, so you do not need a Korean keyboard switched on.
+          Type on your normal QWERTY keyboard — the drill reads physical key positions, so you do
+          not need a Korean keyboard switched on.
         </p>
         <button
           type="button"
@@ -561,7 +513,7 @@ export default function TypingTrainer({
       </div>
 
       <p className="trainer-touch-note">
-        Blind typing practice is made for a physical keyboard. Open this lesson on a laptop or
+        Blind typing practice is made for a physical keyboard. Open this page on a laptop or
         desktop to train your fingers.
       </p>
 

@@ -1,19 +1,30 @@
 import { useEffect } from 'react'
-import { BrowserRouter, Link, Route, Routes, useLocation } from 'react-router-dom'
+import {
+  BrowserRouter,
+  Link,
+  Navigate,
+  Route,
+  Routes,
+  useLocation,
+  useParams,
+} from 'react-router-dom'
 import { ArrowLeft } from 'lucide-react'
 import SiteHeader from './components/SiteHeader.jsx'
 import SiteFooter from './components/SiteFooter.jsx'
-import HomePage from './pages/HomePage.jsx'
-import LearnHomePage from './pages/LearnHomePage.jsx'
-import LearnLessonPage from './pages/LearnLessonPage.jsx'
-import PathPage from './pages/PathPage.jsx'
-import { LESSON_BY_ID } from './data/lessons.js'
+import InputPage from './pages/InputPage.jsx'
+import LettersPage from './pages/LettersPage.jsx'
+import LetterPage from './pages/LetterPage.jsx'
+import { LETTER_BY_ID } from './data/letters.js'
 import './styles/page.css'
 
 const PAGE_TITLES = {
-  '/': 'Hangul Keyboard — Hangul trainer',
-  '/learn': 'Learn Hangul — Hangul Keyboard',
-  '/practice': 'Hangul input — Hangul Keyboard',
+  '/': 'Hangul input — Hangul Keyboard',
+  '/letters': 'Letters — Hangul Keyboard',
+}
+
+function LearnRedirect({ words = false }) {
+  const { letterId } = useParams()
+  return <Navigate to={`/letters/${letterId}${words ? '/words' : ''}`} replace />
 }
 
 // Route and document-title effects live at the app shell so every page updates cleanly.
@@ -21,22 +32,24 @@ function AppEffects() {
   const { pathname, hash, key } = useLocation()
 
   useEffect(() => {
-    const lessonMatch = /^\/learn\/([^/]+)(?:\/(words))?\/?$/.exec(pathname)
-    const lesson = lessonMatch ? LESSON_BY_ID[lessonMatch[1]] : null
-    const isWords = lessonMatch?.[2] === 'words'
+    const letterMatch = /^\/letters\/([^/]+)(?:\/(words))?\/?$/.exec(pathname)
+    const letter = letterMatch ? LETTER_BY_ID[letterMatch[1]] : null
+    const isWords = letterMatch?.[2] === 'words'
     let title = PAGE_TITLES[pathname] ?? 'Page not found — Hangul Keyboard'
-    if (lesson) {
+    if (letter) {
       title = isWords
-        ? `Words with ${lesson.jamo} (${lesson.romanName}) — Learn Hangul — Hangul Keyboard`
-        : `Type ${lesson.jamo} (${lesson.romanName}) — Learn Hangul — Hangul Keyboard`
-    } else if (lessonMatch) {
-      title = 'Lesson not found — Learn Hangul — Hangul Keyboard'
+        ? `Words with ${letter.jamo} (${letter.romanName}) — Hangul Keyboard`
+        : `${letter.jamo} ${letter.romanName} — Hangul Keyboard`
+    } else if (letterMatch) {
+      title = 'Letter not found — Hangul Keyboard'
     }
     document.title = title
 
     if (hash) {
       const id = hash.slice(1)
-      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      const reduceMotion = window.matchMedia
+        ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        : false
       const frame = window.requestAnimationFrame(() => {
         document.getElementById(id)?.scrollIntoView({
           behavior: reduceMotion ? 'auto' : 'smooth',
@@ -83,11 +96,14 @@ export default function App() {
       <SiteHeader />
       <main id="main" tabIndex={-1}>
         <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/learn" element={<LearnHomePage />} />
-          <Route path="/learn/:lessonId" element={<LearnLessonPage mode="letter" />} />
-          <Route path="/learn/:lessonId/words" element={<LearnLessonPage mode="words" />} />
-          <Route path="/practice" element={<PathPage />} />
+          <Route path="/" element={<InputPage />} />
+          <Route path="/letters" element={<LettersPage />} />
+          <Route path="/letters/:letterId" element={<LetterPage mode="letter" />} />
+          <Route path="/letters/:letterId/words" element={<LetterPage mode="words" />} />
+          <Route path="/learn" element={<Navigate to="/letters" replace />} />
+          <Route path="/learn/:letterId" element={<LearnRedirect />} />
+          <Route path="/learn/:letterId/words" element={<LearnRedirect words />} />
+          <Route path="/practice" element={<Navigate to="/" replace />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </main>

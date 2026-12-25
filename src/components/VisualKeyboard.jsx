@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { KEYBOARD_CODES, KEYBOARD_ROWS } from '../lib/keyboardLayout.js'
+import { fingerForBase } from '../lib/typing.js'
 
 const SHIFT_CODES = ['ShiftLeft', 'ShiftRight']
 const FLASH_MS = 140
@@ -118,6 +119,7 @@ export default function VisualKeyboard({ onCharacter, onBackspace, onRequestFocu
               'kbd-key',
               key.action ? `kbd-key--${key.action}` : '',
               key.jamo ? 'kbd-key--letter' : '',
+              key.jamo ? `finger-${fingerForBase(key.base) ?? 'index'}` : '',
               shiftLabel ? 'has-shift' : '',
               isPressed ? 'is-pressed' : '',
               isLatched ? 'is-latched' : '',

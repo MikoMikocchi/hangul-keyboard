@@ -101,12 +101,12 @@ function toDrillItem(ko, en, keys, id) {
 }
 
 /** One target letter, repeated enough times to build a finger rhythm. */
-export function makeLetterDrill(lesson, repeats = 6) {
-  const keys = keysForText(lesson.jamo)
+export function makeLetterDrill(letter, repeats = 6) {
+  const keys = keysForText(letter.jamo)
   const charKeys = [keys]
   return Array.from({ length: repeats }, (_, index) => ({
-    id: `${lesson.id}-letter-${index}`,
-    ko: lesson.jamo,
+    id: `${letter.id}-letter-${index}`,
+    ko: letter.jamo,
     en: null,
     keys,
     charKeys,
@@ -114,10 +114,10 @@ export function makeLetterDrill(lesson, repeats = 6) {
   }))
 }
 
-/** The lesson's four words as typing items with precomputed keystrokes. */
-export function makeWordDrill(lesson) {
-  return lesson.words.map((word, index) =>
-    toDrillItem(word.ko, word.en, keysForText(word.ko), `${lesson.id}-word-${index}`),
+/** The letter's four words as typing items with precomputed keystrokes. */
+export function makeWordDrill(letter) {
+  return letter.words.map((word, index) =>
+    toDrillItem(word.ko, word.en, keysForText(word.ko), `${letter.id}-word-${index}`),
   )
 }
 
@@ -166,7 +166,7 @@ export function describeKeyPress(key) {
   return `Hold ${shift.label.toLowerCase()} with your ${shift.finger}, then press ${key.base} with your ${fingerPhrase(key)}.`
 }
 
-/** Compact key hint for lesson cards, e.g. “A”, “Shift + Q”, “H → K”. */
+/** Compact key hint for letter tiles, e.g. “A”, “Shift + Q”, “H → K”. */
 export function formatKeySequence(keys) {
   return keys
     .map((key) => (key.isSpace ? 'Space' : key.shift ? `Shift + ${key.base}` : key.base))

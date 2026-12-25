@@ -1,70 +1,144 @@
 @import '@fontsource-variable/inter';
 @import '@fontsource-variable/noto-sans-kr';
 
+/* IPA subset of Noto Sans (wght 100–900, 7.7 kB): the only bundled family whose
+   coverage includes the tense-consonant diacritic U+0348 (͈) and IPA letters.
+   unicode-range keeps it away from everything except the /IPA/ labels. */
+@font-face {
+  font-family: 'Noto Sans IPA';
+  src: url('/fonts/noto-sans-ipa.woff2') format('woff2-variations');
+  font-weight: 100 900;
+  font-style: normal;
+  unicode-range: U+0020-007E, U+00F8, U+014B, U+0255, U+025B, U+026F, U+0270,
+    U+027E, U+028C, U+0291, U+02B0, U+0348;
+}
+
 :root {
-  /* Grey canvas — nothing is pure white, so the coloured Hangul carries the page */
+  /* Canvas — flat grey, never white. The coloured Hangul carries the page. */
+  --bg: #d5d8dd;
+  --surface: #e4e6ea;
+  --surface-muted: #dde0e5;
+  --field: #eaecef;
+  --key-cap: #f2f3f5;
 
-  --bg: #c8ccd3;
-  --surface: #dfe1e6;
-  --surface-muted: #d2d5db;
-  --ink: #1a1d23;
-  --ink-soft: #4a515c;
-  --ink-faint: #6d7480;
-  --line: #bcc1c9;
-  --line-strong: #a2a9b4;
-  --accent: #2f6fed;
-  --accent-dark: #1f52c9;
-  --accent-soft: #d3ddf7;
-  --accent-ink: #1f52c9;
-  --cyan: #0aa2b8;
-  --cyan-soft: #cfeaf0;
-  --success: #2f9e63;
-  --success-soft: #d5ebde;
-  --danger: #d64545;
-  --focus: #2f6fed;
+  --ink: #16191e;
+  --ink-soft: #464d58;
+  --ink-faint: #6e7580;
 
-  /* Dark rail — a warm charcoal instead of a cold near-black */
-  --panel: #2e2b28;
-  --panel-line: rgba(255, 255, 255, 0.1);
-  --panel-line-strong: rgba(255, 255, 255, 0.16);
-  --panel-ink: #e9e6e2;
-  --panel-ink-soft: #a8a39c;
-  --panel-ink-faint: #827d76;
+  --line: #c5c9d0;
+  --line-strong: #aab0b9;
 
-  /* Finger-zone colours used by the touch-typing keyboard */
-  --finger-pinky: #f48fb1;
-  --finger-ring: #ffb74d;
-  --finger-middle: #81c784;
-  --finger-index: #64b5f6;
-  --finger-thumb: #90a4ae;
-  --finger-pinky-ink: #ad1457;
-  --finger-ring-ink: #e65100;
-  --finger-middle-ink: #2e7d32;
-  --finger-index-ink: #1f52c9;
-  --finger-thumb-ink: #455a64;
+  --accent: #2f63d8;
+  --accent-dark: #24499e;
+  --accent-soft: #d1dbf3;
+  --success: #1c7a4d;
+  --danger: #c23f3c;
+  --focus: #2f63d8;
 
-  /* Unit colours — each lesson group in the course keeps its own tone */
-  --tone-blue: #2f6fed;
-  --tone-cyan: #0aa2b8;
-  --tone-teal: #0e9384;
-  --tone-purple: #7c5cd6;
-  --tone-pink: #d6397a;
+  /* Shell — header, side rail and footer share one refreshed graphite */
+  --panel: #1b1f26;
+  --panel-raised: #232932;
+  --panel-hover: #2b323d;
+  --panel-line: rgba(255, 255, 255, 0.08);
+  --panel-ink: #e9ecf0;
+  --panel-ink-soft: #9ba5b2;
+  --panel-ink-faint: #6d7683;
+
+  /* Finger zones of the touch-typing keyboard */
+  --finger-pinky: #ef7fa8;
+  --finger-ring: #f2a53d;
+  --finger-middle: #4cb769;
+  --finger-index: #4b8df3;
+  --finger-thumb: #8a99a5;
+  --finger-pinky-ink: #c23069;
+  --finger-ring-ink: #b06a0a;
+  --finger-middle-ink: #1d7a39;
+  --finger-index-ink: #24499e;
+  --finger-thumb-ink: #4d5c68;
+
+  /* Letter groups — one flat tone per keyboard row:
+     --tone on light canvas, --tone-deep for small text, --tone-rail on graphite */
+  --tone-home: #3b7ff2;
+  --tone-top: #0d9ebc;
+  --tone-bottom: #129a6f;
+  --tone-shift: #d94a83;
+  --tone-compound: #b3770c;
+
+  --tone-home-deep: #2a5cc0;
+  --tone-top-deep: #0a7c94;
+  --tone-bottom-deep: #0d7c59;
+  --tone-shift-deep: #b03666;
+  --tone-compound-deep: #8a5c0a;
+
+  --tone-home-rail: #7ba3fb;
+  --tone-top-rail: #40bed8;
+  --tone-bottom-rail: #3fbe92;
+  --tone-shift-rail: #f07fa9;
+  --tone-compound-rail: #e0a94f;
 
   /* Type */
   --font-sans: 'Inter Variable', 'Noto Sans KR Variable', 'Segoe UI', Roboto, Arial,
     sans-serif;
   --font-kr: 'Noto Sans KR Variable', 'Inter Variable', 'Malgun Gothic', sans-serif;
   --font-mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace;
+  /* IPA labels: the local Noto Sans subset carries the U+0348 diacritic (͈) */
+  --font-ipa: 'Noto Sans IPA', 'Inter Variable', 'Noto Sans KR Variable', sans-serif;
 
   /* Layout */
   --container: 1040px;
   --gutter: clamp(16px, 4vw, 28px);
-  --drawer-w: 272px;
-  --radius: 8px;
-  --radius-sm: 6px;
-  --radius-lg: 12px;
-  --shadow-1: 0 1px 2px rgba(18, 22, 29, 0.06);
-  --shadow-2: 0 6px 20px rgba(18, 22, 29, 0.08);
+  --header-h: 54px;
+  --drawer-w: 248px;
+  --radius: 4px;
+  --radius-lg: 6px;
+}
+
+.group-home-row {
+  --tone: var(--tone-home);
+  --tone-deep: var(--tone-home-deep);
+  --tone-rail: var(--tone-home-rail);
+}
+.group-top-row {
+  --tone: var(--tone-top);
+  --tone-deep: var(--tone-top-deep);
+  --tone-rail: var(--tone-top-rail);
+}
+.group-bottom-row {
+  --tone: var(--tone-bottom);
+  --tone-deep: var(--tone-bottom-deep);
+  --tone-rail: var(--tone-bottom-rail);
+}
+.group-shift-keys {
+  --tone: var(--tone-shift);
+  --tone-deep: var(--tone-shift-deep);
+  --tone-rail: var(--tone-shift-rail);
+}
+.group-compound-vowels {
+  --tone: var(--tone-compound);
+  --tone-deep: var(--tone-compound-deep);
+  --tone-rail: var(--tone-compound-rail);
+}
+
+/* Finger-zone color classes shared by both on-screen keyboards */
+.finger-pinky {
+  --finger-color: var(--finger-pinky);
+  --finger-ink: var(--finger-pinky-ink);
+}
+.finger-ring {
+  --finger-color: var(--finger-ring);
+  --finger-ink: var(--finger-ring-ink);
+}
+.finger-middle {
+  --finger-color: var(--finger-middle);
+  --finger-ink: var(--finger-middle-ink);
+}
+.finger-index {
+  --finger-color: var(--finger-index);
+  --finger-ink: var(--finger-index-ink);
+}
+.finger-thumb {
+  --finger-color: var(--finger-thumb);
+  --finger-ink: var(--finger-thumb-ink);
 }
 
 *,
@@ -136,11 +210,11 @@ svg {
 :focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 2px;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius);
 }
 
 ::selection {
-  background: rgba(47, 111, 237, 0.18);
+  background: rgba(47, 99, 216, 0.2);
   color: var(--ink);
 }
 
@@ -167,8 +241,8 @@ svg {
   top: 10px;
   left: 10px;
   z-index: 100;
-  padding: 9px 14px;
-  border-radius: var(--radius-sm);
+  padding: 8px 13px;
+  border-radius: var(--radius);
   background: var(--accent);
   color: #fff;
   font-size: 13px;
@@ -181,7 +255,7 @@ svg {
 }
 
 /* ------------------------------------------------------------------ */
-/* Buttons — flat, quiet controls                                      */
+/* Buttons                                                             */
 /* ------------------------------------------------------------------ */
 
 .btn {
@@ -189,16 +263,15 @@ svg {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 38px;
-  padding: 0 16px;
+  min-height: 34px;
+  padding: 0 14px;
   border: 1px solid transparent;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius);
   background: transparent;
   font-family: var(--font-sans);
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 600;
   line-height: 1;
-  letter-spacing: 0;
   white-space: nowrap;
   cursor: pointer;
   transition:
@@ -243,28 +316,25 @@ svg {
 }
 
 .btn--ghost:hover:not(:disabled) {
-  border-color: var(--line-strong);
   background: var(--surface-muted);
   color: var(--ink);
 }
 
 .btn--sm {
-  min-height: 32px;
-  padding: 0 12px;
-  border-radius: var(--radius-sm);
+  min-height: 30px;
+  padding: 0 11px;
   font-size: 12.5px;
 }
 
 /* ------------------------------------------------------------------ */
-/* Header — quiet top bar that sits on the canvas                      */
+/* Header — dark graphite bar                                          */
 /* ------------------------------------------------------------------ */
 
 .site-header {
   position: sticky;
   top: 0;
   z-index: 20;
-  border-bottom: 1px solid var(--line);
-  background: var(--bg);
+  background: var(--panel);
 }
 
 .header-inner {
@@ -272,59 +342,57 @@ svg {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  height: 60px;
+  height: var(--header-h);
 }
 
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 9px;
   flex: none;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius);
 }
 
 .brand-mark {
-  display: grid;
-  place-items: center;
-  width: 30px;
-  height: 30px;
-  border-radius: var(--radius-sm);
-  background: var(--accent);
-  color: #fff;
-}
-
-.brand-mark span {
+  display: inline-flex;
+  gap: 1px;
   font-family: var(--font-kr);
-  font-size: 18px;
+  font-size: 19px;
   font-weight: 600;
   line-height: 1;
-  transform: translateY(-1px);
+}
+
+.brand-mark span:first-child {
+  color: var(--tone-home-rail);
+}
+
+.brand-mark span:last-child {
+  color: var(--tone-top-rail);
 }
 
 .brand-name {
-  font-size: 15.5px;
+  font-size: 14px;
   font-weight: 600;
   line-height: 1;
-  letter-spacing: -0.01em;
-  color: var(--ink);
+  letter-spacing: -0.005em;
+  color: var(--panel-ink);
 }
 
 .site-nav {
   display: flex;
   align-items: stretch;
   align-self: stretch;
-  gap: 4px;
+  gap: 2px;
 }
 
 .nav-link {
   display: inline-flex;
   align-items: center;
-  padding: 0 14px;
-  color: var(--ink-soft);
-  font-size: 14px;
+  padding: 0 13px;
+  color: var(--panel-ink-soft);
+  font-size: 13.5px;
   font-weight: 500;
   line-height: 1.2;
-  letter-spacing: 0;
   box-shadow: inset 0 -2px 0 transparent;
   transition:
     color 0.15s ease,
@@ -332,12 +400,12 @@ svg {
 }
 
 .nav-link:hover {
-  color: var(--ink);
+  color: var(--panel-ink);
 }
 
 .nav-link.is-active {
-  color: var(--accent-dark);
-  box-shadow: inset 0 -2px 0 var(--accent);
+  color: #fff;
+  box-shadow: inset 0 -2px 0 var(--tone-home-rail);
 }
 
 /* ------------------------------------------------------------------ */
@@ -346,7 +414,6 @@ svg {
 
 .site-footer {
   margin-top: clamp(40px, 7vw, 80px);
-  border-top: 1px solid var(--line);
   background: var(--panel);
 }
 
@@ -356,19 +423,19 @@ svg {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 10px 24px;
-  padding: 22px 0;
+  padding: 20px 0;
 }
 
 .footer-copy {
-  font-size: 13px;
+  font-size: 12.5px;
   color: var(--panel-ink-faint);
 }
 
 .footer-nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 20px;
-  font-size: 13px;
+  gap: 6px 18px;
+  font-size: 12.5px;
   color: var(--panel-ink-soft);
 }
 
@@ -377,17 +444,7 @@ svg {
 }
 
 /* ------------------------------------------------------------------ */
-/* Lesson pages: keep the fixed left drawer clear of the app bar       */
-/* ------------------------------------------------------------------ */
-
-@media (min-width: 1021px) {
-  #root:has(.lesson-page) .site-header {
-    padding-left: var(--drawer-w);
-  }
-}
-
-/* ------------------------------------------------------------------ */
-/* Responsive                                                          */
+/* Responsive chrome                                                   */
 /* ------------------------------------------------------------------ */
 
 @media (max-width: 420px) {
@@ -398,18 +455,12 @@ svg {
 
   .header-inner {
     gap: 8px;
-    height: 56px;
   }
 }
 
 @media (max-width: 360px) {
   .brand-name {
-    font-size: 15px;
-  }
-
-  .brand-mark {
-    width: 28px;
-    height: 28px;
+    display: none;
   }
 }
 

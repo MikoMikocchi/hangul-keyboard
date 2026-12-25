@@ -1,11 +1,14 @@
-# Hangul Keyboard — Korean typing trainer
+# Hangul Keyboard — Hangul typing tool
 
-Hangul Keyboard teaches Hangul and Korean touch typing on a standard QWERTY keyboard. Its guided **Learn Hangul** course has 40 short lessons — one for every consonant and vowel — and trains you to type without looking, using physical key positions so an English or Korean system layout both work.
+Hangul Keyboard is a Hangul touch-typing tool on a standard QWERTY keyboard. It has a
+live input composer that assembles typed Latin keys into Korean syllables, and a
+per-letter trainer for all 40 consonants and vowels using physical key positions, so an
+English or Korean system layout both work.
 
 ## Stack
 
 - **React 19 + Vite 8**
-- **React Router** for `/`, `/learn`, `/learn/:lessonId`, and `/practice`
+- **React Router** for `/`, `/letters`, `/letters/:letterId`, `/letters/:letterId/words`
 - **hangul-js** for composing jamo into syllable blocks and live Hangul
 - **lucide-react** for icons
 - **Fontsource** self-hosted fonts: Inter Variable, Noto Sans KR Variable
@@ -14,65 +17,76 @@ Hangul Keyboard teaches Hangul and Korean touch typing on a standard QWERTY keyb
 
 ```bash
 npm install
-npm run dev      # http://localhost:5173
+npm run dev      # dev server
 npm run build
-npm run preview
 npm run lint
 ```
 
-## Learn Hangul
+## Pages
 
-- **Course overview** at `/learn`: a guide to the method, touch-typing rules, a blind-mode callout, and a 40-lesson map grouped into five keyboard units.
-- **40 lessons, 160 practice words**: every consonant and vowel has its own lesson with a large plain-font jamo, English sound description, memory tip, key and finger guide, plus four real Korean words containing the letter.
-- **Keyboard-order curriculum**: Unit 1 Home row (9), Unit 2 Top row (10), Unit 3 Bottom row (7), Unit 4 Shift keys (7), Unit 5 Compound vowels (7).
-- **Two drills per lesson**: a letter drill repeating the jamo six times, then a word drill typing the four real words. Every keystroke is derived from `hangul-js` decomposition and physical `event.code` positions.
-- **Touch typing, not clicking**: the trainer reads real keyboard presses only. Finger-zone colours show which hand and finger owns each key; shifted jamo show the opposite-hand Shift rule.
-- **Live feedback**: wrong keys never advance and add one mistake; per-character highlighting, a live Hangul composition echo, speed (KPM), accuracy, mistake count, focus states, and reset are built into each drill.
-- **Blind mode**: a toggle above the drills hides key hints, dims and blurs the keyboard, and briefly reveals the hint after a mistake. The preference is saved in the browser.
-- **Progress**: lesson completion (both drills done), best word-drill speed and accuracy are stored in `localStorage` under `jamo:learn-progress:v1`. The course map shows complete / in-progress / not-started states and lets you reset progress.
+- **Keyboard** (`/`): input composer. Type Latin keys and watch the Hangul they
+  assemble into (`gks` becomes 한, `dkssud` becomes 안녕). Direct Korean IME input is
+  kept as typed. The visual Dubeolsik keyboard highlights physical keys, supports
+  click/tap entry, a one-key Shift latch, Backspace and Space.
+- **Letters** (`/letters`): all 40 letters as a flat grid grouped by keyboard row
+  (home, top, bottom, Shift, compound vowels).
+- **Letter page** (`/letters/:letterId`): the letter with its Korean name, sound
+  description and key, then two drills — a letter drill repeating the jamo six times
+  and a word drill with four real Korean words containing the letter. A dark side rail
+  lists all letters for fast switching; on small screens it collapses into a strip.
+- **Words** (`/letters/:letterId/words`): the same page focused on the word drill.
 
-## Other pages
+## Typing
 
-- **Home page** at `/`: a short introduction with a **Learn Hangul** button, a **Try the keyboard** anchor, and the try-it composer.
-- **Try-it composer**: type Latin keys into the input and see the Hangul they assemble into (`gks` becomes 한, `dkssud` becomes 안녕). Direct Korean IME input is kept as typed. The visual Dubeolsik keyboard highlights physical keys, supports click/tap entry, a one-key Shift latch, Backspace and Space.
-- **Practice placeholder** at `/practice`: outlines the planned standalone typing trainer with mixed timed runs and weak-key review.
+- Every keystroke is derived from `hangul-js` decomposition and physical `event.code`
+  positions — the trainer reads real keyboard presses, not clicks.
+- Finger-zone colours show which hand and finger owns each key; shifted jamo show the
+  opposite-hand Shift rule.
+- Wrong keys never advance and add one mistake. Per-character highlighting, a live
+  Hangul composition echo, speed (KPM), accuracy, mistake count and reset are built
+  into each drill.
+- Key hints can be turned off (blind mode). The preference is saved in the browser.
+
+## Design
+
+- Grey canvas (`--bg #d5d8dd`), flat surfaces, hairline borders, 4–6 px radii, no
+  gradients or shadows.
+- Header, side rail and footer share one graphite (`--panel #1b1f26`).
+- Colour is reserved for Hangul: each keyboard row has its own flat tone for jamo
+  glyphs; finger zones colour the on-screen keyboards.
 
 ## Project structure
 
 ```text
 src/
   App.jsx                    routes, dynamic page titles, scroll handling, 404
-  index.css                  design tokens, reset, rounded header/footer/buttons
   data/
-    lessons.js               40-lesson curriculum, units, 160 words, lookups
+    letters.js               40 letters, keyboard-row groups, 160 words, lookups
   lib/
     keyMap.js                QWERTY → Dubeolsik mapping + direct Hangul input analysis
     keyboardLayout.js        keyboard rows, keycaps and Shift symbols
     typing.js                physical-key helpers, drills, composition, finger labels
-  hooks/
-    useLearnProgress.js      localStorage lesson progress
   components/
     Brand.jsx
     SiteHeader.jsx
     SiteFooter.jsx
-    TryIt.jsx                live keystroke → Hangul demo
-    VisualKeyboard.jsx       interactive Dubeolsik keyboard on the home page
-    TrainerKeyboard.jsx      static finger-zone keyboard for lessons
+    TryIt.jsx                live keystroke → Hangul composer
+    VisualKeyboard.jsx       interactive Dubeolsik keyboard
+    TrainerKeyboard.jsx      static finger-zone keyboard for drills
     TypingTrainer.jsx        letter / word drill state machine and feedback
-    KeySequence.jsx          keycap sequence guide
-    LessonRail.jsx           desktop course outline and mobile outline
+    LetterRail.jsx           dark side rail and mobile outline of all letters
   pages/
-    HomePage.jsx
-    LearnHomePage.jsx        /learn overview and course map
-    LearnLessonPage.jsx      /learn/:lessonId lesson and drills
-    PathPage.jsx             /practice placeholder
+    InputPage.jsx            /
+    LettersPage.jsx          /letters
+    LetterPage.jsx           /letters/:letterId and /letters/:letterId/words
   styles/
-    home.css                 hero, try-it composer, visual keyboard
-    learn.css                overview, lessons, trainers, trainer keyboard
-    page.css                 placeholders and 404
+    index.css                design tokens, reset, header, footer, buttons
+    input.css                composer and visual keyboard
+    letters.css              letters grid, rail, drills, trainer keyboard
+    page.css                 404
 ```
 
 ## Roadmap
 
-1. **Practice** (`/practice`): standalone mixed drills, custom text, timed runs and weak-key review.
-2. **Phonics polish**: optional audio for the sound of each letter and word.
+1. Timed mixed runs and weak-key review.
+2. Optional audio for the sound of each letter and word.

@@ -9,16 +9,17 @@ export default function SiteHeader() {
 
         <nav className="site-nav" aria-label="Primary">
           <NavLink
-            to="/learn"
+            to="/"
+            end
             className={({ isActive }) => `nav-link${isActive ? ' is-active' : ''}`}
           >
-            Learn
+            Keyboard
           </NavLink>
           <NavLink
-            to="/practice"
+            to="/letters"
             className={({ isActive }) => `nav-link${isActive ? ' is-active' : ''}`}
           >
-            Practice
+            Letters
           </NavLink>
         </nav>
       </div>
