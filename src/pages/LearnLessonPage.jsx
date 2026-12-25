@@ -1,31 +1,14 @@
 import { useCallback, useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import {
-  ArrowLeft,
-  ArrowRight,
-  Check,
-  ChevronRight,
-  Eye,
-  EyeOff,
-  Lightbulb,
-  RotateCcw,
-} from 'lucide-react'
+import { ArrowLeft, ArrowRight, Check, Eye, EyeOff } from 'lucide-react'
 import {
   LESSONS,
   LESSON_BY_ID,
   LESSON_INDEX_BY_ID,
-  LETTER_COUNTS,
   UNIT_BY_ID,
 } from '../data/lessons.js'
-import {
-  describeKeyPress,
-  formatKeySequence,
-  keysForText,
-  makeLetterDrill,
-  makeWordDrill,
-} from '../lib/typing.js'
+import { makeLetterDrill, makeWordDrill } from '../lib/typing.js'
 import { isLessonComplete, useLearnProgress } from '../hooks/useLearnProgress.js'
-import KeySequence from '../components/KeySequence.jsx'
 import LessonRail from '../components/LessonRail.jsx'
 import TypingTrainer from '../components/TypingTrainer.jsx'
 import '../styles/learn.css'
@@ -49,7 +32,34 @@ function saveHintsPreference(value) {
   }
 }
 
-export default function LearnLessonPage() {
+function HintToggle({ showHints, onToggle }) {
+  return (
+    <button
+      type="button"
+      className={`hint-toggle${showHints ? '' : ' is-blind'}`}
+      onClick={onToggle}
+      onMouseDown={(event) => event.preventDefault()}
+      aria-pressed={!showHints}
+    >
+      <span className="hint-toggle-icon" aria-hidden="true">
+        {showHints ? (
+          <Eye size={18} strokeWidth={2.1} />
+        ) : (
+          <EyeOff size={18} strokeWidth={2.1} />
+        )}
+      </span>
+      <span className="hint-toggle-copy">
+        <strong>{showHints ? 'Guided mode' : 'Blind mode'}</strong>
+        <small>{showHints ? 'Key hints on' : 'Key hints off'}</small>
+      </span>
+      <span className="hint-toggle-switch" aria-hidden="true">
+        <span />
+      </span>
+    </button>
+  )
+}
+
+export default function LearnLessonPage({ mode = 'letter' }) {
   const { lessonId } = useParams()
   const lesson = LESSON_BY_ID[lessonId]
   const { lessons, markDrillComplete } = useLearnProgress()
@@ -59,10 +69,10 @@ export default function LearnLessonPage() {
   const wordItems = useMemo(() => (lesson ? makeWordDrill(lesson) : []), [lesson])
 
   const handleLessonComplete = useCallback(
-    (drill) => (stats) => {
-      if (lesson) markDrillComplete(lesson.id, drill, stats)
+    (drill, targetId) => (stats) => {
+      if (targetId) markDrillComplete(targetId, drill, stats)
     },
-    [lesson, markDrillComplete],
+    [markDrillComplete],
   )
 
   const toggleHints = () => {
@@ -95,165 +105,138 @@ export default function LearnLessonPage() {
 
   const unit = UNIT_BY_ID[lesson.unit]
   const index = LESSON_INDEX_BY_ID[lesson.id]
-  const prevLesson = index > 0 ? LESSONS[index - 1] : null
   const nextLesson = index < LESSONS.length - 1 ? LESSONS[index + 1] : null
-  const keys = keysForText(lesson.jamo)
   const record = lessons[lesson.id] ?? {}
   const letterDone = Boolean(record.letterDone)
   const wordsDone = Boolean(record.wordsDone)
   const complete = isLessonComplete(record)
-  const kindLabel = lesson.kind === 'consonant' ? 'Consonant' : 'Vowel'
-  const headingName =
-    lesson.kind === 'consonant' ? `${lesson.romanName} (${lesson.roman})` : lesson.romanName
-  const guideText =
-    keys.length === 1
-      ? describeKeyPress(keys[0])
-      : keys.map((key) => describeKeyPress(key)).join(' ')
+  const isWords = mode === 'words'
+  const railMode = isWords ? 'words' : 'letter'
+
+  const letterDoneActions = !wordsDone ? (
+    <Link to={`/learn/${lesson.id}/words`} className="btn btn--primary btn--sm">
+      Words with <span lang="ko">{lesson.jamo}</span>
+      <ArrowRight size={15} strokeWidth={2.2} aria-hidden="true" />
+    </Link>
+  ) : nextLesson ? (
+    <Link to={`/learn/${nextLesson.id}`} className="btn btn--primary btn--sm">
+      Next <span lang="ko">{nextLesson.jamo}</span> {nextLesson.romanName}
+      <ArrowRight size={15} strokeWidth={2.2} aria-hidden="true" />
+    </Link>
+  ) : (
+    <Link to="/learn" className="btn btn--primary btn--sm">
+      Course map
+      <ArrowRight size={15} strokeWidth={2.2} aria-hidden="true" />
+    </Link>
+  )
+
+  const wordsDoneActions = !letterDone ? (
+    <Link to={`/learn/${lesson.id}`} className="btn btn--primary btn--sm">
+      <ArrowLeft size={15} strokeWidth={2.2} aria-hidden="true" />
+      Letter <span lang="ko">{lesson.jamo}</span>
+    </Link>
+  ) : null
 
   return (
-    <div className="lesson-page">
+    <div className={`lesson-page lesson-page--${mode} tone-${unit.tone}`}>
       <div className="container">
         <div className="lesson-topline">
           <Link to="/learn" className="lesson-back">
             <ArrowLeft size={15} strokeWidth={2.2} aria-hidden="true" />
             Course map
           </Link>
-          <span className="lesson-topline-count">
-            Lesson {String(index + 1).padStart(2, '0')} of {LETTER_COUNTS.total}
-          </span>
+
+          <nav className="lesson-tabs" aria-label="Lesson pages">
+            <Link
+              to={`/learn/${lesson.id}`}
+              className={`lesson-tab${!isWords ? ' is-active' : ''}${letterDone ? ' is-done' : ''}`}
+              aria-current={!isWords ? 'page' : undefined}
+            >
+              Letter
+              {letterDone && <Check size={13} strokeWidth={2.8} aria-hidden="true" />}
+            </Link>
+            <Link
+              to={`/learn/${lesson.id}/words`}
+              className={`lesson-tab${isWords ? ' is-active' : ''}${wordsDone ? ' is-done' : ''}`}
+              aria-current={isWords ? 'page' : undefined}
+            >
+              Words
+              {wordsDone && <Check size={13} strokeWidth={2.8} aria-hidden="true" />}
+            </Link>
+          </nav>
         </div>
 
         <div className="lesson-layout">
-          <LessonRail activeId={lesson.id} lessons={lessons} />
-          <div className={`lesson-main tone-${unit.tone}`}>
-            <LessonRail activeId={lesson.id} lessons={lessons} variant="mobile" />
+          <LessonRail activeId={lesson.id} lessons={lessons} mode={railMode} />
 
-            <article>
-              <header className={`lesson-hero tone-${unit.tone}`}>
-                <div className="letter-showcase">
-                  <span className="letter-showcase-glow" aria-hidden="true" />
-                  <span className="letter-showcase-jamo" lang="ko">
-                    {lesson.jamo}
-                  </span>
-                  <span className="letter-showcase-caption">
-                    {kindLabel} · {String(index + 1).padStart(2, '0')} / {LETTER_COUNTS.total}
-                  </span>
-                </div>
+          <div className="lesson-main">
+            <LessonRail
+              activeId={lesson.id}
+              lessons={lessons}
+              variant="mobile"
+              mode={railMode}
+            />
 
-                <div className="lesson-intro">
-                  <nav className="lesson-crumbs" aria-label="Breadcrumb">
-                    <Link to="/learn">Learn Hangul</Link>
-                    <ChevronRight size={13} strokeWidth={2.2} aria-hidden="true" />
-                    <span>
-                      Unit {unit.number} · {unit.title}
-                    </span>
-                  </nav>
-
-                  <h1>
+            {!isWords ? (
+              <article className="letter-page" aria-label={`${lesson.romanName} letter lesson`}>
+                <header className="letter-brief">
+                  <div className="letter-brief-tile" aria-hidden="true">
                     <span lang="ko">{lesson.jamo}</span>
-                    <span className="lesson-h1-rest"> — {headingName}</span>
-                  </h1>
-
-                  <div className="lesson-chips">
-                    <span className="lesson-chip">
-                      Sound <strong>{lesson.ipa}</strong>
-                    </span>
-                    <span className="lesson-chip">
-                      {keys.length > 1 ? 'Keys' : 'Key'}{' '}
-                      <strong>{formatKeySequence(keys)}</strong>
-                    </span>
-                    {complete && (
-                      <span className="lesson-chip lesson-chip--done">
-                        <Check size={13} strokeWidth={2.6} aria-hidden="true" />
-                        Complete
-                      </span>
-                    )}
                   </div>
-
-                  <p className="lesson-sound">{lesson.sound}</p>
-
-                  <div className="type-guide">
-                    <p className="type-guide-label">How to type it</p>
-                    <KeySequence keys={keys} tone="large" />
-                    <p className="type-guide-text">{guideText}</p>
+                  <div className="letter-brief-copy">
+                    <h1>
+                      {lesson.romanName}
+                      <span className="letter-brief-ipa">{lesson.ipa}</span>
+                    </h1>
+                    <p className="letter-brief-sound">{lesson.sound}</p>
                   </div>
-
-                  <p className="lesson-tip">
-                    <span className="lesson-tip-icon" aria-hidden="true">
-                      <Lightbulb size={16} strokeWidth={2.1} />
-                    </span>
-                    <span>{lesson.tip}</span>
-                  </p>
-                </div>
-              </header>
-
-              <section className="lesson-practice" aria-labelledby="practice-title">
-                <div className="practice-head">
-                  <div>
-                    <h2 id="practice-title">
-                      Type <span lang="ko">{lesson.jamo}</span>
-                    </h2>
-                    <p className="practice-lede">
-                      Just start typing — the pad in view is focused for you. Wrong keys count as
-                      mistakes and never advance.
-                    </p>
-                  </div>
-
-                  <button
-                    type="button"
-                    className={`hint-toggle${showHints ? '' : ' is-blind'}`}
-                    onClick={toggleHints}
-                    onMouseDown={(event) => event.preventDefault()}
-                    aria-pressed={!showHints}
-                  >
-                    <span className="hint-toggle-icon" aria-hidden="true">
-                      {showHints ? (
-                        <Eye size={19} strokeWidth={2.1} />
-                      ) : (
-                        <EyeOff size={19} strokeWidth={2.1} />
-                      )}
-                    </span>
-                    <span className="hint-toggle-copy">
-                      <strong>{showHints ? 'Guided mode' : 'Blind mode'}</strong>
-                      <small>{showHints ? 'Key hints on' : 'Key hints off'}</small>
-                    </span>
-                    <span className="hint-toggle-switch" aria-hidden="true">
-                      <span />
-                    </span>
-                  </button>
-                </div>
-
-                <div className="practice-progress" aria-label="Lesson steps">
-                  <span className={`practice-step${letterDone ? ' is-done' : ''}`}>
-                    <i aria-hidden="true">{letterDone ? <Check size={12} strokeWidth={2.8} /> : '1'}</i>
-                    Letter drill
-                  </span>
-                  <span className="practice-step-line" aria-hidden="true" />
-                  <span className={`practice-step${wordsDone ? ' is-done' : ''}`}>
-                    <i aria-hidden="true">{wordsDone ? <Check size={12} strokeWidth={2.8} /> : '2'}</i>
-                    Word drill
-                  </span>
-                </div>
+                  <HintToggle showHints={showHints} onToggle={toggleHints} />
+                </header>
 
                 <TypingTrainer
                   key={`${lesson.id}-letter`}
                   kind="letter"
                   title={`Letter drill — ${lesson.jamo}`}
-                  description={`Type ${lesson.jamo} six times, one clean keystroke at a time. Find the key without rushing, then let your finger return to home row.`}
                   items={letterItems}
                   showHints={showHints}
-                  onComplete={handleLessonComplete('letter')}
+                  onComplete={handleLessonComplete('letter', lesson.id)}
+                  minimal
+                  showStats={false}
                   autoFocus
+                  doneActions={letterDoneActions}
                 />
+              </article>
+            ) : (
+              <article className="words-page" aria-label={`Words with ${lesson.jamo}`}>
+                <header className="letter-brief letter-brief--words">
+                  <div className="letter-brief-tile" aria-hidden="true">
+                    <span lang="ko">{lesson.jamo}</span>
+                  </div>
+                  <div className="letter-brief-copy">
+                    <h1>
+                      Words with{' '}
+                      <span className="letter-brief-jamo" lang="ko">
+                        {lesson.jamo}
+                      </span>
+                    </h1>
+                    <p className="letter-brief-sound">
+                      Four words that use {lesson.romanName} ({lesson.ipa}) — read each meaning,
+                      then type the word.
+                    </p>
+                  </div>
+                  <HintToggle showHints={showHints} onToggle={toggleHints} />
+                </header>
 
                 <TypingTrainer
                   key={`${lesson.id}-words`}
                   kind="words"
                   title={`Word drill — ${lesson.jamo} in real words`}
-                  description={`Four words, each containing ${lesson.jamo}. Read the English meaning, watch the live Hangul build, and keep a steady rhythm.`}
                   items={wordItems}
                   showHints={showHints}
-                  onComplete={handleLessonComplete('words')}
+                  onComplete={handleLessonComplete('words', lesson.id)}
+                  minimal
+                  autoFocus
+                  doneActions={wordsDoneActions}
                 />
 
                 {complete && (
@@ -266,8 +249,12 @@ export default function LearnLessonPage() {
                         Lesson complete — <span lang="ko">{lesson.jamo}</span>
                       </strong>
                       <p>
-                        {record.bestKpm ? `Best word run: ${record.bestKpm} keys/min` : 'Both drills finished'}
-                        {record.bestAccuracy ? ` at ${record.bestAccuracy}% accuracy.` : '.'}
+                        {record.bestKpm
+                          ? `Best word run: ${record.bestKpm} keys/min`
+                          : 'Both drills finished'}
+                        {record.bestAccuracy
+                          ? ` at ${record.bestAccuracy}% accuracy.`
+                          : '.'}
                       </p>
                     </div>
                     {nextLesson ? (
@@ -284,65 +271,8 @@ export default function LearnLessonPage() {
                     )}
                   </div>
                 )}
-              </section>
-
-              <section className="word-bank" aria-labelledby="word-bank-title">
-                <div className="word-bank-head">
-                  <h2 id="word-bank-title">Words</h2>
-                </div>
-                <ul className="word-bank-grid">
-                  {lesson.words.map((word) => (
-                    <li className="word-card" key={word.ko}>
-                      <div className="word-card-copy">
-                        <span className="word-card-ko" lang="ko">
-                          {word.ko}
-                        </span>
-                        <span className="word-card-en">{word.en}</span>
-                      </div>
-                      <span className="word-card-keys" aria-label={`Keys: ${formatKeySequence(keysForText(word.ko))}`}>
-                        {formatKeySequence(keysForText(word.ko))}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-
-              <nav className="lesson-pager" aria-label="Lesson navigation">
-                {prevLesson ? (
-                  <Link to={`/learn/${prevLesson.id}`} className="pager-link pager-link--prev">
-                    <ArrowLeft size={18} strokeWidth={2.2} aria-hidden="true" />
-                    <span>
-                      <small>Previous lesson</small>
-                      <strong>
-                        <span lang="ko">{prevLesson.jamo}</span> {prevLesson.romanName}
-                      </strong>
-                    </span>
-                  </Link>
-                ) : (
-                  <span className="pager-spacer" />
-                )}
-
-                {nextLesson ? (
-                  <Link to={`/learn/${nextLesson.id}`} className="pager-link pager-link--next">
-                    <span>
-                      <small>Next lesson</small>
-                      <strong>
-                        <span lang="ko">{nextLesson.jamo}</span> {nextLesson.romanName}
-                      </strong>
-                    </span>
-                    <ArrowRight size={18} strokeWidth={2.2} aria-hidden="true" />
-                  </Link>
-                ) : (
-                  <Link to="/learn" className="pager-link pager-link--next">
-                    <span>
-                      <small>End of the course</small>
-                      <strong>Back to course map</strong>
-                    </span>
-                    <RotateCcw size={17} strokeWidth={2.1} aria-hidden="true" />
-                  </Link>
-                )}
-              </nav>
-            </article>
+              </article>
+            )}
           </div>
         </div>
       </div>

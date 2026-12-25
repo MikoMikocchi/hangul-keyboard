@@ -576,10 +576,10 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 7px 12px 7px 9px;
-  border: 1px solid var(--line-strong);
+  padding: 6px 10px 6px 7px;
+  border: 1px solid transparent;
   border-radius: 2px;
-  background: var(--surface);
+  background: transparent;
   color: var(--accent-dark);
   font-size: 11.5px;
   font-weight: 600;
@@ -594,7 +594,7 @@
 
 .lesson-back:hover {
   border-color: #90caf9;
-  background: var(--accent-soft);
+  background: rgba(255, 255, 255, 0.72);
   color: var(--accent-dark);
 }
 
@@ -2225,6 +2225,303 @@
 }
 
 /* ------------------------------------------------------------------ */
+/* Minimal lesson pages: letter + words                                */
+/* ------------------------------------------------------------------ */
+
+.lesson-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: 0 1px 2px rgba(16, 42, 67, 0.08);
+}
+
+.lesson-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 15px;
+  border-radius: 1px;
+  color: var(--ink-soft);
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.lesson-tab:hover {
+  background: rgba(255, 255, 255, 0.8);
+  color: var(--ink);
+}
+
+.lesson-tab.is-active {
+  background: linear-gradient(180deg, var(--tone, #2196f3) 0%, var(--tone-deep, #1565c0) 100%);
+  color: #fff;
+  box-shadow: 0 1px 3px color-mix(in srgb, var(--tone-deep, #1565c0) 42%, transparent);
+}
+
+.lesson-tab.is-done:not(.is-active) svg {
+  color: #2e7d32;
+}
+
+.lesson-tab.is-active.is-done svg {
+  color: #fff;
+}
+
+.letter-brief {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: clamp(12px, 1.8vw, 18px);
+  margin-bottom: 12px;
+  padding: clamp(11px, 1.5vw, 15px);
+  border: 1px solid var(--tone-border, #bbdefb);
+  border-top: 4px solid var(--tone, #1e88e5);
+  border-radius: 2px;
+  background:
+    radial-gradient(circle at 100% 0%, color-mix(in srgb, var(--tone) 20%, transparent) 0%, transparent 46%),
+    linear-gradient(125deg, var(--tone-soft, #e3f2fd) 0%, var(--tone-softer, #f4fafe) 52%, #ffffff 100%);
+  box-shadow: 0 2px 5px rgba(16, 42, 67, 0.1);
+}
+
+.letter-brief-tile {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: clamp(60px, 6.2vw, 80px);
+  height: clamp(60px, 6.2vw, 80px);
+  border: 1px solid var(--tone-deep, #1565c0);
+  border-radius: 2px;
+  background: linear-gradient(150deg, var(--tone, #1e88e5) 0%, var(--tone-deep, #1565c0) 100%);
+  color: #fff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    0 3px 7px color-mix(in srgb, var(--tone-deep, #1565c0) 38%, transparent);
+}
+
+.letter-brief-tile span {
+  font-family: var(--font-kr);
+  font-size: clamp(2.25rem, 3.8vw, 3rem);
+  font-weight: 500;
+  line-height: 1;
+}
+
+.letter-brief-copy {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.letter-brief h1 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  font-size: clamp(1.3rem, 2vw, 1.6rem);
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: 0;
+  color: var(--ink);
+}
+
+.letter-brief-ipa {
+  padding: 1px 7px;
+  border: 1px solid var(--tone-border, #bbdefb);
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.76);
+  color: var(--tone-ink, #1565c0);
+  font-size: 0.6em;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+
+.letter-brief-jamo {
+  font-family: var(--font-kr);
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.letter-brief-sound {
+  max-width: 700px;
+  margin-top: 4px;
+  color: #3f5668;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.letter-brief .hint-toggle {
+  flex: none;
+  padding: 5px 8px 5px 6px;
+  gap: 8px;
+  border-color: var(--tone-border, #bbdefb);
+  background: rgba(255, 255, 255, 0.82);
+}
+
+.letter-brief .hint-toggle:hover {
+  border-color: var(--tone, #1e88e5);
+  background: #fff;
+}
+
+.letter-brief .hint-toggle-icon {
+  width: 28px;
+  height: 28px;
+}
+
+.letter-brief .hint-toggle-copy strong {
+  font-size: 12px;
+}
+
+.letter-brief .hint-toggle-copy small {
+  font-size: 10.5px;
+}
+
+.letter-brief .hint-toggle.is-blind {
+  border-color: #c5b6e0;
+  background: #f6f2fb;
+}
+
+/* Compact trainer for the dedicated letter and word pages */
+
+.trainer--minimal {
+  margin-top: 0;
+  padding: clamp(12px, 1.5vw, 16px);
+}
+
+.trainer--minimal .trainer-stage {
+  margin-top: 0;
+}
+
+.trainer--minimal .trainer-kbd-meta {
+  display: none;
+}
+
+.trainer--minimal .trainer-kbd-scroll {
+  margin-top: 10px;
+}
+
+.trainer--minimal .trainer-foot {
+  justify-content: flex-end;
+  margin-top: 8px;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.trainer--minimal .trainer-legend {
+  display: none;
+}
+
+.trainer--minimal.trainer--letter .trainer-jamo-row {
+  display: none;
+}
+
+.trainer--minimal .trainer-done {
+  padding: 8px 0 4px;
+}
+
+.trainer-stats--inline {
+  flex: 0 1 auto;
+  margin: 0;
+  border-color: var(--tone-border, #bbdefb);
+  background: var(--tone-softer, #f4fafe);
+}
+
+.trainer-stats--inline .trainer-stat {
+  min-width: 58px;
+  padding: 4px 9px;
+}
+
+.trainer-stats--inline .trainer-stat dt {
+  font-size: 8.5px;
+}
+
+.trainer-stats--inline .trainer-stat dd {
+  margin-top: 1px;
+  font-size: 0.95rem;
+}
+
+.trainer-done-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.trainer-done-actions .btn {
+  margin-top: 0;
+}
+
+.trainer-done-actions .btn [lang='ko'] {
+  font-family: var(--font-kr);
+  font-weight: 600;
+  font-size: 1.1em;
+}
+
+@media (max-width: 760px) {
+  .letter-brief {
+    flex-wrap: wrap;
+    gap: 10px 12px;
+    padding: 11px 12px;
+  }
+
+  .letter-brief-tile {
+    width: 54px;
+    height: 54px;
+  }
+
+  .letter-brief-tile span {
+    font-size: 2.05rem;
+  }
+
+  .letter-brief-copy {
+    flex: 1 1 180px;
+  }
+
+  .letter-brief h1 {
+    font-size: 1.25rem;
+  }
+
+  .letter-brief .hint-toggle {
+    flex: 1 1 100%;
+  }
+
+  .trainer--minimal {
+    padding: 11px;
+  }
+
+  .trainer--minimal .trainer-stage {
+    min-height: 220px;
+  }
+
+  .trainer--minimal .trainer-stage-top {
+    flex-wrap: wrap;
+    gap: 6px 10px;
+  }
+
+  .trainer-stats--inline {
+    order: 3;
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 420px) {
+  .lesson-tab {
+    padding: 6px 10px;
+    font-size: 10.5px;
+  }
+}
+
+/* ------------------------------------------------------------------ */
 /* Responsive                                                          */
 /* ------------------------------------------------------------------ */
 
@@ -2418,3 +2715,5 @@
     display: block;
   }
 }
+
+/* End of learn stylesheet. */

@@ -3,7 +3,8 @@ import { Check, ChevronDown } from 'lucide-react'
 import { LESSONS, UNITS, UNIT_LESSONS, UNIT_BY_ID } from '../data/lessons.js'
 import { isLessonComplete } from '../hooks/useLearnProgress.js'
 
-function OutlineGroups({ activeId, lessons }) {
+function OutlineGroups({ activeId, lessons, mode }) {
+  const suffix = mode === 'words' ? '/words' : ''
   return (
     <div className="outline-groups">
       {UNITS.map((unit) => (
@@ -21,7 +22,7 @@ function OutlineGroups({ activeId, lessons }) {
               return (
                 <li key={lesson.id}>
                   <Link
-                    to={`/learn/${lesson.id}`}
+                    to={`/learn/${lesson.id}${suffix}`}
                     className={`outline-link${isActive ? ' is-active' : ''}${done ? ' is-done' : ''}`}
                     aria-current={isActive ? 'page' : undefined}
                   >
@@ -47,7 +48,7 @@ function OutlineGroups({ activeId, lessons }) {
   )
 }
 
-export default function LessonRail({ activeId, lessons, variant = 'rail' }) {
+export default function LessonRail({ activeId, lessons, variant = 'rail', mode = 'letter' }) {
   const activeLesson = LESSONS.find((lesson) => lesson.id === activeId)
   const activeUnit = activeLesson ? UNIT_BY_ID[activeLesson.unit] : null
   const completed = LESSONS.filter((lesson) => isLessonComplete(lessons[lesson.id])).length
@@ -72,7 +73,7 @@ export default function LessonRail({ activeId, lessons, variant = 'rail' }) {
           </span>
         </summary>
         <div className="outline-mobile-body">
-          <OutlineGroups activeId={activeId} lessons={lessons} />
+          <OutlineGroups activeId={activeId} lessons={lessons} mode={mode} />
         </div>
       </details>
     )
@@ -101,7 +102,7 @@ export default function LessonRail({ activeId, lessons, variant = 'rail' }) {
           <span style={{ width: `${percent}%` }} />
         </div>
         <nav aria-label="Lessons">
-          <OutlineGroups activeId={activeId} lessons={lessons} />
+          <OutlineGroups activeId={activeId} lessons={lessons} mode={mode} />
         </nav>
       </div>
     </aside>

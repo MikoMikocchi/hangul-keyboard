@@ -80,31 +80,49 @@
   min-height: 0;
 }
 
-/* Learn tile — 씨 under a blue magnifying glass */
+/* Learn tile — 씨 under a glassy blue magnifying glass */
 
 .magnifier-art {
   width: min(100%, 270px);
   height: auto;
   overflow: visible;
-}
-
-.magnifier-glass {
-  fill: #d3e9fc;
+  filter: drop-shadow(0 10px 12px rgba(13, 71, 161, 0.16));
 }
 
 .magnifier-rim {
+  stroke-width: 6.5;
+}
+
+.magnifier-inner-rim {
   fill: none;
-  stroke: #1e88e5;
-  stroke-width: 6;
+  stroke: rgba(255, 255, 255, 0.55);
+  stroke-width: 1.5;
+}
+
+.magnifier-rim-shine {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.65);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+.magnifier-rim-highlight {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.8);
+  stroke-width: 2;
+  stroke-linecap: round;
 }
 
 .magnifier-handle {
-  stroke: #1565c0;
   stroke-width: 20;
 }
 
+.magnifier-handle-shine {
+  stroke: rgba(255, 255, 255, 0.34);
+  stroke-width: 3;
+}
+
 .magnifier-collar {
-  stroke: #1565c0;
   stroke-width: 30;
 }
 
@@ -113,6 +131,75 @@
   font-family: var(--font-kr);
   font-size: 92px;
   font-weight: 600;
+}
+
+.magnifier-glare {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.74);
+  stroke-width: 9;
+  stroke-linecap: round;
+  transition: opacity 0.25s ease;
+}
+
+.magnifier-glare-blob {
+  fill: rgba(255, 255, 255, 0.48);
+  transition: opacity 0.25s ease;
+}
+
+.magnifier-glare-thin {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.55);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.magnifier-glare-soft {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.38);
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+
+.magnifier-sheen {
+  opacity: 0;
+}
+
+.magnifier-art.is-hovered .magnifier-glare,
+.magnifier-art.is-hovered .magnifier-glare-blob {
+  opacity: 1;
+}
+
+.magnifier-art.is-hovered .magnifier-sheen {
+  animation: magnifier-sheen 2.4s ease-in-out infinite;
+}
+
+@keyframes magnifier-sheen {
+  0% {
+    transform: translateX(-20px);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.8;
+  }
+  45% {
+    transform: translateX(170px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(170px);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .magnifier-art {
+    filter: drop-shadow(0 6px 8px rgba(13, 71, 161, 0.14));
+  }
+
+  .magnifier-art.is-hovered .magnifier-sheen {
+    animation: none;
+    opacity: 0;
+  }
 }
 
 /* Keyboard tile — Hangul composition */

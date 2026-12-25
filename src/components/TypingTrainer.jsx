@@ -161,6 +161,9 @@ export default function TypingTrainer({
   showHints = true,
   onComplete,
   autoFocus = false,
+  minimal = false,
+  showStats = true,
+  doneActions = null,
 }) {
   const [state, dispatch] = useReducer(trainerReducer, undefined, createInitialState)
   const [now, setNow] = useState(() => performance.now())
@@ -341,43 +344,53 @@ export default function TypingTrainer({
   const finalAccuracy = finalStats ? Math.round(finalStats.accuracy) : 0
   const finalKpm = finalStats ? Math.round(finalStats.kpm) : 0
 
+  const stats = showStats ? (
+    <dl
+      className={`trainer-stats${minimal ? ' trainer-stats--inline' : ''}`}
+      aria-label="Practice statistics"
+    >
+      <div className="trainer-stat">
+        <dt>Speed</dt>
+        <dd>
+          {speedValue ?? '—'}
+          {speedValue != null && <small>KPM</small>}
+        </dd>
+      </div>
+      <div className="trainer-stat">
+        <dt>Accuracy</dt>
+        <dd>
+          {accuracyValue ?? '—'}
+          {accuracyValue != null && <small>%</small>}
+        </dd>
+      </div>
+      <div className="trainer-stat">
+        <dt>Mistakes</dt>
+        <dd>{state.errors}</dd>
+      </div>
+    </dl>
+  ) : null
+
   return (
     <section
-      className={`trainer trainer--${kind}${finished ? ' is-complete' : ''}`}
-      aria-labelledby={titleId}
+      className={`trainer trainer--${kind}${minimal ? ' trainer--minimal' : ''}${finished ? ' is-complete' : ''}`}
+      aria-labelledby={minimal ? undefined : titleId}
+      aria-label={minimal ? title : undefined}
     >
-      <header className="trainer-head">
-        <div className="trainer-heading">
-          <p className="trainer-step">
-            {kind === 'letter' ? 'Step 1 · Muscle memory' : 'Step 2 · Real words'}
-          </p>
-          <h2 id={titleId}>{title}</h2>
-          <p className="trainer-desc" id={descId}>
-            {description}
-          </p>
-        </div>
+      {!minimal && (
+        <header className="trainer-head">
+          <div className="trainer-heading">
+            <p className="trainer-step">
+              {kind === 'letter' ? 'Step 1 · Muscle memory' : 'Step 2 · Real words'}
+            </p>
+            <h2 id={titleId}>{title}</h2>
+            <p className="trainer-desc" id={descId}>
+              {description}
+            </p>
+          </div>
 
-        <dl className="trainer-stats" aria-label="Practice statistics">
-          <div className="trainer-stat">
-            <dt>Speed</dt>
-            <dd>
-              {speedValue ?? '—'}
-              {speedValue != null && <small>KPM</small>}
-            </dd>
-          </div>
-          <div className="trainer-stat">
-            <dt>Accuracy</dt>
-            <dd>
-              {accuracyValue ?? '—'}
-              {accuracyValue != null && <small>%</small>}
-            </dd>
-          </div>
-          <div className="trainer-stat">
-            <dt>Mistakes</dt>
-            <dd>{state.errors}</dd>
-          </div>
-        </dl>
-      </header>
+          {stats}
+        </header>
+      )}
 
       <div
         ref={stageRef}
@@ -393,7 +406,7 @@ export default function TypingTrainer({
         tabIndex={0}
         role="group"
         aria-label={`${title} typing pad`}
-        aria-describedby={descId}
+        aria-describedby={minimal ? undefined : descId}
         onKeyDown={handleKeyDown}
         onFocus={handleFocus}
         onBlur={handleBlur}
@@ -413,10 +426,13 @@ export default function TypingTrainer({
                 ? 'no mistakes'
                 : `${state.errors} mistake${state.errors === 1 ? '' : 's'}`}
             </p>
-            <button type="button" className="btn btn--secondary btn--sm" onClick={restart}>
-              <RotateCcw size={15} strokeWidth={2.2} aria-hidden="true" />
-              Practice again
-            </button>
+            <div className="trainer-done-actions">
+              {doneActions}
+              <button type="button" className="btn btn--secondary btn--sm" onClick={restart}>
+                <RotateCcw size={15} strokeWidth={2.2} aria-hidden="true" />
+                Practice again
+              </button>
+            </div>
           </div>
         ) : (
           <>
@@ -424,6 +440,7 @@ export default function TypingTrainer({
               <span className="trainer-pill">
                 {kind === 'letter' ? 'Letter' : 'Word'} {state.index + 1} / {items.length}
               </span>
+              {minimal ? stats : null}
               <span className={`trainer-ready${focused ? ' is-ready' : ''}`}>
                 {focused ? (
                   blind && !revealingNow ? (

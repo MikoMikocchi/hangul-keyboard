@@ -1,6 +1,6 @@
-# Jamo — Korean typing trainer
+# Hangul Keyboard — Korean typing trainer
 
-Jamo teaches Hangul and Korean touch typing on a standard QWERTY keyboard. Its guided **Learn Hangul** course has 40 short lessons — one for every consonant and vowel — and trains you to type without looking, using physical key positions so an English or Korean system layout both work.
+Hangul Keyboard teaches Hangul and Korean touch typing on a standard QWERTY keyboard. Its guided **Learn Hangul** course has 40 short lessons — one for every consonant and vowel — and trains you to type without looking, using physical key positions so an English or Korean system layout both work.
 
 ## Stack
 
