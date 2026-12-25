@@ -77,11 +77,10 @@ export default function LearnLessonPage() {
     return (
       <section className="page lesson-missing">
         <div className="container page-inner">
-          <p className="page-code">Lesson not found</p>
-          <h1>That letter isn&apos;t on the course map.</h1>
+          <p className="page-code">404</p>
+          <h1>Lesson not found</h1>
           <p className="page-lede">
-            The lesson address doesn&apos;t match one of the 40 Hangul letters. Head back to
-            the course map and pick a consonant or vowel.
+            This address doesn&apos;t match one of the 40 Hangul lessons.
           </p>
           <div className="page-actions">
             <Link to="/learn" className="btn btn--primary">
@@ -150,17 +149,6 @@ export default function LearnLessonPage() {
                     </span>
                   </nav>
 
-                  <p className="lesson-eyebrow">
-                    {kindLabel}
-                    {lesson.name ? (
-                      <>
-                        {' '}
-                        · <span lang="ko">{lesson.name}</span>
-                      </>
-                    ) : (
-                      ' · one smooth sound'
-                    )}
-                  </p>
                   <h1>
                     <span lang="ko">{lesson.jamo}</span>
                     <span className="lesson-h1-rest"> — {headingName}</span>
@@ -202,14 +190,11 @@ export default function LearnLessonPage() {
               <section className="lesson-practice" aria-labelledby="practice-title">
                 <div className="practice-head">
                   <div>
-                    <p className="section-eyebrow">Practice pad</p>
                     <h2 id="practice-title">
-                      Type <span lang="ko">{lesson.jamo}</span> until it feels automatic.
+                      Type <span lang="ko">{lesson.jamo}</span>
                     </h2>
                     <p className="practice-lede">
-                      Click a pad to focus it, keep your eyes on the Hangul, and type on your
-                      keyboard. Every correct key composes live; wrong keys count as mistakes
-                      and never advance.
+                      Click a pad to focus it. Wrong keys count as mistakes and never advance.
                     </p>
                   </div>
 
@@ -275,12 +260,11 @@ export default function LearnLessonPage() {
                     </span>
                     <div className="lesson-complete-copy">
                       <strong>
-                        Lesson complete — <span lang="ko">{lesson.jamo}</span> is yours.
+                        Lesson complete — <span lang="ko">{lesson.jamo}</span>
                       </strong>
                       <p>
                         {record.bestKpm ? `Best word run: ${record.bestKpm} keys/min` : 'Both drills finished'}
-                        {record.bestAccuracy ? ` at ${record.bestAccuracy}% accuracy.` : '.'}{' '}
-                        Replay a drill any time, or keep the streak going.
+                        {record.bestAccuracy ? ` at ${record.bestAccuracy}% accuracy.` : '.'}
                       </p>
                     </div>
                     {nextLesson ? (
@@ -301,11 +285,7 @@ export default function LearnLessonPage() {
 
               <section className="word-bank" aria-labelledby="word-bank-title">
                 <div className="word-bank-head">
-                  <div>
-                    <p className="section-eyebrow">Word bank</p>
-                    <h2 id="word-bank-title">The four words in this lesson</h2>
-                  </div>
-                  <p>Read them here, then type them in the word drill above.</p>
+                  <h2 id="word-bank-title">Words</h2>
                 </div>
                 <ul className="word-bank-grid">
                   {lesson.words.map((word) => (

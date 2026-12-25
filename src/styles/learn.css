@@ -19,39 +19,16 @@
 /* Soft unit tones and finger colours                                  */
 /* ------------------------------------------------------------------ */
 
-.tone-peach {
-  --tone: #d97b54;
-  --tone-ink: #7d4329;
-  --tone-soft: #fbeee5;
-  --tone-softer: #fdf7f2;
-}
-
-.tone-sky {
-  --tone: #5f8dbb;
-  --tone-ink: #315471;
-  --tone-soft: #eaf2f9;
-  --tone-softer: #f5f9fc;
-}
-
-.tone-mint {
-  --tone: #5f967f;
-  --tone-ink: #2f5b4a;
-  --tone-soft: #e8f3ed;
-  --tone-softer: #f4faf7;
-}
-
-.tone-lilac {
-  --tone: #8a78b9;
-  --tone-ink: #4d3f74;
-  --tone-soft: #f0ecf8;
-  --tone-softer: #f8f5fc;
-}
-
+/* Unit tones are kept neutral: no colour coding, just ink on paper. */
+.tone-peach,
+.tone-sky,
+.tone-mint,
+.tone-lilac,
 .tone-sand {
-  --tone: #b38a4f;
-  --tone-ink: #6a5028;
-  --tone-soft: #f7efdf;
-  --tone-softer: #fcf8f0;
+  --tone: #8d877d;
+  --tone-ink: #3a3733;
+  --tone-soft: #f0eee9;
+  --tone-softer: #f5f3ef;
 }
 
 .finger-pinky {
@@ -326,7 +303,7 @@
   display: block;
   height: 100%;
   border-radius: inherit;
-  background: linear-gradient(90deg, #ea9a7b, var(--accent));
+  background: var(--ink);
   transition: width 0.35s ease;
 }
 
@@ -783,57 +760,40 @@
 }
 
 .unit-block {
-  padding: clamp(18px, 2.6vw, 28px);
-  border: 1px solid color-mix(in srgb, var(--tone) 14%, #fff);
-  border-radius: 30px;
-  background: var(--tone-soft);
+  padding: clamp(16px, 2.4vw, 24px);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
 }
 
 .unit-head {
   display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 14px 36px;
-  margin-bottom: 18px;
-  padding: 2px 4px 0;
-}
-
-.unit-heading {
-  display: flex;
   align-items: center;
   gap: 14px;
+  margin-bottom: 16px;
 }
 
 .unit-number {
-  display: grid;
-  place-items: center;
   flex: none;
-  width: 46px;
-  height: 46px;
-  border-radius: 16px;
-  background: var(--surface);
-  color: var(--tone-ink);
+  min-width: 28px;
   font-size: 13px;
-  font-weight: 760;
-  letter-spacing: 0.03em;
-  box-shadow: 0 8px 18px -12px rgba(72, 45, 20, 0.3);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-faint);
 }
 
-.unit-heading h3 {
-  font-size: 1.3rem;
-  font-weight: 750;
-  line-height: 1.2;
-  letter-spacing: -0.025em;
+.unit-head h3 {
+  font-size: 1.05rem;
+  font-weight: 650;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
 }
 
 .unit-keys {
-  margin-top: 4px;
+  margin-top: 2px;
   font-size: 12.5px;
-  font-weight: 650;
   line-height: 1.4;
-  letter-spacing: 0.02em;
-  color: var(--tone-ink);
+  color: var(--ink-soft);
 }
 
 .unit-desc {
@@ -872,22 +832,16 @@
   flex: 1;
   flex-direction: column;
   min-width: 0;
-  min-height: 152px;
+  min-height: 144px;
   padding: 14px 14px 12px;
-  border: 1px solid rgba(255, 255, 255, 0.85);
-  border-radius: 22px;
-  background: #fffdfa;
-  box-shadow: 0 12px 26px -22px rgba(68, 44, 22, 0.4);
-  transition:
-    transform 0.18s ease,
-    box-shadow 0.18s ease,
-    border-color 0.18s ease;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  transition: border-color 0.15s ease;
 }
 
 .lesson-card:hover {
-  transform: translateY(-3px);
-  border-color: color-mix(in srgb, var(--tone) 30%, #fff);
-  box-shadow: 0 20px 32px -22px rgba(68, 44, 22, 0.48);
+  border-color: var(--ink);
 }
 
 .lesson-card-top {
@@ -978,11 +932,11 @@
   align-self: flex-start;
   max-width: 100%;
   margin-top: 9px;
-  padding: 4px 8px;
+  padding: 3px 7px;
   overflow: hidden;
-  border-radius: 9px;
-  background: color-mix(in srgb, var(--tone) 10%, #fffdfa);
-  color: var(--tone-ink);
+  border-radius: 6px;
+  background: var(--surface-muted);
+  color: var(--ink-soft);
   font-family: var(--font-mono);
   font-size: 10.5px;
   font-weight: 600;
@@ -2919,4 +2873,129 @@
   .trainer-touch-note {
     display: block;
   }
+}
+
+/* ------------------------------------------------------------------ */
+/* Minimal learn overview and flatter surfaces                         */
+/* ------------------------------------------------------------------ */
+
+.learn-overview {
+  padding: clamp(28px, 4.5vw, 52px) 0 0;
+}
+
+.learn-overview-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.learn-title {
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.learn-overview .btn--primary {
+  border-radius: 10px;
+}
+
+.learn-overview .btn--primary [lang='ko'] {
+  font-family: var(--font-kr);
+  font-size: 1.08em;
+  font-weight: 600;
+}
+
+.learn-progress-line {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.learn-progress-count {
+  flex: none;
+  font-size: 13px;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.learn-progress-line .learn-progress-track {
+  flex: 1;
+  height: 6px;
+  margin-top: 0;
+}
+
+.learn-course {
+  padding-top: clamp(28px, 4vw, 44px);
+}
+
+.course-head {
+  align-items: center;
+}
+
+.course-head h2 {
+  margin-top: 0;
+  font-size: 1.05rem;
+  font-weight: 650;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.unit-stack {
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.lesson-hero {
+  border-radius: 16px;
+  border-color: var(--line);
+  background: var(--surface);
+  box-shadow: none;
+}
+
+.letter-showcase {
+  border-radius: 12px;
+  background: var(--surface-muted);
+  box-shadow: none;
+}
+
+.letter-showcase-glow {
+  display: none;
+}
+
+.type-guide,
+.lesson-chip,
+.rail-card,
+.outline-mobile,
+.hint-toggle,
+.trainer-pad,
+.trainer-card {
+  box-shadow: none;
+}
+
+.rail-card {
+  border-radius: 16px;
+}
+
+.outline-mobile {
+  border-radius: 14px;
+}
+
+.type-guide {
+  border-color: var(--line);
+  border-radius: 12px;
+  background: var(--surface-muted);
+}
+
+.lesson-chip {
+  border-color: var(--line);
+  background: var(--surface);
+}
+
+.lesson-topline .lesson-back {
+  background: transparent;
 }

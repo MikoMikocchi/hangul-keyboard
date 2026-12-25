@@ -11,9 +11,9 @@ import { LESSON_BY_ID } from './data/lessons.js'
 import './styles/page.css'
 
 const PAGE_TITLES = {
-  '/': 'Jamo — Learn Hangul and practice Korean typing',
-  '/learn': 'Learn Hangul — 40 touch-typing lessons — Jamo',
-  '/practice': 'Typing trainer — Jamo',
+  '/': 'Jamo — Hangul trainer',
+  '/learn': 'Learn Hangul — Jamo',
+  '/practice': 'Hangul input — Jamo',
 }
 
 function AppEffects() {

@@ -27,16 +27,6 @@ export default function TryIt() {
 
   return (
     <div className="try-card">
-      <div className="try-head">
-        <h2 id="try-title">Try it right here</h2>
-        <p>
-          Type with whichever layout you have active. In English, <code>gks</code> becomes{' '}
-          <span lang="ko">한</span> and <code>dkssud</code> becomes{' '}
-          <span lang="ko">안녕</span>. With Korean switched on, type{' '}
-          <span lang="ko">한글</span> directly — it stays as you type it.
-        </p>
-      </div>
-
       <div className="try-grid">
         <div>
           <label className="field-label" htmlFor="try-input">

@@ -1,105 +1,213 @@
 /* ================================================================== */
-/* Home — hero and the two starting buttons                            */
+/* Home — two big training buttons with visuals                        */
 /* ================================================================== */
 
-.hero {
-  padding: clamp(32px, 6.5vw, 76px) 0 clamp(30px, 5vw, 48px);
+.home {
+  display: flex;
+  align-items: center;
+  padding: clamp(28px, 6vh, 64px) 0 0;
 }
 
-.hero-copy {
-  max-width: 720px;
-}
-
-.hero h1 {
-  font-size: clamp(1.9rem, 4.4vw, 2.8rem);
-  font-weight: 750;
-  line-height: 1.12;
-  letter-spacing: -0.032em;
-  text-wrap: balance;
-}
-
-.hero-lede {
-  max-width: 600px;
-  margin-top: 18px;
-  font-size: clamp(1rem, 1.5vw, 1.1rem);
-  line-height: 1.65;
-  color: var(--ink-soft);
-}
-
-.hero-actions {
+.home-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  max-width: 500px;
-  margin-top: 30px;
+  gap: clamp(14px, 2.4vw, 24px);
 }
 
-.btn--hero {
-  min-height: 58px;
-  padding: 0 18px;
-  border-radius: 16px;
-  font-size: 16.5px;
-}
-
-.hero-note {
-  margin-top: 14px;
-  font-size: 13.5px;
-  line-height: 1.55;
-  color: var(--ink-faint);
-}
-
-/* ================================================================== */
-/* Home — try-it composer                                              */
-/* ================================================================== */
-
-.try {
-  padding-top: 4px;
-  scroll-margin-top: 84px;
-}
-
-.try-card {
-  padding: clamp(20px, 3.4vw, 32px);
+.home-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: clamp(320px, 48vh, 460px);
+  padding: clamp(20px, 3vw, 34px);
   border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
+  border-radius: 18px;
   background: var(--surface);
+  color: var(--ink);
+  text-align: center;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease;
 }
 
-.try-head h2 {
-  font-size: clamp(1.15rem, 1.6vw, 1.35rem);
-  font-weight: 700;
-  line-height: 1.25;
+.home-tile:hover {
+  border-color: var(--ink);
+  background: #fffefb;
+}
+
+.home-tile:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 18px;
+}
+
+.home-tile-label {
+  order: 2;
+  font-size: clamp(1.25rem, 2.3vw, 1.75rem);
+  font-weight: 650;
+  line-height: 1.15;
   letter-spacing: -0.02em;
 }
 
-.try-head p {
-  max-width: 640px;
-  margin-top: 6px;
-  font-size: 15px;
-  line-height: 1.6;
+.home-visual {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 0;
+}
+
+/* Learn tile — 씨 under a magnifying glass */
+
+.magnifier-art {
+  width: min(100%, 300px);
+  height: auto;
+  overflow: visible;
+}
+
+.magnifier-glass {
+  fill: var(--surface-muted);
+}
+
+.magnifier-rim {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 5;
+}
+
+.magnifier-handle {
+  stroke: var(--ink);
+  stroke-width: 20;
+}
+
+.magnifier-collar {
+  stroke: var(--ink);
+  stroke-width: 30;
+}
+
+.magnifier-char {
+  fill: var(--ink);
+  font-family: var(--font-kr);
+  font-size: 92px;
+  font-weight: 600;
+}
+
+/* Keyboard tile — Hangul composition */
+
+.home-visual--keyboard {
+  flex-direction: column;
+  gap: clamp(12px, 2vh, 20px);
+}
+
+.input-demo {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 10px;
+  min-height: 50px;
+  font-family: var(--font-mono);
+  font-size: clamp(15px, 1.7vw, 19px);
   color: var(--ink-soft);
 }
 
-.try-head code {
-  padding: 1px 5px;
-  border: 1px solid var(--line);
-  border-radius: 5px;
-  background: var(--surface-muted);
-  font-family: var(--font-mono);
-  font-size: 0.88em;
+.input-demo-result {
+  font-family: var(--font-kr);
+  font-size: clamp(1.9rem, 3.4vw, 2.6rem);
+  font-weight: 600;
+  line-height: 1;
   color: var(--ink);
+  letter-spacing: -0.01em;
 }
 
-.try-head p span[lang='ko'] {
-  font-family: var(--font-kr);
+.input-demo-arrow {
+  font-family: var(--font-sans);
+  color: var(--ink-faint);
+}
+
+.mini-kbd {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 100%;
+  max-width: 380px;
+}
+
+.mini-kbd-row {
+  display: flex;
+  gap: 4px;
+}
+
+.mini-key {
+  position: relative;
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  aspect-ratio: 1 / 1;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.mini-key-latin {
+  position: absolute;
+  top: 3px;
+  left: 4px;
+  font-size: clamp(6.5px, 0.7vw, 8.5px);
   font-weight: 600;
-  color: var(--ink);
+  line-height: 1;
+  color: var(--ink-faint);
+  text-transform: uppercase;
+}
+
+.mini-key-jamo {
+  font-family: var(--font-kr);
+  font-size: clamp(11px, 1.45vw, 16px);
+  font-weight: 600;
+  line-height: 1;
+  color: var(--ink-soft);
+}
+
+.mini-key.is-active {
+  border-color: var(--ink);
+  background: var(--ink);
+}
+
+.mini-key.is-active .mini-key-latin {
+  color: rgba(255, 253, 250, 0.68);
+}
+
+.mini-key.is-active .mini-key-jamo {
+  color: #fffdfa;
+}
+
+/* ================================================================== */
+/* Keyboard trainer (/practice) and try-it composer                    */
+/* ================================================================== */
+
+.practice-page {
+  padding: clamp(28px, 5vw, 56px) 0 0;
+}
+
+.practice-page .try-card {
+  padding: clamp(20px, 3.4vw, 32px);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
 }
 
 .try-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
-  margin-top: 22px;
 }
 
 .field-label {
@@ -130,7 +238,7 @@
 }
 
 .try-input::placeholder {
-  color: #85837c;
+  color: #8a8378;
 }
 
 .try-input:hover {
@@ -376,18 +484,21 @@
 }
 
 .kbd-key.is-latched {
-  border-color: var(--accent);
-  background: var(--accent-soft);
-  box-shadow: 0 2px 0 rgba(232, 80, 42, 0.45);
+  border-color: var(--ink);
+  background: var(--ink);
+  box-shadow: 0 2px 0 #000;
 }
 
+.kbd-key.is-latched .kbd-main,
+.kbd-key.is-latched .kbd-latin,
+.kbd-key.is-latched .kbd-shift,
 .kbd-key.is-latched .kbd-util {
-  color: #8a2b12;
+  color: #fffdfa;
 }
 
-/* Shift layer: upper symbols turn orange */
+/* Shift layer: upper symbols darken */
 .kbd.is-shift .kbd-shift {
-  color: #b23a17;
+  color: var(--ink);
   font-weight: 750;
 }
 
@@ -406,11 +517,6 @@
 .kbd-key.is-pressed .kbd-shift,
 .kbd-key:active .kbd-shift {
   color: rgba(255, 255, 255, 0.72);
-}
-
-.kbd.is-shift .kbd-key.is-pressed .kbd-shift,
-.kbd.is-shift .kbd-key:active .kbd-shift {
-  color: #ffc4b1;
 }
 
 .kbd-key.is-pressed .kbd-util,
@@ -438,17 +544,12 @@
 /* ================================================================== */
 
 @media (max-width: 700px) {
-  .hero {
-    padding-top: 32px;
-    padding-bottom: 32px;
+  .home-grid {
+    grid-template-columns: 1fr;
   }
 
-  .hero-lede {
-    margin-top: 16px;
-  }
-
-  .hero-actions {
-    margin-top: 26px;
+  .home-tile {
+    min-height: 300px;
   }
 }
 
@@ -456,16 +557,5 @@
   .try-grid {
     grid-template-columns: 1fr;
     gap: 14px;
-  }
-}
-
-@media (max-width: 380px) {
-  .hero-actions {
-    grid-template-columns: 1fr;
-    gap: 10px;
-  }
-
-  .hero {
-    padding-top: 30px;
   }
 }

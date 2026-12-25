@@ -10,8 +10,7 @@ export default function SiteFooter() {
 
         <nav className="footer-nav" aria-label="Footer">
           <Link to="/learn">Learn Hangul</Link>
-          <Link to="/practice">Practice</Link>
-          <Link to="/#try">Try the keyboard</Link>
+          <Link to="/practice">Keyboard</Link>
         </nav>
       </div>
     </footer>
