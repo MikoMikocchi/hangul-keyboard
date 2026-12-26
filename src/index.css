@@ -78,6 +78,12 @@
   --tone-shift-rail: #f07fa9;
   --tone-compound-rail: #e0a94f;
 
+  --tone-home-soft: #d5e1fc;
+  --tone-top-soft: #cfe9ee;
+  --tone-bottom-soft: #cfeade;
+  --tone-shift-soft: #f6d9e5;
+  --tone-compound-soft: #f0e2c6;
+
   /* Type */
   --font-sans: 'Inter Variable', 'Nanum Gothic', 'Segoe UI', Roboto, Arial, sans-serif;
   /* Hangul jamo live in Nanum Gothic — its glyphs keep the tense consonants
@@ -100,26 +106,31 @@
   --tone: var(--tone-home);
   --tone-deep: var(--tone-home-deep);
   --tone-rail: var(--tone-home-rail);
+  --tone-soft: var(--tone-home-soft);
 }
 .group-top-row {
   --tone: var(--tone-top);
   --tone-deep: var(--tone-top-deep);
   --tone-rail: var(--tone-top-rail);
+  --tone-soft: var(--tone-top-soft);
 }
 .group-bottom-row {
   --tone: var(--tone-bottom);
   --tone-deep: var(--tone-bottom-deep);
   --tone-rail: var(--tone-bottom-rail);
+  --tone-soft: var(--tone-bottom-soft);
 }
 .group-shift-keys {
   --tone: var(--tone-shift);
   --tone-deep: var(--tone-shift-deep);
   --tone-rail: var(--tone-shift-rail);
+  --tone-soft: var(--tone-shift-soft);
 }
 .group-compound-vowels {
   --tone: var(--tone-compound);
   --tone-deep: var(--tone-compound-deep);
   --tone-rail: var(--tone-compound-rail);
+  --tone-soft: var(--tone-compound-soft);
 }
 
 /* Finger-zone color classes shared by both on-screen keyboards */

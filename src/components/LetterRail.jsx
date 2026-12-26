@@ -2,14 +2,12 @@ import { Link } from 'react-router-dom'
 import { ChevronDown } from 'lucide-react'
 import { GROUPS, GROUP_LETTERS, LETTER_BY_ID } from '../data/letters.js'
 
-/** Route for a letter page in one of the three modes: overview, letter, words. */
-export function letterPath(id, mode = 'overview') {
-  if (mode === 'words') return `/letters/${id}/words`
-  if (mode === 'letter') return `/letters/${id}/letter`
+/** Route for a letter overview page. */
+export function letterPath(id) {
   return `/letters/${id}`
 }
 
-function RailGroups({ activeId, mode }) {
+function RailGroups({ activeId }) {
   return (
     <>
       {GROUPS.map((group) => (
@@ -20,7 +18,7 @@ function RailGroups({ activeId, mode }) {
               const isActive = letter.id === activeId
               return (
                 <Link
-                  to={letterPath(letter.id, mode)}
+                  to={letterPath(letter.id)}
                   className={`rail-tile${isActive ? ' is-active' : ''}`}
                   key={letter.id}
                   aria-current={isActive ? 'page' : undefined}
@@ -37,7 +35,7 @@ function RailGroups({ activeId, mode }) {
   )
 }
 
-export default function LetterRail({ activeId, variant = 'rail', mode = 'overview' }) {
+export default function LetterRail({ activeId, variant = 'rail' }) {
   const activeLetter = activeId ? LETTER_BY_ID[activeId] : null
 
   if (variant === 'mobile') {
@@ -55,7 +53,7 @@ export default function LetterRail({ activeId, variant = 'rail', mode = 'overvie
           <ChevronDown size={16} strokeWidth={2.2} aria-hidden="true" />
         </summary>
         <div className="rail-out-body">
-          <RailGroups activeId={activeId} mode={mode} />
+          <RailGroups activeId={activeId} />
         </div>
       </details>
     )
@@ -64,7 +62,7 @@ export default function LetterRail({ activeId, variant = 'rail', mode = 'overvie
   return (
     <aside className="letter-rail" aria-label="Letters">
       <div className="letter-rail-inner">
-        <RailGroups activeId={activeId} mode={mode} />
+        <RailGroups activeId={activeId} />
       </div>
     </aside>
   )

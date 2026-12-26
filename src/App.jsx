@@ -14,6 +14,7 @@ import SiteFooter from './components/SiteFooter.jsx'
 import InputPage from './pages/InputPage.jsx'
 import LettersPage from './pages/LettersPage.jsx'
 import LetterPage from './pages/LetterPage.jsx'
+import PracticePage from './pages/PracticePage.jsx'
 import { LETTER_BY_ID } from './data/letters.js'
 import './styles/page.css'
 
@@ -22,9 +23,9 @@ const PAGE_TITLES = {
   '/letters': 'Letters — Hangul Keyboard',
 }
 
-function LearnRedirect({ words = false }) {
+function LetterRedirect({ practice = false }) {
   const { letterId } = useParams()
-  return <Navigate to={`/letters/${letterId}${words ? '/words' : ''}`} replace />
+  return <Navigate to={practice ? `/practice/${letterId}` : `/letters/${letterId}`} replace />
 }
 
 // Route and document-title effects live at the app shell so every page updates cleanly.
@@ -32,20 +33,20 @@ function AppEffects() {
   const { pathname, hash, key } = useLocation()
 
   useEffect(() => {
-    const letterMatch = /^\/letters\/([^/]+)(?:\/(letter|words))?\/?$/.exec(pathname)
-    const letter = letterMatch ? LETTER_BY_ID[letterMatch[1]] : null
-    const mode = letterMatch?.[2]
+    const practiceMatch = /^\/practice\/([^/]+)\/?$/.exec(pathname)
+    const letterMatch = /^\/letters\/([^/]+)\/?$/.exec(pathname)
     let title = PAGE_TITLES[pathname] ?? 'Page not found — Hangul Keyboard'
-    if (letter) {
-      if (mode === 'words') {
-        title = `Words with ${letter.jamo} (${letter.romanName}) — Hangul Keyboard`
-      } else if (mode === 'letter') {
-        title = `Letter practice: ${letter.jamo} (${letter.romanName}) — Hangul Keyboard`
-      } else {
-        title = `${letter.jamo} ${letter.romanName} — Hangul Keyboard`
-      }
+
+    if (practiceMatch) {
+      const letter = LETTER_BY_ID[practiceMatch[1]]
+      title = letter
+        ? `Practice: ${letter.jamo} (${letter.romanName}) — Hangul Keyboard`
+        : 'Letter not found — Hangul Keyboard'
     } else if (letterMatch) {
-      title = 'Letter not found — Hangul Keyboard'
+      const letter = LETTER_BY_ID[letterMatch[1]]
+      title = letter
+        ? `${letter.jamo} ${letter.romanName} — Hangul Keyboard`
+        : 'Letter not found — Hangul Keyboard'
     }
     document.title = title
 
@@ -102,13 +103,14 @@ export default function App() {
         <Routes>
           <Route path="/" element={<InputPage />} />
           <Route path="/letters" element={<LettersPage />} />
-          <Route path="/letters/:letterId" element={<LetterPage mode="overview" />} />
-          <Route path="/letters/:letterId/letter" element={<LetterPage mode="letter" />} />
-          <Route path="/letters/:letterId/words" element={<LetterPage mode="words" />} />
+          <Route path="/letters/:letterId" element={<LetterPage />} />
+          <Route path="/practice/:letterId" element={<PracticePage />} />
+          <Route path="/letters/:letterId/letter" element={<LetterRedirect practice />} />
+          <Route path="/letters/:letterId/words" element={<LetterRedirect practice />} />
           <Route path="/learn" element={<Navigate to="/letters" replace />} />
-          <Route path="/learn/:letterId" element={<LearnRedirect />} />
-          <Route path="/learn/:letterId/words" element={<LearnRedirect words />} />
-          <Route path="/practice" element={<Navigate to="/" replace />} />
+          <Route path="/learn/:letterId" element={<LetterRedirect />} />
+          <Route path="/learn/:letterId/words" element={<LetterRedirect practice />} />
+          <Route path="/practice" element={<Navigate to="/letters" replace />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </main>

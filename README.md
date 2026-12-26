@@ -8,7 +8,7 @@ English or Korean system layout both work.
 ## Stack
 
 - **React 19 + Vite 8**
-- **React Router** for `/`, `/letters`, `/letters/:letterId`, `/letters/:letterId/words`
+- **React Router** for `/`, `/letters`, `/letters/:letterId`, `/practice/:letterId`
 - **hangul-js** for composing jamo into syllable blocks and live Hangul
 - **lucide-react** for icons
 - **Fontsource** self-hosted fonts: Inter Variable, Noto Sans KR Variable
@@ -31,10 +31,18 @@ npm run lint
 - **Letters** (`/letters`): all 40 letters as a flat grid grouped by keyboard row
   (home, top, bottom, Shift, compound vowels).
 - **Letter page** (`/letters/:letterId`): the letter with its Korean name, sound
-  description and key, then two drills — a letter drill repeating the jamo six times
-  and a word drill with four real Korean words containing the letter. A dark side rail
-  lists all letters for fast switching; on small screens it collapses into a strip.
-- **Words** (`/letters/:letterId/words`): the same page focused on the word drill.
+  description and key. A dark side rail lists all letters for fast switching; on small
+  screens it collapses into a strip.
+- **Practice** (`/practice/:letterId`): a standalone training page with no side rail.
+  Korean targets are shown much larger, and the course has four stages — the bare
+  jamo, up to six syllables in different positions, all four practice words and both
+  practice sentences. Every item is typed with guidance (next key highlighted and a
+  key-chip sequence) for its repeats, then recalled once from memory with the keyboard
+  blurred and key hints hidden. A mistake during recall sends the item back for a
+  guided pass before the recall check returns. The page tracks KPM, accuracy, streak,
+  mistakes and stage progress with animated feedback, and finishes with a results
+  summary. Old `/letters/:letterId/letter`, `/letters/:letterId/words` and `/learn`
+  links redirect to the new routes.
 
 ## Typing
 
@@ -45,7 +53,10 @@ npm run lint
 - Wrong keys never advance and add one mistake. Per-character highlighting, a live
   Hangul composition echo, speed (KPM), accuracy, mistake count and reset are built
   into each drill.
-- Key hints can be turned off (blind mode). The preference is saved in the browser.
+- During guided practice the keyboard, next-key highlight and key chips stay visible.
+  Each item then moves to a recall check where the keyboard is blurred, key chips are
+  replaced by anonymous progress dots, and a mistake returns the item to guided
+  practice before the check comes back.
 
 ## Design
 
@@ -73,16 +84,18 @@ src/
     TryIt.jsx                live keystroke → Hangul composer
     VisualKeyboard.jsx       interactive Dubeolsik keyboard
     TrainerKeyboard.jsx      static finger-zone keyboard for drills
-    TypingTrainer.jsx        letter / word drill state machine and feedback
+    TypingTrainer.jsx        staged practice state machine, recall checks, animations
     LetterRail.jsx           dark side rail and mobile outline of all letters
   pages/
     InputPage.jsx            /
     LettersPage.jsx          /letters
-    LetterPage.jsx           /letters/:letterId and /letters/:letterId/words
+    LetterPage.jsx           /letters/:letterId
+    PracticePage.jsx         /practice/:letterId
   styles/
     index.css                design tokens, reset, header, footer, buttons
     input.css                composer and visual keyboard
-    letters.css              letters grid, rail, drills, trainer keyboard
+    letters.css              letters grid, rail and letter overview
+    practice.css             standalone practice page, trainer and keyboard animations
     page.css                 404
 ```
 

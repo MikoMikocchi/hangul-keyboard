@@ -1,0 +1,1209 @@
+/* ------------------------------------------------------------------ */
+/* Practice page — standalone letter training, no side rail           */
+/* ------------------------------------------------------------------ */
+
+.practice-page {
+  --container: 940px;
+  padding-bottom: 8px;
+}
+
+.practice-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 16px;
+  margin-bottom: 12px;
+  animation: practice-in 0.35s ease both;
+}
+
+.practice-page .back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--ink-soft);
+  transition: color 0.12s ease;
+}
+
+.practice-page .back-link:hover {
+  color: var(--ink);
+}
+
+.practice-brief {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-bottom: 14px;
+  padding: 12px 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  animation: brief-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.practice-brief-tile {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 68px;
+  height: 68px;
+  background: var(--tone);
+  border-radius: var(--radius);
+  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.14);
+}
+
+.practice-brief-tile span {
+  font-family: var(--font-kr);
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 1;
+  color: #fff;
+  animation: practice-jamo-in 0.5s cubic-bezier(0.22, 1.35, 0.36, 1) both;
+}
+
+.practice-brief-copy {
+  min-width: 0;
+}
+
+.practice-brief-kicker {
+  font-size: 10.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--tone-deep);
+}
+
+.practice-brief-kicker [lang='ko'] {
+  font-family: var(--font-kr);
+  letter-spacing: 0;
+}
+
+.practice-brief-ipa {
+  font-family: var(--font-ipa);
+  letter-spacing: 0.02em;
+}
+
+.practice-brief-title {
+  margin-top: 2px;
+  font-size: clamp(19px, 2.4vw, 23px);
+  font-weight: 650;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+
+.practice-brief-title [lang='ko'] {
+  font-family: var(--font-kr);
+  font-size: 1.18em;
+  color: var(--tone-deep);
+}
+
+.practice-brief-roman {
+  color: var(--ink);
+}
+
+.practice-brief-sound {
+  max-width: 37ch;
+  margin-left: auto;
+  padding-left: 16px;
+  border-left: 1px solid var(--line);
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+/* ------------------------------------------------------------------ */
+/* Typing trainer                                                      */
+/* ------------------------------------------------------------------ */
+
+.trainer {
+  --practice-tone: var(--tone, var(--accent));
+  --practice-tone-deep: var(--tone-deep, var(--accent-dark));
+  --practice-tone-soft: var(--tone-soft, var(--accent-soft));
+  animation: trainer-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.trainer-stage {
+  position: relative;
+  overflow: hidden;
+  padding: 20px 20px 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  outline: none;
+  transition:
+    border-color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.trainer-stage.is-focused {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.trainer-stage.is-checking {
+  border-color: var(--practice-tone);
+  box-shadow: 0 0 0 3px var(--practice-tone-soft);
+}
+
+.trainer-stage.is-shaking {
+  animation: trainer-shake 0.32s ease;
+}
+
+.trainer-progress {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 4px;
+  background: var(--field);
+}
+
+.trainer-progress-fill {
+  display: block;
+  height: 100%;
+  background: var(--practice-tone);
+  border-radius: 0 4px 4px 0;
+  transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Head: stages + ready state */
+
+.trainer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+
+.trainer-steps {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.trainer-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 9px 4px 4px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--ink-faint);
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.trainer-step-dot {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--field);
+  border: 1px solid var(--line-strong);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--ink-faint);
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.trainer-step-count {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--ink-faint);
+}
+
+.trainer-step.is-active {
+  background: var(--surface-muted);
+  border-color: var(--line-strong);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.trainer-step.is-active .trainer-step-dot {
+  background: var(--practice-tone);
+  border-color: transparent;
+  color: #fff;
+  animation: step-pulse 1.8s ease-in-out infinite;
+}
+
+.trainer-step.is-done {
+  color: var(--success);
+}
+
+.trainer-step.is-done .trainer-step-dot {
+  background: var(--success);
+  border-color: transparent;
+  color: #fff;
+}
+
+.trainer-step.is-done .trainer-step-count {
+  color: var(--success);
+}
+
+.trainer-ready {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  color: var(--ink-faint);
+  transition: color 0.18s ease;
+}
+
+.trainer-ready.is-ready {
+  color: var(--success);
+}
+
+.trainer-ready.is-ready.is-checking {
+  color: var(--practice-tone-deep);
+}
+
+/* Subhead: item pills + live stats */
+
+.trainer-subhead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-top: 10px;
+}
+
+.trainer-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.trainer-pill {
+  padding: 4px 9px;
+  background: var(--field);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  line-height: 1.2;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-faint);
+}
+
+.trainer-pill--phase {
+  color: var(--ink-soft);
+}
+
+.trainer-pill--phase.is-check {
+  background: var(--practice-tone-soft);
+  border-color: var(--practice-tone);
+  color: var(--practice-tone-deep);
+  animation: pill-pop 0.3s ease;
+}
+
+.trainer-stats {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin: 0;
+}
+
+.trainer-stat {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.trainer-stat dt {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--ink-faint);
+}
+
+.trainer-stat dd {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.trainer-stat small {
+  margin-left: 3px;
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--ink-faint);
+}
+
+.trainer-streak {
+  display: inline-block;
+  animation: stat-pop 0.22s ease;
+}
+
+.trainer-streak.is-hot {
+  color: var(--practice-tone-deep);
+}
+
+/* Huge Korean target */
+
+.trainer-target-area {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: clamp(150px, 26vh, 250px);
+  padding: 6px 0 0;
+}
+
+.trainer-target {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-kr);
+  font-weight: 700;
+  line-height: 1.05;
+  text-align: center;
+  animation: target-in 0.46s cubic-bezier(0.22, 1.25, 0.36, 1) both;
+}
+
+.target-is-xl .trainer-target {
+  font-size: clamp(132px, 20vw, 240px);
+}
+
+.target-is-lg .trainer-target {
+  font-size: clamp(96px, 15vw, 184px);
+}
+
+.target-is-md .trainer-target {
+  font-size: clamp(68px, 10.5vw, 128px);
+}
+
+.target-is-sm .trainer-target {
+  font-size: clamp(48px, 6.8vw, 86px);
+}
+
+.target-is-xs .trainer-target {
+  font-size: clamp(30px, 3.6vw, 48px);
+  line-height: 1.3;
+}
+
+.trainer-char {
+  display: inline-block;
+  padding: 0 0.04em;
+  border-radius: 0.1em;
+  color: #99a2ad;
+  transition:
+    color 0.18s ease,
+    background-color 0.18s ease,
+    transform 0.18s ease;
+}
+
+.trainer-char.is-space {
+  min-width: 0.32em;
+  padding: 0;
+}
+
+.trainer-char.is-current {
+  color: var(--practice-tone-deep);
+  background: var(--practice-tone-soft);
+  animation: char-float 1.9s ease-in-out infinite;
+}
+
+.trainer-char.is-done {
+  color: var(--success);
+  animation: char-pop 0.24s ease;
+}
+
+.trainer-stage.is-shaking .trainer-char.is-current {
+  color: var(--danger);
+  background: #f0d9d8;
+  animation: none;
+}
+
+.trainer-meaning {
+  min-height: 20px;
+  margin-top: 2px;
+  font-size: 13px;
+  text-align: center;
+  color: var(--ink-faint);
+}
+
+/* Key sequence chips, hidden-check dots and typed echo */
+
+.trainer-keys-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  min-height: 32px;
+  margin-top: 8px;
+}
+
+.trainer-keys {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  max-width: 100%;
+}
+
+.trainer-keychip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 28px;
+  padding: 3px 7px;
+  background: var(--field);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  transition:
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    box-shadow 0.18s ease,
+    transform 0.18s ease;
+}
+
+.trainer-keychip-key {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--ink-soft);
+}
+
+.trainer-keychip-jamo {
+  padding-left: 5px;
+  border-left: 1px solid var(--line);
+  font-family: var(--font-kr);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--ink-faint);
+}
+
+.trainer-keychip.is-done {
+  background: var(--practice-tone-soft);
+  border-color: transparent;
+}
+
+.trainer-keychip.is-done .trainer-keychip-key {
+  color: var(--practice-tone-deep);
+}
+
+.trainer-keychip.is-done .trainer-keychip-jamo {
+  color: var(--practice-tone-deep);
+  border-left-color: var(--line);
+}
+
+.trainer-keychip.is-current {
+  background: var(--practice-tone);
+  border-color: transparent;
+  box-shadow: 0 0 0 3px var(--practice-tone-soft);
+  animation: chip-pop 0.24s cubic-bezier(0.22, 1.4, 0.36, 1);
+}
+
+.trainer-keychip.is-current .trainer-keychip-key {
+  color: #fff;
+}
+
+.trainer-keychip.is-current .trainer-keychip-jamo {
+  color: rgba(255, 255, 255, 0.9);
+  border-left-color: rgba(255, 255, 255, 0.35);
+}
+
+.trainer-stage.is-shaking .trainer-keychip.is-current {
+  background: var(--danger);
+  box-shadow: 0 0 0 3px #f0d9d8;
+  animation: none;
+}
+
+.trainer-keys--hidden {
+  gap: 8px;
+}
+
+.trainer-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--line-strong);
+  transition:
+    background-color 0.15s ease,
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.trainer-dot.is-done {
+  background: var(--success);
+}
+
+.trainer-dot.is-current {
+  background: var(--practice-tone);
+  box-shadow: 0 0 0 4px var(--practice-tone-soft);
+  transform: scale(1.25);
+}
+
+.trainer-echo {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--ink-faint);
+}
+
+.trainer-echo strong {
+  font-family: var(--font-kr);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--practice-tone-deep);
+  overflow-wrap: anywhere;
+}
+
+.trainer-prompt {
+  min-height: 22px;
+  margin-top: 10px;
+  font-size: 13px;
+  text-align: center;
+  color: var(--ink-soft);
+  animation: prompt-in 0.22s ease both;
+}
+
+.trainer-stage.is-checking .trainer-prompt {
+  font-weight: 600;
+  color: var(--practice-tone-deep);
+}
+
+.trainer-prompt.is-error,
+.trainer-stage.is-checking .trainer-prompt.is-error {
+  font-weight: 600;
+  color: var(--danger);
+}
+
+/* Done state */
+
+.trainer-stage.is-finished {
+  padding-bottom: 10px;
+}
+
+.trainer-done {
+  position: relative;
+  padding: 26px 0 22px;
+  text-align: center;
+  animation: done-in 0.35s ease both;
+}
+
+.trainer-confetti {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.trainer-confetti span {
+  position: absolute;
+  top: 48px;
+  left: 50%;
+  background: var(--confetti-color);
+  opacity: 0;
+  animation: confetti-burst 1.25s cubic-bezier(0.18, 0.62, 0.32, 1) var(--delay) both;
+}
+
+.trainer-done-icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 68px;
+  height: 68px;
+  margin-inline: auto;
+  border-radius: 50%;
+  background: var(--practice-tone-soft);
+  color: var(--success);
+  animation: done-pop 0.55s cubic-bezier(0.22, 1.5, 0.36, 1) both;
+}
+
+.trainer-done-title {
+  margin-top: 14px;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.trainer-done-text {
+  margin-top: 3px;
+  font-size: 13px;
+  color: var(--ink-faint);
+}
+
+.trainer-results {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  max-width: 620px;
+  margin: 18px auto 0;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.trainer-result {
+  padding: 12px 10px;
+  background: var(--surface);
+  animation: result-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.trainer-result:nth-child(1) {
+  animation-delay: 0.08s;
+}
+
+.trainer-result:nth-child(2) {
+  animation-delay: 0.16s;
+}
+
+.trainer-result:nth-child(3) {
+  animation-delay: 0.24s;
+}
+
+.trainer-result:nth-child(4) {
+  animation-delay: 0.32s;
+}
+
+.trainer-result dt {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-faint);
+}
+
+.trainer-result dd {
+  margin: 4px 0 0;
+  font-size: 26px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.trainer-result small {
+  margin-left: 3px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ink-faint);
+}
+
+.trainer-done-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+/* Keyboard meta + trainer keyboard */
+
+.trainer-kbd-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin: 14px 2px 8px;
+}
+
+.finger-legend {
+  display: flex;
+  gap: 12px;
+  font-size: 11px;
+  color: var(--ink-faint);
+}
+
+.finger-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.finger-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  background: var(--finger-color, var(--line-strong));
+}
+
+.trainer-kbd-note {
+  font-size: 11.5px;
+  color: var(--ink-faint);
+}
+
+.trainer-kbd-scroll {
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.tk {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 720px;
+  padding: 10px;
+  background: var(--field);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  transition:
+    opacity 0.25s ease,
+    filter 0.25s ease,
+    transform 0.25s ease;
+}
+
+.tk-row {
+  display: flex;
+  gap: 5px;
+}
+
+.tk-spacer {
+  flex-grow: 0;
+}
+
+.tk-key {
+  position: relative;
+  flex-grow: 1;
+  flex-shrink: 0;
+  flex-basis: 0;
+  height: 52px;
+  background: var(--key-cap);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: inset 0 -2px 0 var(--finger-color, transparent);
+  transition:
+    background-color 0.1s ease,
+    border-color 0.1s ease,
+    transform 0.1s ease;
+}
+
+.tk-corner {
+  position: absolute;
+  top: 4px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  color: var(--ink-faint);
+}
+
+.tk-corner--left {
+  left: 6px;
+  text-transform: uppercase;
+}
+
+.tk-corner--right {
+  right: 6px;
+}
+
+.tk-shift-jamo {
+  font-family: var(--font-kr);
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+
+.tk-main {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  font-family: var(--font-kr);
+  font-size: 18px;
+  line-height: 1;
+  color: var(--finger-ink, var(--ink));
+  transition: color 0.12s ease;
+}
+
+.tk-main--symbol {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--ink-soft);
+}
+
+.tk-util {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  font-size: 11px;
+  color: var(--ink-faint);
+}
+
+.tk-key--backspace {
+  flex-grow: 1.6;
+}
+
+.tk-key--shift {
+  flex-grow: 1.9;
+}
+
+.tk-key--space {
+  flex-grow: 6;
+}
+
+.tk-key.is-next {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  box-shadow:
+    inset 0 0 0 1px var(--accent),
+    inset 0 -2px 0 var(--finger-color, transparent),
+    0 0 0 0 var(--accent-soft);
+  animation: next-key-pulse 1.5s ease-in-out infinite;
+}
+
+.tk-key.is-next .tk-main,
+.tk-key.is-next .tk-util,
+.tk-key.is-next .tk-corner--right {
+  color: var(--accent-dark);
+}
+
+.tk-key.is-wrong {
+  background: #f0d9d8;
+  border-color: var(--danger);
+  animation: key-wrong 0.28s ease;
+}
+
+.tk-key.is-wrong .tk-main {
+  color: var(--danger);
+}
+
+.tk.is-muted {
+  opacity: 0.42;
+  filter: blur(7px) saturate(0.5);
+  transform: scale(0.985);
+  pointer-events: none;
+  user-select: none;
+}
+
+.trainer-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin-top: 12px;
+}
+
+.trainer-legend {
+  max-width: 72ch;
+  font-size: 12px;
+  color: var(--ink-faint);
+}
+
+.trainer-touch-note {
+  display: none;
+  margin-top: 10px;
+  font-size: 11.5px;
+  color: var(--ink-faint);
+}
+
+/* ------------------------------------------------------------------ */
+/* Keyframes                                                           */
+/* ------------------------------------------------------------------ */
+
+@keyframes practice-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes brief-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes practice-jamo-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.75) rotate(-6deg);
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0);
+  }
+}
+
+@keyframes trainer-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes trainer-shake {
+  20% {
+    transform: translateX(-4px);
+  }
+  45% {
+    transform: translateX(4px);
+  }
+  70% {
+    transform: translateX(-2px);
+  }
+  90% {
+    transform: translateX(1px);
+  }
+}
+
+@keyframes step-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 var(--practice-tone-soft);
+  }
+  50% {
+    box-shadow: 0 0 0 5px var(--practice-tone-soft);
+  }
+}
+
+@keyframes pill-pop {
+  0% {
+    transform: scale(0.9);
+  }
+  60% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes stat-pop {
+  0% {
+    transform: scale(1.25);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes target-in {
+  0% {
+    opacity: 0;
+    transform: translateY(12px) scale(0.86);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes char-float {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-0.03em) scale(1.025);
+  }
+}
+
+@keyframes char-pop {
+  0% {
+    transform: scale(1.14);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes chip-pop {
+  0% {
+    transform: scale(0.82);
+  }
+  60% {
+    transform: scale(1.08);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes prompt-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes done-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes done-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes confetti-burst {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, 0) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--x)), 190px) rotate(var(--r));
+  }
+}
+
+@keyframes result-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes next-key-pulse {
+  0%,
+  100% {
+    box-shadow:
+      inset 0 0 0 1px var(--accent),
+      inset 0 -2px 0 var(--finger-color, transparent),
+      0 0 0 0 var(--accent-soft);
+  }
+  50% {
+    box-shadow:
+      inset 0 0 0 1px var(--accent),
+      inset 0 -2px 0 var(--finger-color, transparent),
+      0 0 0 4px var(--accent-soft);
+  }
+}
+
+@keyframes key-wrong {
+  25% {
+    transform: translateX(-2px);
+  }
+  60% {
+    transform: translateX(2px);
+  }
+  85% {
+    transform: translateX(-1px);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Responsive                                                          */
+/* ------------------------------------------------------------------ */
+
+@media (any-pointer: coarse) {
+  .trainer-touch-note {
+    display: block;
+  }
+}
+
+@media (max-width: 860px) {
+  .practice-brief-sound {
+    flex-basis: 100%;
+    max-width: none;
+    margin-left: 0;
+    padding-left: 0;
+    border-left: 0;
+  }
+}
+
+@media (max-width: 720px) {
+  .trainer-stage {
+    padding: 18px 14px 16px;
+  }
+
+  .trainer-step-count {
+    display: none;
+  }
+
+  .trainer-results {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .trainer-done-title {
+    font-size: 21px;
+  }
+
+  .practice-brief {
+    padding: 10px 12px;
+  }
+
+  .practice-brief-tile {
+    width: 58px;
+    height: 58px;
+  }
+
+  .practice-brief-tile span {
+    font-size: 38px;
+  }
+}
+
+@media (max-width: 480px) {
+  .trainer-stats {
+    gap: 6px 12px;
+  }
+
+  .trainer-target-area {
+    min-height: 150px;
+  }
+
+  .trainer-kbd-meta {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
