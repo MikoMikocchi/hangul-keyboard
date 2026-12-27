@@ -461,14 +461,29 @@ svg {
 /* Responsive chrome                                                   */
 /* ------------------------------------------------------------------ */
 
-@media (max-width: 420px) {
+@media (max-width: 520px) {
   .nav-link {
-    padding: 0 10px;
-    font-size: 13px;
+    padding: 0 8px;
+    font-size: 12px;
   }
 
   .header-inner {
-    gap: 8px;
+    gap: 6px;
+  }
+}
+
+@media (max-width: 420px) {
+  .brand-name {
+    display: none;
+  }
+
+  .site-nav {
+    gap: 0;
+  }
+
+  .nav-link {
+    padding: 0 7px;
+    font-size: 11.5px;
   }
 }
 

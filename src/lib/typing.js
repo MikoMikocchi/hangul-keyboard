@@ -1,8 +1,10 @@
-// Typing helpers for the learn page. Everything is derived from physical
+// Typing helpers for the practice page. Everything is derived from physical
 // QWERTY key positions, so the drills work with an English layout active and
 // do not depend on the operating system's Korean input method.
 
 import Hangul from 'hangul-js'
+import { LETTERS } from '../data/letters.js'
+import { MIXED_SENTENCES, MIXED_WORDS } from '../data/mixed.js'
 import { KEY_TO_JAMO, SHIFTED_TO_JAMO } from './keyMap.js'
 
 const FINGER_BY_BASE = {
@@ -165,20 +167,30 @@ function collectSyllables(letter) {
 }
 
 // Plain syllables that carry the letter, used when the example words and
-// sentences do not show enough positions on their own.
+// sentences do not show enough positions on their own. Basic vowels come
+// first; compound vowels follow so later rounds can mix in longer keystrokes.
+const SYNTHETIC_VOWELS = [
+  'ㅏ', 'ㅐ', 'ㅑ', 'ㅒ', 'ㅓ', 'ㅔ', 'ㅕ', 'ㅖ', 'ㅗ', 'ㅛ', 'ㅜ', 'ㅠ', 'ㅡ', 'ㅣ',
+  'ㅘ', 'ㅙ', 'ㅚ', 'ㅝ', 'ㅞ', 'ㅟ', 'ㅢ',
+]
+const SYNTHETIC_INITIALS = ['ㄱ', 'ㄴ', 'ㄷ', 'ㄹ', 'ㅁ', 'ㅂ', 'ㅅ', 'ㅇ', 'ㅈ', 'ㅎ']
+const SYNTHETIC_FINALS = ['', 'ㄱ', 'ㄴ', 'ㄹ', 'ㅁ', 'ㅂ', 'ㅇ']
+
 function syntheticSyllables(letter) {
   const assembled = []
-  const vowelTails = ['ㅏ', 'ㅗ', 'ㅜ', 'ㅡ', 'ㅣ']
   if (letter.kind === 'consonant') {
-    vowelTails.forEach((vowel) => assembled.push(Hangul.assemble([letter.jamo, vowel])))
-    vowelTails.slice(0, 4).forEach((vowel) => assembled.push(Hangul.assemble(['ㅇ', vowel, letter.jamo])))
-    // A second final-vowel set keeps final-position practice varied.
-    assembled.push(Hangul.assemble(['ㅇ', 'ㅜ', letter.jamo]))
+    SYNTHETIC_VOWELS.forEach((vowel) => {
+      assembled.push(Hangul.assemble([letter.jamo, vowel]))
+      assembled.push(Hangul.assemble(['ㅇ', vowel, letter.jamo]))
+    })
   } else {
-    assembled.push(Hangul.assemble(['ㅇ', letter.jamo]))
-    ;['ㄴ', 'ㄱ', 'ㅁ'].forEach((final) =>
-      assembled.push(Hangul.assemble(['ㅇ', letter.jamo, final])),
-    )
+    SYNTHETIC_INITIALS.forEach((initial) => {
+      SYNTHETIC_FINALS.forEach((final) => {
+        assembled.push(
+          Hangul.assemble(final ? [initial, letter.jamo, final] : [initial, letter.jamo]),
+        )
+      })
+    })
   }
 
   const result = []
@@ -227,12 +239,35 @@ function pickSyllables(candidates, limit = 4) {
   return picked
 }
 
+// Extra real words pulled from the example sentences so every round can mix
+// familiar practice words with longer chunks containing the same letter.
+function sentenceWords(letter) {
+  const seen = new Set(letter.words.map((word) => word.ko))
+  const words = []
+  for (const sentence of letter.sentences) {
+    for (const raw of sentence.ko.split(/\s+/)) {
+      const word = raw.replace(/[.,?!]+$/gu, '')
+      if (!word || seen.has(word)) continue
+      if (!Array.from(word).some((char) => syllablePositions(char, letter).length > 0)) continue
+      seen.add(word)
+      words.push(word)
+    }
+  }
+  return words
+}
+
 const WORKOUT_TAGS = {
   letter: 'Letter',
   syllable: 'Syllable',
   word: 'Word',
+  pair: 'Pair',
+  sentence: 'Sentence',
   review: 'Recall',
 }
+
+const SYLLABLES_PER_WORKOUT = 12
+const WORDS_PER_WORKOUT = 6
+const SYLLABLE_BURSTS = [2, 3, 1, 2, 3, 1]
 
 function makeWorkoutItem({ id, kind, ko, blind = false }) {
   const keys = keysForText(ko)
@@ -249,46 +284,214 @@ function makeWorkoutItem({ id, kind, ko, blind = false }) {
 }
 
 /**
- * One continuous workout for a letter: the bare jamo, syllables in different
- * positions, short words and, between them, blind single-letter recall checks
- * of the same letter so it is not forgotten. Guided items show key hints;
- * blind items (mid-workout recalls and the final letter recall) hide them.
+ * One continuous workout for a letter: the bare jamo, 12 syllables in
+ * different positions (including compound vowels in later rounds), six words
+ * from the practice list and example sentences, two-syllable transition pairs
+ * and, after every word, a blind single-letter recall of the same letter.
+ * Guided items show key hints; blind recalls hide them.
  */
 export function makeLetterWorkout(letter, round = 0) {
   const items = []
   const add = (kind, ko, id, options = {}) =>
     items.push(makeWorkoutItem({ id, kind, ko, ...options }))
 
-  const syllablePool = pickSyllables(collectAllSyllables(letter), 8)
-  const syllables = syllablePool.length
-    ? syllablePool.map((_, index) => syllablePool[(index + round) % syllablePool.length])
+  const allSyllables = collectAllSyllables(letter)
+  const orderedSyllables = pickSyllables(allSyllables, allSyllables.length)
+  const syllableCount = Math.min(SYLLABLES_PER_WORKOUT, orderedSyllables.length)
+  const syllables = syllableCount
+    ? Array.from(
+        { length: syllableCount },
+        (_, index) => orderedSyllables[(index + round * 5) % orderedSyllables.length],
+      )
     : []
 
-  const words = letter.words.filter((word) =>
-    Array.from(word.ko).some((char) => syllablePositions(char, letter).length > 0),
-  )
-  const pickedWords = words.length
-    ? words.map((_, index) => words[(index + round) % words.length])
+  const wordPool = [
+    ...letter.words
+      .filter((word) =>
+        Array.from(word.ko).some((char) => syllablePositions(char, letter).length > 0),
+      )
+      .map((word) => word.ko),
+    ...sentenceWords(letter),
+  ]
+  const wordCount = Math.min(WORDS_PER_WORKOUT, wordPool.length)
+  const pickedWords = wordCount
+    ? Array.from({ length: wordCount }, (_, index) => wordPool[(index + round * 2) % wordPool.length])
     : []
+
+  // Transition pairs reuse syllables already typed so the same letter is
+  // drilled inside quick two-syllable chunks.
+  const pairPool = syllables.slice(0, Math.min(6, syllables.length - (syllables.length % 2)))
+  let pairCount = 0
 
   add('letter', letter.jamo, `${letter.id}-letter-0`)
 
   let syllableIndex = 0
   pickedWords.forEach((word, wordIndex) => {
-    for (const syllable of syllables.slice(syllableIndex, syllableIndex + 2)) {
-      add('syllable', syllable.ko, `${letter.id}-syllable-${syllableIndex}`)
-      syllableIndex += 1
+    const burst = SYLLABLE_BURSTS[wordIndex % SYLLABLE_BURSTS.length]
+    const burstEnd = Math.min(syllables.length, syllableIndex + burst)
+    for (; syllableIndex < burstEnd; syllableIndex += 1) {
+      add('syllable', syllables[syllableIndex].ko, `${letter.id}-syllable-${syllableIndex}`)
     }
-    add('word', word.ko, `${letter.id}-word-${wordIndex}`)
+    add('word', word, `${letter.id}-word-${wordIndex}`)
     add('review', letter.jamo, `${letter.id}-review-${wordIndex}`, { blind: true })
+
+    if ((wordIndex === 1 || wordIndex === 3 || wordIndex === 5) && pairPool.length >= 2) {
+      const first = pairPool.shift()
+      const second = pairPool.shift()
+      add('pair', first.ko + second.ko, `${letter.id}-pair-${pairCount}`)
+      pairCount += 1
+    }
   })
 
-  for (const syllable of syllables.slice(syllableIndex)) {
-    add('syllable', syllable.ko, `${letter.id}-syllable-${syllableIndex}`)
-    syllableIndex += 1
+  for (; syllableIndex < syllables.length; syllableIndex += 1) {
+    add('syllable', syllables[syllableIndex].ko, `${letter.id}-syllable-${syllableIndex}`)
   }
 
   add('letter', letter.jamo, `${letter.id}-letter-recall`, { blind: true })
+
+  return items
+}
+
+// Deterministic shuffle so every general round is different but stable while
+// the page is open, matching the letter workout's round-based rotation.
+function seededRandom(seed) {
+  let value = seed >>> 0
+  return () => {
+    value = (value + 0x6d2b79f5) | 0
+    let t = Math.imul(value ^ (value >>> 15), 1 | value)
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296
+  }
+}
+
+function shuffleWith(seed, list) {
+  const random = seededRandom(seed)
+  const copy = [...list]
+  for (let index = copy.length - 1; index > 0; index -= 1) {
+    const swap = Math.floor(random() * (index + 1))
+    ;[copy[index], copy[swap]] = [copy[swap], copy[index]]
+  }
+  return copy
+}
+
+function takeFrom(seed, list, count) {
+  return shuffleWith(seed, list).slice(0, count)
+}
+
+const SIMPLE_INITIALS = ['ㄱ', 'ㄴ', 'ㄷ', 'ㄹ', 'ㅁ', 'ㅂ', 'ㅅ', 'ㅇ', 'ㅈ', 'ㅎ']
+const SIMPLE_VOWELS = ['ㅏ', 'ㅓ', 'ㅗ', 'ㅜ', 'ㅡ', 'ㅣ']
+
+let generalPoolsCache = null
+
+function generalPools() {
+  if (generalPoolsCache) return generalPoolsCache
+
+  const syllableSet = new Set()
+  const wordSet = new Set()
+  const sentenceSet = new Set()
+
+  for (const letter of LETTERS) {
+    for (const candidate of collectAllSyllables(letter)) syllableSet.add(candidate.ko)
+    for (const word of letter.words) wordSet.add(word.ko)
+    for (const word of sentenceWords(letter)) wordSet.add(word)
+    for (const sentence of letter.sentences) sentenceSet.add(sentence.ko)
+  }
+  for (const word of MIXED_WORDS) wordSet.add(word)
+  for (const sentence of MIXED_SENTENCES) sentenceSet.add(sentence)
+
+  const simpleSyllables = []
+  for (const initial of SIMPLE_INITIALS) {
+    for (const vowel of SIMPLE_VOWELS) {
+      simpleSyllables.push(Hangul.assemble([initial, vowel]))
+    }
+  }
+
+  generalPoolsCache = {
+    letters: LETTERS.map((letter) => letter.jamo),
+    syllables: [...syllableSet],
+    simpleSyllables,
+    words: [...wordSet],
+    sentences: [...sentenceSet],
+  }
+  return generalPoolsCache
+}
+
+/**
+ * General practice: every kind of drill in one mixed workout — letters,
+ * syllables, words, syllable pairs, full example sentences and blind recall
+ * checks drawn from across all 40 letters plus the extra mixed material.
+ * Each round reshuffles the pools so repeat runs stay varied.
+ */
+export function makeGeneralWorkout(round = 0) {
+  const pools = generalPools()
+  const baseSeed = 0x51ed270b + round * 0x9e3779b1
+  const guided = []
+  const blind = []
+
+  const addGuided = (kind, ko) => {
+    guided.push(
+      makeWorkoutItem({
+        id: `general-${round}-${kind}-${guided.length}`,
+        kind,
+        ko,
+      }),
+    )
+  }
+  const addBlind = (ko) => {
+    blind.push(
+      makeWorkoutItem({
+        id: `general-${round}-review-${blind.length}`,
+        kind: 'review',
+        ko,
+        blind: true,
+      }),
+    )
+  }
+
+  takeFrom(baseSeed + 1, pools.letters, 8).forEach((jamo) => addGuided('letter', jamo))
+  takeFrom(baseSeed + 2, pools.syllables, 12).forEach((syllable) =>
+    addGuided('syllable', syllable),
+  )
+  takeFrom(baseSeed + 3, pools.words, 10).forEach((word) => addGuided('word', word))
+
+  const pairSyllables = takeFrom(baseSeed + 4, pools.syllables, 8)
+  for (let index = 0; index < pairSyllables.length; index += 2) {
+    addGuided('pair', pairSyllables[index] + pairSyllables[index + 1])
+  }
+
+  takeFrom(baseSeed + 5, pools.sentences, 5).forEach((sentence) =>
+    addGuided('sentence', sentence),
+  )
+
+  takeFrom(baseSeed + 6, pools.letters, 4).forEach((jamo) => addBlind(jamo))
+  takeFrom(baseSeed + 7, pools.simpleSyllables, 2).forEach((syllable) =>
+    addBlind(syllable),
+  )
+
+  const orderedGuided = shuffleWith(baseSeed + 8, guided)
+  // Open on a short item so the mixed workout eases in before sentences.
+  const easyIndex = orderedGuided.findIndex(
+    (item) => item.kind === 'letter' || (item.kind === 'syllable' && item.jamoCount <= 2),
+  )
+  if (easyIndex > 0) {
+    ;[orderedGuided[0], orderedGuided[easyIndex]] = [orderedGuided[easyIndex], orderedGuided[0]]
+  }
+
+  const orderedBlind = shuffleWith(baseSeed + 9, blind)
+  const items = []
+  let blindIndex = 0
+  orderedGuided.forEach((item, index) => {
+    items.push(item)
+    const placed = index + 1
+    if (placed % 6 === 0 && blindIndex < orderedBlind.length - 1) {
+      items.push(orderedBlind[blindIndex])
+      blindIndex += 1
+    }
+  })
+  while (blindIndex < orderedBlind.length) {
+    items.push(orderedBlind[blindIndex])
+    blindIndex += 1
+  }
 
   return items
 }

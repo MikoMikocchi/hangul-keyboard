@@ -8,7 +8,8 @@ English or Korean system layout both work.
 ## Stack
 
 - **React 19 + Vite 8**
-- **React Router** for `/`, `/letters`, `/letters/:letterId`, `/practice/:letterId`
+- **React Router** for `/`, `/keyboard`, `/letters`, `/letters/:letterId`,
+  `/practice`, `/practice/:letterId`
 - **hangul-js** for composing jamo into syllable blocks and live Hangul
 - **lucide-react** for icons
 - **Fontsource** self-hosted fonts: Inter Variable, Noto Sans KR Variable
@@ -24,7 +25,8 @@ npm run lint
 
 ## Pages
 
-- **Keyboard** (`/`): input composer. Type Latin keys and watch the Hangul they
+- **Home** (`/`): two huge side-by-side choices — Lessons and General practice.
+- **Keyboard** (`/keyboard`): input composer. Type Latin keys and watch the Hangul they
   assemble into (`gks` becomes 한, `dkssud` becomes 안녕). Direct Korean IME input is
   kept as typed. The visual Dubeolsik keyboard highlights physical keys, supports
   click/tap entry, a one-key Shift latch, Backspace and Space.
@@ -35,14 +37,21 @@ npm run lint
   screens it collapses into a strip.
 - **Practice** (`/practice/:letterId`): a standalone training page with no side rail.
   Korean targets are shown much larger, and one continuous workout mixes the bare
-  jamo, up to eight syllables in different positions, all four short words (no
-  translations) and a single-letter recall check of the same letter after each word,
-  plus a final letter recall. Guided items highlight the next key and show key chips;
+  jamo, 12 syllables in different positions (including compound vowels in later warm
+  rounds), six words drawn from the practice words and example sentences (no
+  translations), two-syllable transition pairs and, after every word, a single-letter
+  recall check of the same letter, plus a final letter recall. Each round rotates the
+  syllable and word selection. Guided items highlight the next key and show key chips;
   recalls hide the keyboard and hints until the item is cleared (a mistake reveals the
   hint). The page tracks live KPM, accuracy, mistakes and progress, stores per-letter
   best scores and per-key stats in local storage, and finishes with a results summary.
   Old `/letters/:letterId/letter`, `/letters/:letterId/words` and `/learn` links
   redirect to the new routes.
+- **General practice** (`/practice`): one long mixed workout across all 40 letters —
+  guided jamo, syllables, words, two-syllable pairs, full example sentences and extra
+  mixed words/sentences, interleaved with blind recall checks (letters and simple
+  syllables). Each round reshuffles the pools; best scores are stored separately from
+  the per-letter records.
 
 ## Typing
 
@@ -75,6 +84,7 @@ src/
   App.jsx                    routes, dynamic page titles, scroll handling, 404
   data/
     letters.js               40 letters, keyboard-row groups, 160 words, lookups
+    mixed.js                 extra varied words and sentences for general practice
   lib/
     keyMap.js                QWERTY → Dubeolsik mapping + direct Hangul input analysis
     keyboardLayout.js        keyboard rows, keycaps and Shift symbols
@@ -90,12 +100,14 @@ src/
     TypingTrainer.jsx        workout state machine, recall checks, animations
     LetterRail.jsx           dark side rail and mobile outline of all letters
   pages/
-    InputPage.jsx            /
+    HomePage.jsx             / (Lessons + General practice)
+    InputPage.jsx            /keyboard
     LettersPage.jsx          /letters
     LetterPage.jsx           /letters/:letterId
     PracticePage.jsx         /practice/:letterId
   styles/
     index.css                design tokens, reset, header, footer, buttons
+    home.css                 home page mode choices
     input.css                composer and visual keyboard
     letters.css              letters grid, rail and letter overview
     practice.css             standalone practice page, trainer and keyboard animations

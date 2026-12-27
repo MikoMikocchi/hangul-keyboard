@@ -11,6 +11,7 @@ import {
 import { ArrowLeft } from 'lucide-react'
 import SiteHeader from './components/SiteHeader.jsx'
 import SiteFooter from './components/SiteFooter.jsx'
+import HomePage from './pages/HomePage.jsx'
 import InputPage from './pages/InputPage.jsx'
 import LettersPage from './pages/LettersPage.jsx'
 import LetterPage from './pages/LetterPage.jsx'
@@ -19,8 +20,10 @@ import { LETTER_BY_ID } from './data/letters.js'
 import './styles/page.css'
 
 const PAGE_TITLES = {
-  '/': 'Hangul input — Hangul Keyboard',
-  '/letters': 'Letters — Hangul Keyboard',
+  '/': 'Learn Hangul typing — Hangul Keyboard',
+  '/keyboard': 'Hangul input — Hangul Keyboard',
+  '/letters': 'Lessons — Hangul Keyboard',
+  '/practice': 'General practice — Hangul Keyboard',
 }
 
 function LetterRedirect({ practice = false }) {
@@ -101,16 +104,17 @@ export default function App() {
       <SiteHeader />
       <main id="main" tabIndex={-1}>
         <Routes>
-          <Route path="/" element={<InputPage />} />
+          <Route path="/" element={<HomePage />} />
+          <Route path="/keyboard" element={<InputPage />} />
           <Route path="/letters" element={<LettersPage />} />
           <Route path="/letters/:letterId" element={<LetterPage />} />
+          <Route path="/practice" element={<PracticePage />} />
           <Route path="/practice/:letterId" element={<PracticePage />} />
           <Route path="/letters/:letterId/letter" element={<LetterRedirect practice />} />
           <Route path="/letters/:letterId/words" element={<LetterRedirect practice />} />
           <Route path="/learn" element={<Navigate to="/letters" replace />} />
           <Route path="/learn/:letterId" element={<LetterRedirect />} />
           <Route path="/learn/:letterId/words" element={<LetterRedirect practice />} />
-          <Route path="/practice" element={<Navigate to="/letters" replace />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </main>

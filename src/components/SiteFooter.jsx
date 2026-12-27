@@ -9,8 +9,10 @@ export default function SiteFooter() {
         <span className="footer-copy">© {YEAR} Hangul Keyboard</span>
 
         <nav className="footer-nav" aria-label="Footer">
-          <Link to="/">Keyboard</Link>
-          <Link to="/letters">Letters</Link>
+          <Link to="/">Home</Link>
+          <Link to="/letters">Lessons</Link>
+          <Link to="/practice">General practice</Link>
+          <Link to="/keyboard">Keyboard</Link>
         </nav>
       </div>
     </footer>

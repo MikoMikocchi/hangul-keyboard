@@ -1,0 +1,324 @@
+/* ------------------------------------------------------------------ */
+/* Home page — two mode cards                                         */
+/* ------------------------------------------------------------------ */
+
+main:has(.home-page) {
+  display: flex;
+}
+
+#root:has(.home-page) .site-footer {
+  margin-top: 0;
+}
+
+.home-page {
+  --container: 1180px;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  width: 100%;
+  padding-block: clamp(20px, 4vh, 48px);
+}
+
+.home-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(14px, 2.2vw, 26px);
+}
+
+.home-choice {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(22px, 3vw, 36px);
+  min-height: clamp(420px, 62vh, 660px);
+  padding: clamp(24px, 3.4vw, 46px);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  color: var(--ink);
+  transition:
+    background-color 0.16s ease,
+    border-color 0.16s ease,
+    transform 0.16s ease;
+}
+
+.home-choice--general {
+  background: var(--surface-muted);
+}
+
+.home-choice:hover {
+  background: var(--field);
+  border-color: var(--line-strong);
+}
+
+.home-choice:active {
+  transform: translateY(1px);
+}
+
+/* Preview area — keeps both cards on the same rhythm */
+
+.home-choice-preview {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  min-height: clamp(160px, 26vh, 240px);
+}
+
+/* Lessons: two keys combine into a syllable */
+
+.home-syllable {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(6px, 1vw, 11px);
+}
+
+.home-letter {
+  --tile-tone: var(--tone-home);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  flex: none;
+  gap: 7px;
+  width: clamp(92px, 10vw, 124px);
+  min-height: clamp(116px, 12.5vw, 150px);
+  padding: 13px 11px 12px;
+  background: var(--field);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  text-align: center;
+  transition:
+    border-color 0.16s ease,
+    background-color 0.16s ease;
+}
+
+.home-letter--top {
+  --tile-tone: var(--tone-top);
+}
+
+.home-letter--home {
+  --tile-tone: var(--tone-home);
+}
+
+.home-choice:hover .home-letter:not(.home-letter--result) {
+  border-color: var(--tile-tone);
+}
+
+.home-letter-key {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  color: var(--ink-faint);
+}
+
+.home-letter-jamo {
+  font-family: var(--font-kr);
+  font-size: clamp(44px, 5vw, 60px);
+  font-weight: 800;
+  line-height: 1;
+  color: var(--tile-tone);
+}
+
+.home-letter-name {
+  font-size: 12.5px;
+  line-height: 1.2;
+  color: var(--ink-soft);
+}
+
+.home-letter--result {
+  --tile-tone: #fff;
+  background: var(--panel);
+  border-color: var(--panel);
+}
+
+.home-letter--result .home-letter-key {
+  color: var(--panel-ink-faint);
+}
+
+.home-letter--result .home-letter-name {
+  color: var(--panel-ink-soft);
+}
+
+.home-syllable-op {
+  flex: none;
+  font-size: clamp(18px, 1.8vw, 24px);
+  font-weight: 500;
+  line-height: 1;
+  color: var(--ink-faint);
+}
+
+.home-syllable-arrow {
+  flex: none;
+  color: var(--ink-faint);
+}
+
+/* General practice: flat typing prompt */
+
+.home-drill {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(16px, 2.2vw, 24px);
+}
+
+.home-drill-target {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  font-family: var(--font-kr);
+  font-size: clamp(52px, 6.6vw, 84px);
+  font-weight: 800;
+  line-height: 1.05;
+  color: #99a2ad;
+}
+
+.home-drill-target span {
+  display: inline-block;
+  padding: 0 0.04em;
+  border-radius: 0.1em;
+}
+
+.home-drill-target .is-done {
+  color: var(--success);
+}
+
+.home-drill-target .is-current {
+  color: var(--accent-dark);
+  background: var(--accent-soft);
+}
+
+.home-drill-keys {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+
+.home-keychip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 34px;
+  padding: 5px 10px;
+  background: var(--field);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.home-keychip-key {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--ink-soft);
+}
+
+.home-keychip-jamo {
+  padding-left: 7px;
+  border-left: 1px solid var(--line);
+  font-family: var(--font-kr);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--ink-faint);
+}
+
+.home-keychip.is-active {
+  background: var(--accent);
+  border-color: transparent;
+}
+
+.home-keychip.is-active .home-keychip-key {
+  color: #fff;
+}
+
+.home-keychip.is-active .home-keychip-jamo {
+  color: rgba(255, 255, 255, 0.9);
+  border-left-color: rgba(255, 255, 255, 0.35);
+}
+
+/* Footer: title + arrow */
+
+.home-choice-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: clamp(14px, 2vw, 20px);
+  border-top: 1px solid var(--line);
+}
+
+.home-choice-title {
+  font-size: clamp(36px, 4.2vw, 56px);
+  font-weight: 750;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+}
+
+.home-choice--general .home-choice-title {
+  font-size: clamp(30px, 3.8vw, 50px);
+}
+
+.home-choice-footer svg {
+  color: var(--accent-dark);
+  transition: transform 0.16s ease;
+}
+
+.home-choice:hover .home-choice-footer svg {
+  transform: translateX(4px);
+}
+
+@media (max-width: 760px) {
+  .home-page {
+    padding-block: 16px;
+  }
+
+  .home-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .home-choice {
+    min-height: 0;
+    gap: 20px;
+    padding: 20px 18px;
+  }
+
+  .home-choice-preview {
+    min-height: 120px;
+  }
+
+  .home-syllable {
+    gap: 6px;
+  }
+
+  .home-letter {
+    width: clamp(70px, 19vw, 88px);
+    min-height: clamp(88px, 23vw, 108px);
+    padding: 9px 7px 8px;
+    gap: 5px;
+  }
+
+  .home-letter-jamo {
+    font-size: clamp(32px, 9vw, 42px);
+  }
+
+  .home-letter-key {
+    font-size: 9.5px;
+  }
+
+  .home-letter-name {
+    font-size: 10.5px;
+  }
+
+  .home-drill-target {
+    font-size: clamp(38px, 10.8vw, 52px);
+  }
+
+  .home-choice-title,
+  .home-choice--general .home-choice-title {
+    font-size: clamp(28px, 8.8vw, 38px);
+  }
+}

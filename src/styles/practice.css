@@ -7,6 +7,12 @@
   padding-bottom: 8px;
 }
 
+.practice-page--general {
+  --tone: var(--accent);
+  --tone-deep: var(--accent-dark);
+  --tone-soft: var(--accent-soft);
+}
+
 .practice-topline {
   display: flex;
   align-items: center;

@@ -1,40 +1,45 @@
 import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { ArrowLeft, ArrowRight, Trophy } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Layers, Trophy } from 'lucide-react'
 import { LETTERS, LETTER_BY_ID, LETTER_INDEX_BY_ID } from '../data/letters.js'
-import { makeLetterWorkout } from '../lib/typing.js'
+import { makeGeneralWorkout, makeLetterWorkout } from '../lib/typing.js'
 import { getLetterProgress, loadProgress, recordWorkout } from '../lib/progress.js'
 import TypingTrainer from '../components/TypingTrainer.jsx'
 import '../styles/practice.css'
 
-// The workout queue is built once per letter and round, so saving a finished
-// session updates progress and best scores without reshuffling that workout.
-function createSession(letter, progress = loadProgress(), round = 0) {
-  const items = letter ? makeLetterWorkout(letter, round) : []
-  return { letterKey: letter?.id ?? '', progress, round, items }
+const GENERAL_KEY = 'general'
+
+// The workout queue is built once per mode/letter and round, so saving a
+// finished session updates progress and best scores without reshuffling.
+function createSession(letterKey, letter, progress = loadProgress(), round = 0) {
+  let items = []
+  if (letterKey === GENERAL_KEY) items = makeGeneralWorkout(round)
+  else if (letter) items = makeLetterWorkout(letter, round)
+  return { letterKey, progress, round, items }
 }
 
 export default function PracticePage() {
   const { letterId } = useParams()
-  const letter = LETTER_BY_ID[letterId]
-  const letterKey = letter?.id ?? ''
-  const [session, setSession] = useState(() => createSession(letter))
+  const isGeneral = !letterId
+  const letter = isGeneral ? null : LETTER_BY_ID[letterId]
+  const sessionKey = isGeneral ? GENERAL_KEY : (letter?.id ?? 'missing')
+  const [session, setSession] = useState(() => createSession(sessionKey, letter))
 
   let active = session
-  if (session.letterKey !== letterKey) {
-    active = createSession(letter, session.progress)
+  if (session.letterKey !== sessionKey) {
+    active = createSession(sessionKey, letter, session.progress)
     setSession(active)
   }
 
   const handleComplete = (stats, { keyLog }) => {
-    if (!letter) return
+    if (sessionKey === 'missing') return
     setSession((current) =>
-      current.letterKey !== letter.id
+      current.letterKey !== sessionKey
         ? current
         : {
             ...current,
             progress: recordWorkout(current.progress, {
-              letterId: letter.id,
+              letterId: sessionKey,
               stats,
               keyLog,
             }),
@@ -43,19 +48,19 @@ export default function PracticePage() {
   }
 
   const handleRestart = () => {
-    if (!letter) return
+    if (sessionKey === 'missing') return
     setSession((current) => {
-      if (current.letterKey !== letter.id) return current
+      if (current.letterKey !== sessionKey) return current
       const round = current.round + 1
-      return {
-        ...current,
-        round,
-        items: makeLetterWorkout(letter, round),
-      }
+      const items =
+        sessionKey === GENERAL_KEY
+          ? makeGeneralWorkout(round)
+          : makeLetterWorkout(letter, round)
+      return { ...current, round, items }
     })
   }
 
-  if (!letter) {
+  if (!isGeneral && !letter) {
     return (
       <section className="page">
         <div className="container page-inner">
@@ -65,7 +70,7 @@ export default function PracticePage() {
           <div className="page-actions">
             <Link to="/letters" className="btn btn--primary">
               <ArrowLeft size={17} strokeWidth={2.2} aria-hidden="true" />
-              All letters
+              All lessons
             </Link>
           </div>
         </div>
@@ -73,10 +78,58 @@ export default function PracticePage() {
     )
   }
 
-  const index = LETTER_INDEX_BY_ID[letter.id]
-  const nextLetter = index < LETTERS.length - 1 ? LETTERS[index + 1] : null
-  const letterProgress = getLetterProgress(active.progress, letter.id)
-  const bestKpm = letterProgress?.bestKpm ?? null
+  const bestKpm = getLetterProgress(active.progress, sessionKey)?.bestKpm ?? null
+
+  if (isGeneral) {
+    return (
+      <div className="practice-page practice-page--general">
+        <div className="container practice-container">
+          <div className="practice-topline">
+            <Link to="/" className="back-link">
+              <ArrowLeft size={15} strokeWidth={2.2} aria-hidden="true" />
+              Home
+            </Link>
+          </div>
+
+          <header className="practice-brief">
+            <div className="practice-brief-tile" aria-hidden="true">
+              <Layers size={34} strokeWidth={2.1} />
+            </div>
+            <div className="practice-brief-copy">
+              <h1 className="practice-brief-title">General practice</h1>
+              {bestKpm != null && bestKpm > 0 && (
+                <p className="practice-brief-best">
+                  <Trophy size={13} strokeWidth={2.2} aria-hidden="true" />
+                  Best <strong>{bestKpm}</strong> KPM
+                </p>
+              )}
+            </div>
+          </header>
+
+          <TypingTrainer
+            key={GENERAL_KEY}
+            kind="general"
+            title="General practice"
+            items={active.items}
+            autoFocus
+            doneActions={
+              <Link to="/letters" className="btn btn--primary btn--sm">
+                <ArrowLeft size={15} strokeWidth={2.2} aria-hidden="true" />
+                Lessons
+              </Link>
+            }
+            onComplete={handleComplete}
+            onRestart={handleRestart}
+          />
+        </div>
+      </div>
+    )
+  }
+
+  const nextLetter =
+    LETTER_INDEX_BY_ID[letter.id] < LETTERS.length - 1
+      ? LETTERS[LETTER_INDEX_BY_ID[letter.id] + 1]
+      : null
 
   const doneActions = nextLetter ? (
     <Link to={`/practice/${nextLetter.id}`} className="btn btn--primary btn--sm">
@@ -85,7 +138,7 @@ export default function PracticePage() {
     </Link>
   ) : (
     <Link to="/letters" className="btn btn--primary btn--sm">
-      All letters
+      All lessons
       <ArrowRight size={15} strokeWidth={2.2} aria-hidden="true" />
     </Link>
   )

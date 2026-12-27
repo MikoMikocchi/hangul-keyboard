@@ -101,8 +101,8 @@ function LetterOverview({ letter }) {
           <span className="practice-card-body">
             <span className="practice-card-title">Practice</span>
             <span className="practice-card-text">
-              One mixed workout — the letter, syllables, short words, and single-letter recall
-              checks of the same letter with the keyboard hidden.
+              One longer mixed workout — the letter, syllables, words, syllable pairs, and
+              single-letter recall checks of the same letter with the keyboard hidden.
             </span>
           </span>
           <ArrowRight size={16} strokeWidth={2.2} aria-hidden="true" />
