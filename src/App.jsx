@@ -96,7 +96,7 @@ function NotFoundPage() {
 
 export default function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename="/hangul-keyboard">
       <AppEffects />
       <a className="skip-link" href="#main">
         Skip to content
