@@ -34,15 +34,15 @@ npm run lint
   description and key. A dark side rail lists all letters for fast switching; on small
   screens it collapses into a strip.
 - **Practice** (`/practice/:letterId`): a standalone training page with no side rail.
-  Korean targets are shown much larger, and the course has four stages — the bare
-  jamo, up to six syllables in different positions, all four practice words and both
-  practice sentences. Every item is typed with guidance (next key highlighted and a
-  key-chip sequence) for its repeats, then recalled once from memory with the keyboard
-  blurred and key hints hidden. A mistake during recall sends the item back for a
-  guided pass before the recall check returns. The page tracks KPM, accuracy, streak,
-  mistakes and stage progress with animated feedback, and finishes with a results
-  summary. Old `/letters/:letterId/letter`, `/letters/:letterId/words` and `/learn`
-  links redirect to the new routes.
+  Korean targets are shown much larger, and one continuous workout mixes the bare
+  jamo, up to eight syllables in different positions, all four short words (no
+  translations) and a single-letter recall check of the same letter after each word,
+  plus a final letter recall. Guided items highlight the next key and show key chips;
+  recalls hide the keyboard and hints until the item is cleared (a mistake reveals the
+  hint). The page tracks live KPM, accuracy, mistakes and progress, stores per-letter
+  best scores and per-key stats in local storage, and finishes with a results summary.
+  Old `/letters/:letterId/letter`, `/letters/:letterId/words` and `/learn` links
+  redirect to the new routes.
 
 ## Typing
 
@@ -54,9 +54,11 @@ npm run lint
   Hangul composition echo, speed (KPM), accuracy, mistake count and reset are built
   into each drill.
 - During guided practice the keyboard, next-key highlight and key chips stay visible.
-  Each item then moves to a recall check where the keyboard is blurred, key chips are
-  replaced by anonymous progress dots, and a mistake returns the item to guided
-  practice before the check comes back.
+  Blind items (mid-workout recalls and the final letter recall) blur the keyboard,
+  replace key chips with anonymous progress dots, and reveal the hint on a mistake so
+  the item can still be finished.
+- Practice progress lives in local storage: per-letter records keep personal bests,
+  while per-key counters track accuracy and latency.
 
 ## Design
 
@@ -76,7 +78,8 @@ src/
   lib/
     keyMap.js                QWERTY → Dubeolsik mapping + direct Hangul input analysis
     keyboardLayout.js        keyboard rows, keycaps and Shift symbols
-    typing.js                physical-key helpers, drills, composition, finger labels
+    progress.js              local progress: per-letter bests, per-key stats
+    typing.js                physical-key helpers, workouts, composition, finger labels
   components/
     Brand.jsx
     SiteHeader.jsx
@@ -84,7 +87,7 @@ src/
     TryIt.jsx                live keystroke → Hangul composer
     VisualKeyboard.jsx       interactive Dubeolsik keyboard
     TrainerKeyboard.jsx      static finger-zone keyboard for drills
-    TypingTrainer.jsx        staged practice state machine, recall checks, animations
+    TypingTrainer.jsx        workout state machine, recall checks, animations
     LetterRail.jsx           dark side rail and mobile outline of all letters
   pages/
     InputPage.jsx            /
@@ -101,5 +104,5 @@ src/
 
 ## Roadmap
 
-1. Timed mixed runs and weak-key review.
+1. Mixed runs across all 40 letters and a weak-key heatmap.
 2. Optional audio for the sound of each letter and word.

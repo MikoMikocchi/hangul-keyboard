@@ -128,12 +128,6 @@ const FINAL_JAMO = [
   'ㄿ', 'ㅀ', 'ㅁ', 'ㅂ', 'ㅄ', 'ㅅ', 'ㅆ', 'ㅇ', 'ㅈ', 'ㅊ', 'ㅋ', 'ㅌ', 'ㅍ', 'ㅎ',
 ]
 
-const POSITION_TEXT = {
-  initial: 'Start of a syllable',
-  medial: 'Middle of a syllable',
-  final: 'End of a syllable',
-}
-
 // Where a letter sits inside one complete syllable (not a bare jamo).
 function syllablePositions(syllable, letter) {
   if (syllable.length !== 1) return []
@@ -233,68 +227,68 @@ function pickSyllables(candidates, limit = 4) {
   return picked
 }
 
-/** The four stages of a letter practice, in order. */
-export const PRACTICE_STAGES = Object.freeze([
-  { id: 'letter', label: 'Letter', detail: 'The bare jamo' },
-  { id: 'syllable', label: 'Syllables', detail: 'In every position' },
-  { id: 'word', label: 'Words', detail: 'Real words' },
-  { id: 'sentence', label: 'Sentences', detail: 'Full lines' },
-])
-
-const STAGE_TAGS = {
+const WORKOUT_TAGS = {
   letter: 'Letter',
   syllable: 'Syllable',
   word: 'Word',
-  sentence: 'Sentence',
+  review: 'Recall',
+}
+
+function makeWorkoutItem({ id, kind, ko, blind = false }) {
+  const keys = keysForText(ko)
+  return {
+    id,
+    ko,
+    keys,
+    charKeys: Array.from(ko).map((char) => keysForText(char)),
+    jamoCount: keys.length,
+    tag: WORKOUT_TAGS[kind],
+    kind,
+    blind,
+  }
 }
 
 /**
- * The combined letter practice: the bare jamo first, then syllables that carry
- * it in different positions, then every practice word built from it, and
- * finally full sentences. Every item is typed a few times with guidance and
- * then recalled once with the keyboard hidden.
+ * One continuous workout for a letter: the bare jamo, syllables in different
+ * positions, short words and, between them, blind single-letter recall checks
+ * of the same letter so it is not forgotten. Guided items show key hints;
+ * blind items (mid-workout recalls and the final letter recall) hide them.
  */
-export function makeLetterDrill(letter) {
+export function makeLetterWorkout(letter, round = 0) {
   const items = []
-  const add = (stage, ko, en, id, { reps = 2, check = true } = {}) => {
-    const keys = keysForText(ko)
-    items.push({
-      id,
-      ko,
-      en,
-      keys,
-      charKeys: Array.from(ko).map((char) => keysForText(char)),
-      jamoCount: keys.length,
-      tag: STAGE_TAGS[stage],
-      stage,
-      reps,
-      check,
-    })
-  }
+  const add = (kind, ko, id, options = {}) =>
+    items.push(makeWorkoutItem({ id, kind, ko, ...options }))
 
-  add('letter', letter.jamo, 'On its own', `${letter.id}-letter-0`, { reps: 3 })
-
-  pickSyllables(collectAllSyllables(letter), 6).forEach((syllable, index) => {
-    add(
-      'syllable',
-      syllable.ko,
-      POSITION_TEXT[syllable.position],
-      `${letter.id}-letter-syllable-${index}`,
-    )
-  })
+  const syllablePool = pickSyllables(collectAllSyllables(letter), 8)
+  const syllables = syllablePool.length
+    ? syllablePool.map((_, index) => syllablePool[(index + round) % syllablePool.length])
+    : []
 
   const words = letter.words.filter((word) =>
     Array.from(word.ko).some((char) => syllablePositions(char, letter).length > 0),
   )
-  words.forEach((word, index) => {
-    add('word', word.ko, word.en, `${letter.id}-letter-word-${index}`)
+  const pickedWords = words.length
+    ? words.map((_, index) => words[(index + round) % words.length])
+    : []
+
+  add('letter', letter.jamo, `${letter.id}-letter-0`)
+
+  let syllableIndex = 0
+  pickedWords.forEach((word, wordIndex) => {
+    for (const syllable of syllables.slice(syllableIndex, syllableIndex + 2)) {
+      add('syllable', syllable.ko, `${letter.id}-syllable-${syllableIndex}`)
+      syllableIndex += 1
+    }
+    add('word', word.ko, `${letter.id}-word-${wordIndex}`)
+    add('review', letter.jamo, `${letter.id}-review-${wordIndex}`, { blind: true })
   })
 
-  letter.sentences.forEach((sentence, index) => {
-    add('sentence', sentence.ko, sentence.en, `${letter.id}-letter-sentence-${index}`, {
-      reps: 1,
-    })
-  })
+  for (const syllable of syllables.slice(syllableIndex)) {
+    add('syllable', syllable.ko, `${letter.id}-syllable-${syllableIndex}`)
+    syllableIndex += 1
+  }
+
+  add('letter', letter.jamo, `${letter.id}-letter-recall`, { blind: true })
 
   return items
 }

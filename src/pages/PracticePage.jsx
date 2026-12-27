@@ -1,15 +1,59 @@
-import { useMemo } from 'react'
+import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { ArrowLeft, ArrowRight } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Trophy } from 'lucide-react'
 import { LETTERS, LETTER_BY_ID, LETTER_INDEX_BY_ID } from '../data/letters.js'
-import { makeLetterDrill } from '../lib/typing.js'
+import { makeLetterWorkout } from '../lib/typing.js'
+import { getLetterProgress, loadProgress, recordWorkout } from '../lib/progress.js'
 import TypingTrainer from '../components/TypingTrainer.jsx'
 import '../styles/practice.css'
+
+// The workout queue is built once per letter and round, so saving a finished
+// session updates progress and best scores without reshuffling that workout.
+function createSession(letter, progress = loadProgress(), round = 0) {
+  const items = letter ? makeLetterWorkout(letter, round) : []
+  return { letterKey: letter?.id ?? '', progress, round, items }
+}
 
 export default function PracticePage() {
   const { letterId } = useParams()
   const letter = LETTER_BY_ID[letterId]
-  const items = useMemo(() => (letter ? makeLetterDrill(letter) : []), [letter])
+  const letterKey = letter?.id ?? ''
+  const [session, setSession] = useState(() => createSession(letter))
+
+  let active = session
+  if (session.letterKey !== letterKey) {
+    active = createSession(letter, session.progress)
+    setSession(active)
+  }
+
+  const handleComplete = (stats, { keyLog }) => {
+    if (!letter) return
+    setSession((current) =>
+      current.letterKey !== letter.id
+        ? current
+        : {
+            ...current,
+            progress: recordWorkout(current.progress, {
+              letterId: letter.id,
+              stats,
+              keyLog,
+            }),
+          },
+    )
+  }
+
+  const handleRestart = () => {
+    if (!letter) return
+    setSession((current) => {
+      if (current.letterKey !== letter.id) return current
+      const round = current.round + 1
+      return {
+        ...current,
+        round,
+        items: makeLetterWorkout(letter, round),
+      }
+    })
+  }
 
   if (!letter) {
     return (
@@ -31,7 +75,8 @@ export default function PracticePage() {
 
   const index = LETTER_INDEX_BY_ID[letter.id]
   const nextLetter = index < LETTERS.length - 1 ? LETTERS[index + 1] : null
-  const kindWord = letter.kind === 'consonant' ? 'Consonant' : 'Vowel'
+  const letterProgress = getLetterProgress(active.progress, letter.id)
+  const bestKpm = letterProgress?.bestKpm ?? null
 
   const doneActions = nextLetter ? (
     <Link to={`/practice/${nextLetter.id}`} className="btn btn--primary btn--sm">
@@ -51,10 +96,7 @@ export default function PracticePage() {
         <div className="practice-topline">
           <Link to={`/letters/${letter.id}`} className="back-link">
             <ArrowLeft size={15} strokeWidth={2.2} aria-hidden="true" />
-            Overview
-          </Link>
-          <Link to="/letters" className="back-link">
-            All letters
+            {letter.jamo} {letter.romanName}
           </Link>
         </div>
 
@@ -63,31 +105,26 @@ export default function PracticePage() {
             <span lang="ko">{letter.jamo}</span>
           </div>
           <div className="practice-brief-copy">
-            <p className="practice-brief-kicker">
-              {kindWord}
-              {letter.name && (
-                <>
-                  {' · '}
-                  <span lang="ko">{letter.name}</span>
-                </>
-              )}
-              {' · '}
-              <span className="practice-brief-ipa">{letter.ipa}</span>
-            </p>
             <h1 className="practice-brief-title">
-              Practice <span lang="ko">{letter.jamo}</span>{' '}
-              <span className="practice-brief-roman">{letter.romanName}</span>
+              Practice <span lang="ko">{letter.jamo}</span>
             </h1>
+            {bestKpm != null && bestKpm > 0 && (
+              <p className="practice-brief-best">
+                <Trophy size={13} strokeWidth={2.2} aria-hidden="true" />
+                Best <strong>{bestKpm}</strong> KPM
+              </p>
+            )}
           </div>
-          <p className="practice-brief-sound">{letter.sound}</p>
         </header>
 
         <TypingTrainer
           key={letter.id}
           title={`Practice — ${letter.jamo}`}
-          items={items}
+          items={active.items}
           autoFocus
           doneActions={doneActions}
+          onComplete={handleComplete}
+          onRestart={handleRestart}
         />
       </div>
     </div>

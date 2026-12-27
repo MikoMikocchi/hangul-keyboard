@@ -28,7 +28,7 @@ function LetterRedirect({ practice = false }) {
   return <Navigate to={practice ? `/practice/${letterId}` : `/letters/${letterId}`} replace />
 }
 
-// Route and document-title effects live at the app shell so every page updates cleanly.
+// Route and title effects live at the app shell so every page updates cleanly.
 function AppEffects() {
   const { pathname, hash, key } = useLocation()
 

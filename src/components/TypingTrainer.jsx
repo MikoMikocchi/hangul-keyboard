@@ -1,7 +1,6 @@
-import { useEffect, useMemo, useReducer, useRef, useState } from 'react'
-import { Check, EyeOff, Keyboard, MousePointer2, RotateCcw } from 'lucide-react'
+import { useEffect, useReducer, useRef, useState } from 'react'
+import { Check, RotateCcw } from 'lucide-react'
 import {
-  PRACTICE_STAGES,
   composeTyped,
   describeKeyPress,
   eventToKey,
@@ -11,7 +10,7 @@ import {
 } from '../lib/typing.js'
 import TrainerKeyboard from './TrainerKeyboard.jsx'
 
-// Auto-focus the typing pad for keyboard users so drills need no click.
+// Auto-focus the typing pad for keyboard users so typing can start right away.
 const AUTO_FOCUS_VISIBLE_MIN = 0.55
 const AUTO_FOCUS_ACTIVE_MIN = 0.25
 
@@ -72,18 +71,15 @@ function createInitialState() {
   return {
     index: 0,
     progress: 0,
-    learnRun: 0,
-    checking: false,
     attempts: 0,
     correctKeys: 0,
     errors: 0,
-    streak: 0,
-    bestStreak: 0,
     hasStarted: false,
     elapsedMs: 0,
     segmentStartedAt: null,
     finished: false,
     wrongKey: null,
+    revealed: false,
     feedback: { type: 'idle', text: '' },
     announcement: '',
   }
@@ -112,8 +108,7 @@ function advanceItem(state, items, now) {
       ...state,
       index: nextIndex,
       progress: 0,
-      learnRun: 0,
-      checking: false,
+      revealed: false,
       elapsedMs,
       segmentStartedAt: null,
       finished: true,
@@ -124,16 +119,12 @@ function advanceItem(state, items, now) {
   }
 
   const nextItem = items[nextIndex]
-  const stageChanged = nextItem.stage !== items[state.index]?.stage
-  const message = stageChanged
-    ? `Stage complete. Next up: ${nextItem.ko}.`
-    : `Passed. Next: ${nextItem.ko}.`
+  const message = nextItem.blind ? `Recall: ${nextItem.ko}.` : `Next: ${nextItem.ko}.`
   return {
     ...state,
     index: nextIndex,
     progress: 0,
-    learnRun: 0,
-    checking: false,
+    revealed: false,
     wrongKey: null,
     feedback: { type: 'idle', text: '' },
     announcement: message,
@@ -148,7 +139,6 @@ function trainerReducer(state, action) {
       const item = items[state.index]
       if (!item) return state
 
-      const reps = item.reps ?? 2
       const expected = item.keys[state.progress]
       if (!expected) return state
 
@@ -159,70 +149,30 @@ function trainerReducer(state, action) {
       const attempts = base.attempts + 1
 
       if (!isSameKey(expected, key)) {
-        if (base.checking) {
-          // A miss during recall sends the item back for one guided pass before
-          // the recall check returns, so weak keys get extra practice.
-          const message = `Not quite — back to practice. ${describeKeyPress(expected)}`
-          return {
-            ...base,
-            attempts,
-            errors: base.errors + 1,
-            streak: 0,
-            progress: 0,
-            learnRun: Math.max(0, reps - 1),
-            checking: false,
-            wrongKey: { ...key },
-            feedback: { type: 'wrong', text: message },
-            announcement: message,
-          }
-        }
         const message = `Not quite. ${describeKeyPress(expected)}`
         return {
           ...base,
           attempts,
           errors: base.errors + 1,
-          streak: 0,
           wrongKey: { ...key },
+          // A miss on a hidden-hint item reveals the hints until it is cleared.
+          revealed: base.revealed || Boolean(item.blind),
           feedback: { type: 'wrong', text: message },
           announcement: message,
         }
       }
 
-      const streak = base.streak + 1
       const next = {
         ...base,
         attempts,
         correctKeys: base.correctKeys + 1,
-        streak,
-        bestStreak: Math.max(base.bestStreak, streak),
         progress: base.progress + 1,
         wrongKey: null,
         feedback: { type: 'idle', text: '' },
       }
 
       if (next.progress >= item.keys.length) {
-        if (next.checking) {
-          return advanceItem(next, items, now)
-        }
-        const learnRun = next.learnRun + 1
-        if (learnRun < reps) {
-          return {
-            ...next,
-            progress: 0,
-            learnRun,
-            announcement: `Correct. Practice ${learnRun + 1} of ${reps}.`,
-          }
-        }
-        if (item.check !== false) {
-          return {
-            ...next,
-            progress: 0,
-            learnRun,
-            checking: true,
-            announcement: `Recall check: type ${item.ko} from memory.`,
-          }
-        }
-        return advanceItem({ ...next, progress: 0, learnRun: 0 }, items, now)
+        return advanceItem({ ...next, progress: item.keys.length, revealed: false }, items, now)
       }
 
       return next
@@ -250,57 +200,32 @@ export default function TypingTrainer({
   items,
   autoFocus = false,
   doneActions = null,
+  onComplete = null,
+  onRestart = null,
 }) {
   const [state, dispatch] = useReducer(trainerReducer, undefined, createInitialState)
   const [now, setNow] = useState(() => performance.now())
   const [focused, setFocused] = useState(false)
 
   const stageRef = useRef(null)
-
-  const stageSegments = useMemo(() => {
-    const grouped = new Map()
-    items.forEach((drillItem, index) => {
-      const id = drillItem.stage ?? 'practice'
-      if (!grouped.has(id)) grouped.set(id, [])
-      grouped.get(id).push(index)
-    })
-    return Array.from(grouped, ([id, indices]) => {
-      const meta = PRACTICE_STAGES.find((stage) => stage.id === id)
-      return { id, label: meta?.label ?? 'Practice', indices }
-    })
-  }, [items])
+  const keyLogRef = useRef([])
+  const lastKeyAtRef = useRef(null)
+  const completedRef = useRef(false)
 
   const finished = state.finished
-  const checkingNow = state.checking && !finished
   const safeIndex = Math.min(state.index, items.length - 1)
   const item = items[safeIndex]
-  const reps = item.reps ?? 2
-  const hasCheck = item.check !== false
-  const expectedKey = finished ? null : item.keys[state.progress]
-  const charRanges = getCharRanges(item)
-  // Words and sentences echo each partial keystroke as Hangul is assembled.
+  const blindNow = Boolean(item?.blind && !state.revealed) && !finished
+  const expectedKey = finished ? null : item?.keys[state.progress]
+  const charRanges = item ? getCharRanges(item) : []
+  // Words and syllables echo each partial keystroke as Hangul is assembled.
   const typedEcho =
-    !finished && state.progress > 0 ? composeTyped(item.keys, state.progress) : ''
+    !finished && item && state.progress > 0 ? composeTyped(item.keys, state.progress) : ''
 
-  const totalPasses = reps + (hasCheck ? 1 : 0)
-  const passesDone = state.checking ? reps : state.learnRun
-  const keyFraction = state.progress / item.keys.length
-  const itemFraction = finished ? 1 : Math.min(1, (passesDone + keyFraction) / totalPasses)
-  const overallPct = finished ? 100 : ((state.index + itemFraction) / items.length) * 100
-
-  const stageSteps = stageSegments.map((segment) => {
-    const first = segment.indices[0]
-    const last = segment.indices[segment.indices.length - 1]
-    const done = finished || state.index > last
-    const active = !finished && !done && state.index >= first
-    const doneCount = done
-      ? segment.indices.length
-      : segment.indices.filter((index) => index < state.index).length
-    return { ...segment, done, active, doneCount, total: segment.indices.length }
-  })
-  const currentSegment = stageSegments.find((segment) => segment.indices.includes(safeIndex))
-  const stagePosition = currentSegment ? currentSegment.indices.indexOf(safeIndex) + 1 : 1
-  const stageTotal = currentSegment ? currentSegment.indices.length : items.length
+  const itemFraction = finished || !item ? 1 : state.progress / Math.max(1, item.keys.length)
+  const overallPct = finished
+    ? 100
+    : Math.min(100, ((state.index + itemFraction) / Math.max(1, items.length)) * 100)
 
   const segmentRunning = !finished && state.segmentStartedAt != null
   const elapsedMs = finished
@@ -376,6 +301,15 @@ export default function TypingTrainer({
     }
   }, [])
 
+  // Record the finished session once: the page stores letter bests and
+  // per-key counters in local storage.
+  useEffect(() => {
+    if (!finished || completedRef.current) return
+    completedRef.current = true
+    if (!onComplete) return
+    onComplete(formatStats(state), { keyLog: keyLogRef.current })
+  }, [finished, onComplete, state])
+
   const handleKeyDown = (event) => {
     if (event.target !== event.currentTarget) return
     if (event.metaKey || event.ctrlKey || event.altKey) return
@@ -389,17 +323,30 @@ export default function TypingTrainer({
 
     event.preventDefault()
     const timestamp = performance.now()
+    const expected = !finished && item ? item.keys[state.progress] : null
+    if (expected) {
+      const previous = lastKeyAtRef.current
+      keyLogRef.current.push({
+        code: expected.code,
+        shift: expected.shift,
+        ok: isSameKey(expected, actual),
+        latencyMs: previous == null ? 0 : Math.max(0, timestamp - previous),
+      })
+    }
+    lastKeyAtRef.current = timestamp
     setNow(timestamp)
     dispatch({ type: 'key', key: actual, items, now: timestamp })
   }
 
   const handleFocus = () => {
     setFocused(true)
+    lastKeyAtRef.current = null
     setNow(performance.now())
   }
 
   const handleBlur = () => {
     setFocused(false)
+    lastKeyAtRef.current = null
     const timestamp = performance.now()
     setNow(timestamp)
     dispatch({ type: 'pause', now: timestamp })
@@ -410,30 +357,33 @@ export default function TypingTrainer({
   }
 
   const restart = () => {
+    keyLogRef.current = []
+    lastKeyAtRef.current = null
+    completedRef.current = false
     dispatch({ type: 'restart' })
     setNow(performance.now())
+    onRestart?.()
     window.requestAnimationFrame(() => stageRef.current?.focus({ preventScroll: true }))
   }
 
-  let prompt = 'Click the pad, then type. The timer starts with your first key.'
+  if (!item) return null
+
+  let prompt = 'Click to type.'
   if (focused) {
     if (state.feedback.type === 'wrong') {
       prompt = state.feedback.text
-    } else if (checkingNow) {
-      prompt =
-        state.progress === 0
-          ? `Recall check — type ${item.ko} from memory.`
-          : 'From memory — what comes next?'
+    } else if (blindNow) {
+      prompt = 'From memory'
     } else if (expectedKey) {
-      prompt = `Next: ${describeKeyPress(expectedKey)}`
+      prompt = describeKeyPress(expectedKey)
     }
   }
 
-  const activeHint = Boolean(expectedKey && !checkingNow)
+  const activeHint = Boolean(expectedKey && !blindNow)
   const finalStats = finished ? formatStats(state) : null
   const finalAccuracy = finalStats ? Math.round(finalStats.accuracy) : 0
   const finalKpm = finalStats ? Math.round(finalStats.kpm) : 0
-  const animKey = `${item.id}-${state.learnRun}-${state.checking}`
+  const animKey = `${item.id}-${state.index}`
   const targetChars = Array.from(item.ko)
 
   const stats = (
@@ -450,12 +400,6 @@ export default function TypingTrainer({
         <dd>
           {accuracyValue ?? '—'}
           {accuracyValue != null && <small>%</small>}
-        </dd>
-      </div>
-      <div className="trainer-stat">
-        <dt>Streak</dt>
-        <dd key={state.streak} className={state.streak >= 3 ? 'trainer-streak is-hot' : 'trainer-streak'}>
-          {state.streak}
         </dd>
       </div>
       <div className="trainer-stat">
@@ -477,7 +421,7 @@ export default function TypingTrainer({
           focused ? 'is-focused' : '',
           finished ? 'is-finished' : '',
           state.wrongKey ? 'is-shaking' : '',
-          checkingNow ? 'is-checking' : '',
+          blindNow ? 'is-checking' : '',
         ]
           .filter(Boolean)
           .join(' ')}
@@ -515,9 +459,6 @@ export default function TypingTrainer({
               <Check size={34} strokeWidth={2.6} />
             </span>
             <p className="trainer-done-title">Practice complete.</p>
-            <p className="trainer-done-text">
-              {items.length} items cleared across {stageSegments.length} stages
-            </p>
             <dl className="trainer-results" aria-label="Practice results">
               <div className="trainer-result">
                 <dt>Speed</dt>
@@ -531,13 +472,6 @@ export default function TypingTrainer({
                 <dd>
                   {finalAccuracy}
                   <small>%</small>
-                </dd>
-              </div>
-              <div className="trainer-result">
-                <dt>Best streak</dt>
-                <dd>
-                  {state.bestStreak}
-                  <small>keys</small>
                 </dd>
               </div>
               <div className="trainer-result">
@@ -556,73 +490,16 @@ export default function TypingTrainer({
         ) : (
           <>
             <div className="trainer-head">
-              <ol className="trainer-steps" aria-label="Training stages">
-                {stageSteps.map((stage, index) => (
-                  <li
-                    key={stage.id}
-                    className={`trainer-step${stage.done ? ' is-done' : ''}${
-                      stage.active ? ' is-active' : ''
-                    }`}
-                    aria-current={stage.active ? 'step' : undefined}
-                  >
-                    <span className="trainer-step-dot" aria-hidden="true">
-                      {stage.done ? (
-                        <Check size={12} strokeWidth={3} />
-                      ) : (
-                        index + 1
-                      )}
-                    </span>
-                    <span className="trainer-step-label">{stage.label}</span>
-                    <span className="trainer-step-count">
-                      {stage.doneCount}/{stage.total}
-                    </span>
-                  </li>
-                ))}
-              </ol>
-              <span
-                className={`trainer-ready${focused ? ' is-ready' : ''}${
-                  checkingNow ? ' is-checking' : ''
-                }`}
-              >
-                {focused ? (
-                  checkingNow ? (
-                    <>
-                      <EyeOff size={14} strokeWidth={2.1} aria-hidden="true" />
-                      Keyboard hidden
-                    </>
-                  ) : (
-                    <>
-                      <Keyboard size={14} strokeWidth={2.1} aria-hidden="true" />
-                      Keyboard ready
-                    </>
-                  )
-                ) : (
-                  <>
-                    <MousePointer2 size={14} strokeWidth={2.1} aria-hidden="true" />
-                    Click to focus
-                  </>
-                )}
+              <span className="trainer-count">
+                {safeIndex + 1} / {items.length}
               </span>
-            </div>
-
-            <div className="trainer-subhead">
-              <div className="trainer-pills">
-                <span className="trainer-pill">
-                  {item.tag} {stagePosition} / {stageTotal}
-                </span>
-                <span
-                  className={`trainer-pill trainer-pill--phase${state.checking ? ' is-check' : ''}`}
-                >
-                  {state.checking ? 'Recall check' : `Practice ${state.learnRun + 1} / ${reps}`}
-                </span>
-              </div>
               {stats}
             </div>
 
             <div
               key={animKey}
               className={`trainer-target-area target-${targetSizeClass(item.ko)}${
-                checkingNow ? ' is-checking' : ''
+                blindNow ? ' is-checking' : ''
               }`}
             >
               <div className="trainer-target" lang="ko" aria-label={`Type ${item.ko}`}>
@@ -644,10 +521,8 @@ export default function TypingTrainer({
               </div>
             </div>
 
-            <p className="trainer-meaning">{item.en ?? '\u00A0'}</p>
-
             <div className="trainer-keys-row">
-              {checkingNow ? (
+              {blindNow ? (
                 <div className="trainer-keys trainer-keys--hidden" aria-hidden="true">
                   {item.keys.map((key, index) => (
                     <span
@@ -678,8 +553,7 @@ export default function TypingTrainer({
                 </div>
               )}
               <p className="trainer-echo" aria-hidden="true">
-                <span>Typed</span>
-                <strong lang="ko">{typedEcho || '…'}</strong>
+                {typedEcho && <strong lang="ko">{typedEcho}</strong>}
               </p>
             </div>
 
@@ -695,28 +569,6 @@ export default function TypingTrainer({
 
       {!finished && (
         <>
-          <div className="trainer-kbd-meta">
-            <div className="finger-legend" aria-label="Finger colour key">
-              <span>
-                <i className="finger-dot finger-pinky" /> Pinky
-              </span>
-              <span>
-                <i className="finger-dot finger-ring" /> Ring
-              </span>
-              <span>
-                <i className="finger-dot finger-middle" /> Middle
-              </span>
-              <span>
-                <i className="finger-dot finger-index" /> Index
-              </span>
-            </div>
-            <p className="trainer-kbd-note">
-              {checkingNow
-                ? 'Recall check: the keyboard is hidden while you remember the keys. A mistake brings the item back to guided practice.'
-                : 'The next key is highlighted. F and J are your home bumps.'}
-            </p>
-          </div>
-
           <div
             className="trainer-kbd-scroll"
             role="img"
@@ -725,16 +577,12 @@ export default function TypingTrainer({
             <TrainerKeyboard
               nextKey={activeHint ? expectedKey : null}
               wrongKey={state.wrongKey}
-              active={!checkingNow}
-              muted={checkingNow}
+              active={!blindNow}
+              muted={blindNow}
             />
           </div>
 
           <div className="trainer-foot">
-            <p className="trainer-legend">
-              Type on your normal QWERTY keyboard — the drill reads physical key positions, so
-              you do not need a Korean keyboard switched on.
-            </p>
             <button
               type="button"
               className="btn btn--ghost btn--sm"
@@ -742,16 +590,11 @@ export default function TypingTrainer({
               disabled={!state.hasStarted && !finished}
             >
               <RotateCcw size={14} strokeWidth={2.2} aria-hidden="true" />
-              Reset drill
+              Reset
             </button>
           </div>
         </>
       )}
-
-      <p className="trainer-touch-note">
-        Blind typing practice is made for a physical keyboard. Open this page on a laptop or
-        desktop to train your fingers.
-      </p>
 
       <p className="sr-only" role="status" aria-live="polite">
         {state.announcement}
